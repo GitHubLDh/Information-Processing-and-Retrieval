@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Demo interface for the PRI movie retrieval systems">
+  <title>PRI Movie Search</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"></div>
+
+  <main class="shell">
+    <nav class="topbar" aria-label="Project">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">P</span>
+        <div>
+          <strong>PRI Milestone 3</strong>
+        </div>
+      </div>
+      <span class="topbar-tag"><span class="status-dot" aria-hidden="true"></span> Solr-backed retrieval</span>
+    </nav>
+
+    <header class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Movie collection</p>
+        <h1>Find Me Something Like That</h1>
+        <h3>Searching movies by vague descriptions and half-remembered plots</h3>
+        <p class="lede">
+          Search the collection with the same retrieval systems used in the
+          evaluation runs. Compare the frozen M2 baselines with the M3 lexical
+          setup, and see where semantic and hybrid search will plug in.
+        </p>
+      </div>
+    </header>
+
+    <section class="search-card panel">
+      <div class="card-heading">
+        <div>
+          <h2>New search</h2>
+          <p>Describe what you want in your own words.</p>
+        </div>
+        <span class="pill">GET /search</span>
+      </div>
+
+      <form class="search" method="get" action="/search">
+        <div class="field">
+          <label for="q">Information need</label>
+          <textarea id="q" name="q" rows="3" placeholder="e.g. a comedy whose reviewers praise its wit and sharp writing" required>{{ q }}</textarea>
+          <p class="hint">Longer, thematic descriptions work best — the original needs are full sentences.</p>
+        </div>
+
+        <div class="controls">
+          <div class="field">
+            <label for="system">System</label>
+            <div class="select-wrap">
+              <select id="system" name="system">
+                {% for option in systems %}
+                <option value="{{ option.name }}" {% if option.name == selected_system %}selected{% endif %}>
+                  {{ option.label }}{% if not option.implemented %} — pending{% endif %}
+                </option>
+                {% endfor %}
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="source">Search in</label>
+            <div class="select-wrap">
+              <select id="source" name="source">
+                {% for value, label in source_labels.items() %}
+                <option value="{{ value }}" {% if value == selected_source %}selected{% endif %}>{{ label }}</option>
+                {% endfor %}
+              </select>
+            </div>
+          </div>
+
+          <button type="submit">
+            <span>Search</span>
+            <span aria-hidden="true">→</span>
+          </button>
+        </div>
+      </form>
+    </section>
+
+    {% if examples %}
+    <section class="examples" aria-labelledby="examples-title">
+      <div class="section-heading">
+        <div>
+          <h3 id="examples-title">Try an example</h3>
+          <p>These are the five official needs from the evaluation.</p>
+        </div>
+      </div>
+      <div class="chips">
+        {% for example in examples %}
+        <a class="chip" href="{{ url_for('search', q=example.need, system=selected_system, source=example.source) }}">
+          <span class="chip-id">{{ example.qid }}</span>
+          <span class="chip-text">{{ example.need }}</span>
+          <span class="chip-arrow" aria-hidden="true">↗</span>
+        </a>
+        {% endfor %}
+      </div>
+    </section>
+    {% endif %}
+
+    {% if error %}
+    <div class="notice notice-error" role="alert">
+      <span class="notice-icon" aria-hidden="true">!</span>
+      <div>
+        <strong>Search could not run</strong>
+        <p>{{ error }}</p>
+      </div>
+    </div>
+    {% endif %}
+
+    {% if message %}
+    <div class="notice notice-info" role="status">
+      <span class="notice-icon" aria-hidden="true">i</span>
+      <div>
+        <strong>Coming soon</strong>
+        <p>{{ message }}</p>
+      </div>
+    </div>
+    {% endif %}
+
+    {% if results is not none %}
+    <section class="results-section" aria-labelledby="results-title">
+      <div class="results-heading">
+        <h3 id="results-title">Results</h3>
+        <div class="stats" aria-live="polite">
+          <div class="stat">
+            <strong>{{ num_found if num_found is not none else '?' }}</strong>
+            <span>matches found</span>
+          </div>
+          <div class="stat">
+            <strong>{{ latency_ms if latency_ms is not none else '?' }}<small> ms</small></strong>
+            <span>search latency</span>
+          </div>
+        </div>
+      </div>
+
+      {% if results %}
+      <ol class="results">
+        {% for item in results %}
+        <li class="result-card">
+          <div class="rank" aria-label="Rank {{ item.rank }}">{{ item.rank }}</div>
+          <div class="result-main">
+            <div class="result-title-row">
+              <h4>
+                {% if item.wikipedia_url %}
+                <a href="{{ item.wikipedia_url }}" target="_blank" rel="noopener noreferrer">{{ item.title }}</a>
+                {% else %}
+                {{ item.title }}
+                {% endif %}
+              </h4>
+              {% if item.year %}<span class="year">{{ item.year }}</span>{% endif %}
+            </div>
+            <div class="meta">
+              <span class="tag">score {{ '%.4f'|format(item.score) if item.score is not none else 'n/a' }}</span>
+              {% if item.matched_field %}<span class="tag">matched {{ item.matched_field }}</span>{% endif %}
+              {% if item.wikipedia_url %}
+              <a class="tag tag-link" href="{{ item.wikipedia_url }}" target="_blank" rel="noopener noreferrer">Wikipedia ↗</a>
+              {% endif %}
+            </div>
+            <p class="snippet">{{ item.snippet }}</p>
+          </div>
+        </li>
+        {% endfor %}
+      </ol>
+      {% else %}
+      <div class="empty">
+        <span class="empty-icon" aria-hidden="true">⌕</span>
+        <div>
+          <strong>No movies matched this need.</strong>
+          <p>Try another system or a broader description.</p>
+        </div>
+      </div>
+      {% endif %}
+    </section>
+    {% endif %}
+
+    <footer class="footer">
+      <span>Demo only — no run files are written.</span>
+      <span>Backends come from <code>search.registry</code>.</span>
+    </footer>
+  </main>
+</body>
+</html>
