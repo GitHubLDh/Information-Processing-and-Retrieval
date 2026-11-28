@@ -88,7 +88,7 @@
       <div class="section-heading">
         <div>
           <h3 id="examples-title">Try an example</h3>
-          <p>These are the five official needs from the evaluation.</p>
+          <p>These are the five information needs from the evaluation.</p>
         </div>
       </div>
       <div class="chips">
@@ -144,6 +144,12 @@
         {% for item in results %}
         <li class="result-card">
           <div class="rank" aria-label="Rank {{ item.rank }}">{{ item.rank }}</div>
+          <div class="poster">
+            <span class="poster-fallback" aria-hidden="true">{{ item.title[:1] }}</span>
+            {% if item.poster_url %}
+            <img src="{{ item.poster_url }}" alt="Poster for {{ item.title }}" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true">
+            {% endif %}
+          </div>
           <div class="result-main">
             <div class="result-title-row">
               <h4>
@@ -182,6 +188,7 @@
     <footer class="footer">
       <span>Demo only — no run files are written.</span>
       <span>Backends come from <code>search.registry</code>.</span>
+      <span>Posters via <a href="https://www.themoviedb.org/" target="_blank" rel="noopener noreferrer">TMDB</a>.</span>
     </footer>
   </main>
 </body>
