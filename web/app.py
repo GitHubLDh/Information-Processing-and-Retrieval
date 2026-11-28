@@ -7,6 +7,7 @@ overridden with ``PRI_SOLR_URI``, ``PRI_SOLR_COLLECTION`` and ``PRI_WEB_PORT``.
 
 from __future__ import annotations
 
+import csv
 import json
 import os
 import sys
@@ -32,6 +33,8 @@ COLLECTION = os.getenv("PRI_SOLR_COLLECTION", DEFAULT_COLLECTION)
 PORT = int(os.getenv("PRI_WEB_PORT", "5000"))
 DEBUG = os.getenv("PRI_WEB_DEBUG", "").strip().lower() in {"1", "true", "yes", "on"}
 COLLECTION_PATH = ROOT / "data" / "final" / "collection.jsonl"
+MOVIES_CSV_PATH = ROOT / "data" / "interim" / "movies_clean.csv"
+POSTER_BASE_URL = "https://image.tmdb.org/t/p/w185"
 
 SYSTEM_LABELS = {
     "m2_a": "M2-A · plot only",
@@ -66,6 +69,30 @@ def load_lookups() -> dict[int, dict[str, str]]:
     except (OSError, ValueError):
         return {}
     return lookups
+
+
+@lru_cache(maxsize=1)
+def load_poster_urls() -> dict[int, str]:
+    """Load display-only TMDB poster URLs by movie id.
+
+    ``poster_path`` is present in the cleaned Kaggle CSV but deliberately absent
+    from the Solr index, so this stays a display lookup and cannot affect the
+    frozen ranking requests. Missing CSV rows or paths degrade to a styled
+    fallback tile in the template.
+    """
+    posters: dict[int, str] = {}
+    try:
+        with MOVIES_CSV_PATH.open(newline="", encoding="utf-8", errors="replace") as handle:
+            for row in csv.DictReader(handle):
+                path = (row.get("poster_path") or "").strip()
+                if not path:
+                    continue
+                if not path.startswith("/"):
+                    path = f"/{path}"
+                posters[int(row["movie_id"])] = POSTER_BASE_URL + path
+    except (OSError, ValueError, TypeError, csv.Error):
+        return {}
+    return posters
 
 
 @lru_cache(maxsize=1)
@@ -172,6 +199,7 @@ def search() -> tuple[str, int] | str:
     latency_ms = (time.perf_counter() - started) * 1000
 
     lookups = load_lookups()
+    posters = load_poster_urls()
     results = []
     for rank, result in enumerate(response.results, start=1):
         info = lookups.get(result.movie_id, {})
@@ -187,6 +215,7 @@ def search() -> tuple[str, int] | str:
                 ),
                 "matched_field": result.matched_field,
                 "wikipedia_url": info.get("wikipedia_url", ""),
+                "poster_url": posters.get(result.movie_id, ""),
             }
         )
 

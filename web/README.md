@@ -44,15 +44,22 @@ python3 web/app.py
   join. Review needs such as Q1/Q2 should use the latter.
 - `M3-lexical` uses the current frozen M3 baseline: Setup B's Solr parameters,
   including the top-20 overview rerank for story needs.
-- Results show rank, title, year, score, matched field, a roughly 240-character
-  snippet centred on the first matching query term, and a Wikipedia link when
-  the movie has one. The page also shows Solr's `numFound` and measured search
-  latency.
+- Results show rank, poster thumbnail, title, year, score, matched field, a
+  roughly 240-character snippet centred on the first matching query term, and
+  a Wikipedia link when the movie has one. The page also shows Solr's
+  `numFound` and measured search latency.
 
 Plot text and Wikipedia URLs are display-only lookups from
 `data/final/collection.jsonl`; they are not added to the frozen Solr `fl`
 parameter. If that file is unavailable, the snippet falls back to the
 `overview` returned by Solr and no Wikipedia link is shown.
+
+Posters come from the `poster_path` values in
+`data/interim/movies_clean.csv`, turned into TMDB image URLs at display time.
+They are also display-only: the Solr index, schema, qrels and saved runs are
+unchanged. If the CSV is missing, a poster path is empty, or the browser cannot
+reach TMDB, the result card shows a styled fallback tile instead of a broken
+image.
 
 ## Error handling
 
