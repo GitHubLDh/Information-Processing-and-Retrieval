@@ -12,12 +12,22 @@ then:
 python3 web/app.py
 ```
 
-Open <http://127.0.0.1:5000/>. Override the defaults when needed:
+Open <http://127.0.0.1:5000/>.
+
+While editing `templates/index.html` or `static/style.css`, enable live reload so
+you only need to refresh the browser after a change:
+
+```bash
+PRI_WEB_DEBUG=1 python3 web/app.py
+```
+
+Override the defaults when needed:
 
 ```bash
 PRI_SOLR_URI=http://127.0.0.1:18984/solr \
 PRI_SOLR_COLLECTION=movies \
 PRI_WEB_PORT=5000 \
+PRI_WEB_DEBUG=1 \
 python3 web/app.py
 ```
 

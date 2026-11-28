@@ -30,6 +30,7 @@ app = Flask(__name__)
 SOLR_URI = os.getenv("PRI_SOLR_URI", DEFAULT_SOLR_URI)
 COLLECTION = os.getenv("PRI_SOLR_COLLECTION", DEFAULT_COLLECTION)
 PORT = int(os.getenv("PRI_WEB_PORT", "5000"))
+DEBUG = os.getenv("PRI_WEB_DEBUG", "").strip().lower() in {"1", "true", "yes", "on"}
 COLLECTION_PATH = ROOT / "data" / "final" / "collection.jsonl"
 
 SYSTEM_LABELS = {
@@ -198,4 +199,4 @@ def search() -> tuple[str, int] | str:
 
 
 if __name__ == "__main__":
-    app.run(host="127.0.0.1", port=PORT, debug=False)
+    app.run(host="127.0.0.1", port=PORT, debug=DEBUG)
