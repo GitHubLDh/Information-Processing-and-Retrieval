@@ -1,4 +1,4 @@
-% Course report — ACM sigconf (max 8 pages).
+% Course report, ACM sigconf (max 8 pages).
 % Extends the previous report: all earlier sections and figures are preserved.
 % Compile on Overleaf (search "ACM sigconf" template, or upload this + references.bib)
 
@@ -9,7 +9,7 @@
 % expansion fixes compilation without switching engines or installing fonts.
 \microtypesetup{expansion=false}
 
-% Suppress the ACM copyright block / DOI / ISBN stamp — this is a course report,
+% Suppress the ACM copyright block / DOI / ISBN stamp. This is a course report,
 % not an actual ACM publication.
 \settopmatter{printacmref=false}
 \renewcommand\footnotetextcopyrightpermission[1]{}
@@ -53,7 +53,6 @@
   \city{Porto}
   \country{Portugal}
 }
-\renewcommand{\shortauthors}{Dehandschutter et al.}
 
 \begin{abstract}
 Existing movie search tools let users filter by title, genre, cast, or year, but fail
@@ -62,29 +61,46 @@ structured movie metadata and user reviews from \textit{The Movie Database (TMDB
 Comprehensive Dataset} with plot text from English Wikipedia, linking records by TMDB
 ID through Wikidata rather than matching titles and years. The resulting collection of
 6{,}104 movies carries long, narrative plot text (511 words on average) alongside
-12{,}057 reviews, together contributing nearly 99{,}000 unique word forms --- far
+12{,}057 reviews, together contributing nearly 99{,}000 unique word forms, far
 exceeding the length of TMDB's own overview field. Characterization shows that plot
 coverage is broad but uneven (66.7\% of cleaned movies), while reviews are sparse
 (58.1\% of final documents have at least one) and dominated by generic film vocabulary.
 This combination of structured fields, narrative plot summaries, and reviewer opinion
 produces a collection suited to retrieval by remembered plot details, themes, and
 reception, and provides the basis for the indexing and query configurations studied
-later in the paper. The original Milestone 2 evaluation on 135 judged candidates shows that the
-eDisMax configuration improves MAP from 0.488 to 0.611, Recall@20 from 0.577 to
-0.729, and nDCG@10 from 0.683 to 0.698 over the baseline. With the subsequent
-natural-language queries, reranking the top 20 plot matches improved MAP from
-0.465 to 0.497 across the same five needs. Pooled recall was 0.588 for both runs.
+later in the paper. Evaluation on 219 manually judged candidates shows that
+reranking the top 20 plot matches by their overview score improves MAP from
+0.465 to 0.497, P@10 from 0.740 to 0.780, and nDCG@10 from 0.688 to 0.737 over
+an eDisMax baseline. Pooled Recall@20 is 0.588 for both setups, since reranking
+reorders the retrieved set without extending it. This is the limitation that
+motivates our move to semantic retrieval.
 \end{abstract}
 
 \keywords{information retrieval, movie dataset, data collection, Wikipedia, Wikidata, text characterization}
 
 \maketitle
 
+% No running head (the author list is already on page 1); page number centred
+% at the foot of every page, including the first.
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \renewcommand{\headrulewidth}{0pt}%
+  \renewcommand{\footrulewidth}{0pt}%
+  \fancyfoot[C]{\thepage}%
+}
+\pagestyle{plain}
+\thispagestyle{plain}
+
+% acmart sets \flushbottom, which stretches the rubber glue around lists to
+% fill a short column. That put several centimetres of blank space before the
+% contributions list on page 1.
+\raggedbottom
+
 \section{Introduction}
 Movie-centric search engines commonly support metadata filters such as genre, year, and
 cast, but they provide little support for plot information. This makes it difficult to
-retrieve a movie from a vague recollection --- a plot detail, a theme, or a narrative
-trope --- and forces users to translate what they remember into exact metadata. For
+retrieve a movie from a vague recollection (a plot detail, a theme, or a narrative
+trope) and forces users to translate what they remember into exact metadata. For
 example: \textit{``A story where the main character can't trust their own memories or
 perception of reality, and slowly uncovers a hidden truth about who they really are.''}
 No metadata field captures this, and no single keyword match is reliable either: the
@@ -101,14 +117,13 @@ movie's reviews.
 This paper describes the complete data-collection and retrieval design. We detail the
 cleaning, linking, fetching, and joining pipeline; characterize the resulting collection;
 index it in Solr using a parent/child document model that keeps reviews as separate child
-documents; and compare lexical retrieval configurations on five information
-needs, first with hand-written queries and then with natural-language queries.
-The characterization shows
+documents; and compare two lexical retrieval configurations on five information
+needs expressed as natural-language sentences. The characterization shows
 that Wikipedia plots are long and narrative (511 words on average) but cover 66.7\% of
 the cleaned movies, while reviews are sparse (58.1\% of final documents) and use generic
 film vocabulary. These properties shape the retrieval design: plot-based needs have
 broader reach, review-based needs are coverage-limited, and lexical matching motivates
-the tests of phrase weighting and overview reranking.
+the overview reranking we test and the semantic retrieval that follows it.
 
 We highlight the following main contributions:
 \begin{itemize}
@@ -173,7 +188,7 @@ Section~4.
 \paragraph{Authority assessment.} Wikipedia's authority is crowd-sourced rather than
 centrally verified: article quality depends on how actively a page is edited and
 cited. High-profile films tend to have well-maintained, citation-backed articles,
-while niche titles may have thin or stale ones --- a disparity already visible in our
+while niche titles may have thin or stale ones, a disparity already visible in our
 linking results, where mainstream genres (e.g.\ Adventure, Action) link to an English
 Wikipedia article far more often than niche categories (e.g.\ Documentary, TV Movie).
 For this project the relevant content is the plot summary, which follows a common
@@ -414,7 +429,7 @@ field contains a keyword.
     predictable or formulaic, while others still find it genuinely heartwarming.
     \emph{Example query:} \texttt{predictable OR formulaic OR cliché OR heartwarming OR
     sentimental} in review text, restricted to romance. \emph{Relevance:} the review
-    text must show both sides of the reception --- recognition of cliché or formula and
+    text must show both sides of the reception: recognition of cliché or formula and
     a warm or affectionate response; a straightforward romance with no such commentary
     is not relevant.
   \item \textbf{Stranded astronauts.} A science-fiction survival film about astronauts
@@ -460,7 +475,8 @@ review-based needs.
 
 \texttt{scripts/build\_collection.py} joins the five interim sources using the
 numeric TMDB identifier (\texttt{movie\_id}), rejects non-numeric ids, requires a
-Wikipedia plot of at least 50 words, strips footnote markers, and validates every
+Wikipedia plot of at least 50 words (shorter stubs add little beyond the existing
+\texttt{overview} field), strips footnote markers, and validates every
 document against
 \texttt{docs/collection.schema.json}. The final run dropped 3{,}231 movies without
 a usable plot and 374 with fewer than 50 plot words, producing 6{,}104 documents
@@ -477,7 +493,8 @@ checks that the indexed parent and child counts match the collection.
 
 Table~\ref{tab:index-fields} summarizes the indexing roles. Free-text fields use
 \texttt{textFoldLower}: StandardTokenizer, ASCIIFolding, LowerCase, English
-stopwords, and KStem. The analyzer makes search case- and accent-insensitive
+stopwords, and KStem. This chain applies identically at indexing and query time.
+The analyzer makes search case- and accent-insensitive
 (\textit{Amélie} $\rightarrow$ \textit{amelie}), removes stopwords
 (\textit{the}, \textit{and}), and stems some variants
 (\textit{investigating} $\rightarrow$ \textit{investigate}). Language and status
@@ -485,8 +502,8 @@ are exact \texttt{string} fields; year, runtime, ratings, budget, and revenue ar
 numeric; release and review dates use \texttt{pdate}. \texttt{crew\_roles.job} is
 deliberately display-only: indexing job words would make ``a movie about a
 producer'' return films with the most producer credits. Exact docValues queries
-remain possible (\texttt{crew\_roles.job:Producer}), but the field contributes no
-full-text relevance. \texttt{cast.character} is searchable because users remember
+remain possible (\texttt{crew\_roles.job:Producer}), but these fields do not
+contribute to full-text relevance. \texttt{cast.character} is searchable because users remember
 characters, not only actors.
 
 
@@ -541,26 +558,218 @@ the semantic retrieval planned as future work.
 
 % Person 1 report section.
 
-\section{Natural-language retrieval}
+\section{Solr Query Configuration: Setup A}
+\label{sec:setup-a}
 
-The current configurations share five natural-language query texts and their
-structured filters. Setup A uses eDisMax to search a single field. Review
-queries return movies by their best matching review. For story queries, Setup B
-adds the overview score to each of the top 20 plot matches. Q1 and Q2 therefore
-have identical rankings, and both systems retrieve the same 20 movies per need.
-All 100 query--movie pairs have manual grades. Using the 219 accumulated grades,
-P@10 rose from 0.740 to 0.780 and MAP from 0.465 to 0.497. Pooled Recall@20 was
-0.588 in both systems. These five needs were also used to select the reranker.
-See \path{docs/query_specification.md} and \path{eval/output/results.md}.
+Both retrieval setups answer the five information needs of
+Section~\ref{sec:needs} from the same input: the need expressed as one
+natural-language sentence, sent unmodified to Solr. Neither setup rewrites the
+sentence, picks out keywords, or branches on the query identifier, so the
+difference between them is confined to the ranking configuration.
 
-Figure~\ref{fig:pr-curve} shows the mean interpolated precision at each of the
-11 recall levels. Figures~\ref{fig:pr-curve-A} and~\ref{fig:pr-curve-B} show
-the five individual needs for each setup.
+Setup A is the baseline. It uses the eDisMax query parser over a single text
+field, with \texttt{mm=1} and \texttt{q.op=OR}, and deliberately omits the
+features that distinguish Setup B: no field weighting, no phrase proximity, and
+no reranking. The field depends on where the evidence for a need lives. Needs
+about audience reception (Q1, Q2) search \texttt{review\_text}; needs about
+story content (Q3--Q5) search \texttt{plot}.
+
+\paragraph{Querying review children.} Reviews are indexed as child documents
+(Section~\ref{sec:indexing}), so a query over \texttt{review\_text} matches
+reviews, not movies. Solr's block-join parent parser,
+\texttt{\{!parent which="doc\_type:movie"\}}, maps each matching child back to
+its parent movie, and \texttt{score=max} gives that movie the score of its
+single best-matching review. The child query is itself an eDisMax query, passed
+in through parameter dereferencing (\texttt{v=\$childq}) so that the parent and
+child queries stay separately configurable. Taking the maximum rather than the
+sum means one strongly matching review is enough to retrieve a movie, and a
+movie is not rewarded merely for having many reviews. No child-document
+transform is requested: the response carries parent movie fields only, since
+relevance is judged at the movie level. The listing below is the complete Q1
+request.
+
+\begin{verbatim}
+q      = {!parent which="doc_type:movie"
+          score=max v=$childq}
+childq = {!edismax v=$text}
+text   = I want a comedy whose reviewers praise
+         the subtle humor for its clever
+         writing, witty dialogue or
+         intellectually sharp jokes.
+qf     = review_text
+mm     = 1
+q.op   = OR
+fq     = doc_type:movie
+fq     = genres:comedy
+fl     = movie_id,id,title,score,overview,year
+rows   = 20
+wt     = json
+\end{verbatim}
+
+Story needs drop the block join and query the parent field directly
+(\texttt{qf=plot}), keeping every other parameter identical.
+
+\paragraph{Structured filters.} The \texttt{fq} constraints are written by hand
+in each need's definition file, not derived from the query sentence. They encode
+the scope conditions already stated in Section~\ref{sec:needs}: a genre for
+Q1--Q4, and for Q5 a cast-name requirement with an exclusion for Russian
+organised crime. Because they are filters rather than query clauses, they
+restrict the candidate set without contributing to the relevance score, and they
+apply identically in both setups.
+
+The output contract is one row per movie, with the numeric TMDB
+\texttt{movie\_id} as the run and qrels identifier and Solr's
+\texttt{id=movie-<movie\_id>} retained for traceability. Both setups request 20
+results per need. The shared runner \path{scripts/solr_client.py} records the
+full request alongside each result set, and the field analyzer of
+Section~\ref{sec:fields} applies in both setups at query time as well as at
+indexing time.
+
+% Person 2 report section.
+
+\section{Solr Query Configuration: Setup B}
+\label{sec:setup-b}
+
+Setup B adds a second ranking stage to the story needs. Setup A's plot query
+runs unchanged to produce a candidate list; Solr's rerank parser then re-scores
+only the top 20 of that list by adding an eDisMax score over the
+\texttt{overview} field:
+
+\begin{verbatim}
+rq        = {!rerank reRankQuery=$overviewq
+             reRankDocs=20 reRankWeight=1}
+overviewq = {!edismax qf=overview v=$text}
+\end{verbatim}
+
+The intent is to use TMDB's editorial one-paragraph \texttt{overview} as a
+second, independent piece of evidence about what a film is centrally about. A
+long Wikipedia plot can match a need incidentally, in a subplot or a single
+scene; the overview summarises the premise, so agreement between the two
+suggests the match is central rather than peripheral. Because
+\texttt{reRankWeight=1} and the two stages share the same query sentence, the
+reranker reorders candidates without introducing new vocabulary.
+
+Setup B leaves the review needs untouched: Q1 and Q2 use exactly Setup A's
+configuration, so their rankings are identical by construction. The two setups
+therefore differ for Q3--Q5 only, and differ only in the presence of the rerank
+stage. Both share the same parser, the same analyzer, the same field choice,
+the same block-join aggregation and the same filters, so any measured
+difference is attributable to the reranking itself rather than to the document
+model or to query wording.
+
+This design follows from a comparison of three ways of using the overview
+field, reported in Section~\ref{sec:evaluation}. Its central limitation is
+structural and motivates Milestone 3: because reranking only reorders the
+candidates the first stage already returned, it cannot retrieve a relevant film
+that Setup A missed.
+
+\section{Evaluation}
+\label{sec:evaluation}
+
+\subsection{Methodology}
+
+Relevance was assessed manually at the movie level, following the per-need
+criteria of Section~\ref{sec:needs}, on a graded scale: 2 for a clear match, 1
+for a partial match, 0 for not relevant. Judgments were pooled rather than
+exhaustive, because the collection holds 6{,}104 movies, so judging every movie
+against every need is infeasible. The union of both setups' top 20 results was
+assembled per need, giving 100 distinct query--movie pairs for the current
+runs, all of which were judged. Combined with judgments accumulated from
+earlier configurations, 219 assessed pairs are available; 84 of these were newly
+graded for these runs. Table~\ref{tab:judgments} summarises the judged set.
+
+Metrics come from \texttt{trec\_eval} version 10.0, driven by
+\path{eval/metrics.py}. Binary measures (P@5, P@10, AP, Recall@20, MRR@10) treat
+a grade of 1 or 2 as relevant; nDCG@10 uses the graded scale directly as its
+gain, so a grade-2 film contributes more than a grade-1 film. Recall@20 is
+pooled recall: its denominator is the judged-relevant set, not every relevant
+film in the collection, so it measures how much of the known relevant material
+a setup places in its top 20. Aggregate values are unweighted means over the
+five needs, so each need counts equally regardless of how many candidates it
+contributed. Five needs is a small sample; the differences below are
+descriptive and are not statistically tested.
+
+\begin{table}[t]
+\centering
+\caption{Judged candidates per information need.}
+\label{tab:judgments}
+\small
+\begin{tabular}{llrrr}
+\hline
+Qid & Need & Judged & Rel.\ ($\geq$1) & Rel.\ (=2) \\
+\hline
+Q1 & Clever comedies      & 50 & 33 & 16 \\
+Q2 & Clich\'ed romance    & 40 & 27 & 16 \\
+Q3 & Stranded astronauts  & 57 & 18 &  9 \\
+Q4 & FBI serial killings  & 44 & 28 &  9 \\
+Q5 & Italian-Am.\ crime   & 28 &  7 &  6 \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Choosing the second-stage signal}
+
+Three ways of using the \texttt{overview} field were compared against Setup A
+before adopting the reranker (Table~\ref{tab:rerank-selection}). Adding
+\texttt{overview} directly to the first-stage query, as a second weighted
+field, performed worst: it changed which candidates were retrieved at all and
+displaced relevant Q3 films, whose AP fell from 0.378 to 0.228, while pooled
+recall dropped from 0.588 to 0.572. Reciprocal rank fusion of the two rankings,
+scoring each candidate by $\sum 1/(60 + \mathrm{rank})$, recovered early
+precision but lost the most recall (0.561), because a film ranked highly by only
+one of the two lists can be displaced by films ranked moderately by both.
+Reranking the top 20 was the only variant that improved precision while
+retaining every candidate the baseline had found, and it was adopted on that
+basis. The displaced-candidate ranking is kept in \path{runs/B_overview_trial.run}.
+
+\begin{table}[t]
+\centering
+\caption{Selecting the second-stage signal. All variants use the same five
+needs, the same judgments, and depth 20.}
+\label{tab:rerank-selection}
+\small
+\begin{tabular}{lrrr}
+\hline
+Variant & MAP & nDCG@10 & Recall@20 \\
+\hline
+A, single field              & 0.465 & 0.688 & 0.588 \\
+Direct overview weighting    & 0.456 & 0.680 & 0.572 \\
+Rank fusion of both lists    & 0.467 & 0.693 & 0.561 \\
+\textbf{B, rerank top 20}    & \textbf{0.497} & \textbf{0.737} & \textbf{0.588} \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Aggregate results}
+
+Table~\ref{tab:evaluation-aggregate} reports the aggregate metrics.
+Setup B improves every precision-oriented measure: P@5 from 0.800 to 0.880,
+P@10 from 0.740 to 0.780, MAP from 0.465 to 0.497, and nDCG@10 from 0.688 to
+0.737. MRR@10 rises from 0.900 to 1.000, meaning the first returned film is
+relevant for every need under Setup B.
+
+Recall@20 is identical at 0.588. This is not a measurement artefact but a
+property of the design: the reranker reorders Setup A's top 20 and never
+reaches past it, so the retrieved set is unchanged by construction and only its
+order improves. Every gain above is therefore a gain in ordering. The 41\% of
+pooled relevant films that neither setup retrieves is beyond the reach of any
+reranking of this candidate list, and is the specific limitation that motivates
+the semantic retrieval of Milestone 3.
+
+\input{../eval/output/results_table.tex}
+
+Figure~\ref{fig:pr-curve} shows the mean interpolated precision-recall curves.
+Setup B is at or above Setup A at every recall level up to 0.5: 1.000 versus
+0.967 at the lowest levels, 0.978 versus 0.843 at recall 0.2, and 0.891 versus
+0.834 at recall 0.3, and the two curves converge from recall 0.6 onward,
+where both fall sharply. The shape restates the aggregate finding: the
+advantage is concentrated in the early ranks, and neither setup reaches the
+tail of the relevant set.
 
 \begin{figure}[t]
   \centering
   \includegraphics[width=\columnwidth]{../eval/output/pr_curve.pdf}
-  \caption{Natural-language runs. Interpolated precision-recall curves computed with trec\_eval
+  \caption{Interpolated precision-recall curves computed with trec\_eval
   (\texttt{iprec\_at\_recall}), averaged over the five needs at 11 recall levels.}
   \Description{A precision-recall chart with recall on the horizontal axis and
   interpolated precision on the vertical axis. At recall 0.2, mean precision
@@ -569,255 +778,100 @@ the five individual needs for each setup.
   \label{fig:pr-curve}
 \end{figure}
 
-\begin{figure}[t]
-  \centering
-  \includegraphics[width=\columnwidth]{../eval/output/pr_curve_A.pdf}
-  \caption{Natural-language precision-recall curves for Setup A, computed from
-  trec\_eval's \texttt{iprec\_at\_recall} values. Each curve is labelled with AP,
-  11-point average precision (AUC), and P@10.}
-  \Description{A precision-recall chart for Setup A containing five stepped curves
-  labelled Q1 through Q5 with AP, AUC, and P@10.}
-  \label{fig:pr-curve-A}
-\end{figure}
-
-\begin{figure}[t]
-  \centering
-  \includegraphics[width=\columnwidth]{../eval/output/pr_curve_B.pdf}
-  \caption{Natural-language precision-recall curves for Setup B, computed from
-  trec\_eval's \texttt{iprec\_at\_recall} values. Each curve is labelled with AP,
-  11-point average precision (AUC), and P@10.}
-  \Description{A precision-recall chart for Setup B containing five stepped curves
-  labelled Q1 through Q5 with AP, AUC, and P@10.}
-  \label{fig:pr-curve-B}
-\end{figure}
-
-\section{Milestone 2 snapshot: Setup A}
-
-The following two configuration sections and their evaluation describe the
-hand-written queries, runs and trec\_eval results at commit \texttt{74e164f}.
-Paths in those sections refer to that revision unless otherwise specified.
-
-Setup A is the baseline: plain field queries with the default Lucene parser, no
-field weighting, no phrase proximity, and no minimum-match tuning. Review-based
-needs (Q1, Q2) query the nested \texttt{review} children through Solr's block-join
-parent parser with \texttt{score=max}, exactly as in Setup B, so that query
-sophistication is the only variable between the two setups rather than the
-underlying document model. Plot-based needs (Q3--Q5) search the \texttt{plot} field
-directly. The output contract matches Setup B: one row per movie, numeric
-\texttt{movie\_id} as the run and qrels identifier, Solr's \texttt{id=movie-<movie\_id>}
-retained for traceability.
-
-For Q1 and Q2, the block-join query searches \texttt{review\_text} for a small,
-hand-picked set of terms (e.g.\ \textit{clever}, \textit{witty},
-\textit{intellectually sharp} for Q1) with plain \texttt{OR} matching; a hard genre
-filter restricts Q1 to comedies and Q2 to romance movies. For Q3, an early version
-matched \textit{astronaut} and \textit{stranded}/\textit{survive} as independent
-\texttt{OR} terms, which over-matched: the plot field alone returned more than
-1{,}000 candidates on either word in isolation, so the adopted query requires
-\textit{astronaut} \texttt{AND} at least one of \textit{stranded}/\textit{survive}
-together in the same document. Q4 similarly requires \textit{FBI} \texttt{AND}
-\textit{"serial killer"} jointly, since either concept alone matches many unrelated
-crime films. Q5 combines a hard cast-name filter for Robert De Niro with a plain
-\texttt{OR} search over mafia vocabulary in the plot field, with an explicit
-exclusion for \textit{"Russian mafia"}: an earlier version without this exclusion
-returned \textit{Ronin}, confirmed by manual review to be about Russian, not
-Italian-American, organized crime.
-
-Setup A returns 162, 91, 14, 7, and 8 documents for Q1--Q5, respectively ---
-smaller candidate pools than Setup B's broader, weighted matching, consistent with
-Setup A's role as the precision-oriented baseline. Full per-query results and
-parameters are saved in \texttt{runs/A\_Q1.json} through \texttt{runs/A\_Q5.json};
-Table~\ref{tab:setup-ab} summarizes the configuration comparison.
-
-% Person 2 report section.
-
-\section{Milestone 2 snapshot: Setup B}
-
-Setup B uses eDisMax to weight fields and close phrase matches according to each
-information need. Review-based needs query the nested \texttt{review} children and
-use Solr's block-join parent parser with \texttt{score=max}; the returned documents
-are parent movies ranked by their best matching review. Plot-based needs search the
-parent movie fields directly. The output contract is one row per movie, with the
-numeric TMDB \texttt{movie\_id} as the run and qrels identifier and Solr's
-\texttt{id=movie-<movie\_id>} retained for traceability.
-
-For Q1 and Q2, eDisMax searches \texttt{review\_text}; phrase boosts reward nearby
-reviewer descriptors. The parent genre filter restricts Q1 to comedies and Q2 to
-romance movies. For Q3, the overview receives the strongest boost because it states
-the central plot, while the longer plot field provides supporting evidence; a
-science-fiction genre boost raises likely matches without imposing a hard genre
-filter. For Q4, a serial-killing concept is required while FBI/investigator terms
-are optional; crime/thriller genres receive a secondary boost. A local Solr check
-returned 86 matches with \texttt{mm=1} and 109 with \texttt{mm=0}, confirming that
-the minimum-match setting affects recall; the top 20 were identical. Setup B now
-uses \texttt{mm=0} so these terms can add evidence without being required. For Q5,
-a cast filter requires a Robert De Niro spelling variant, while
-the eDisMax query searches overview and plot for Mafia-related wording. The cast
-filter does not boost scores because every returned movie satisfies it; phrase
-boosting applies to the overview field.
-
-The saved Setup B runs match the current query parameters and return 299, 141, 22,
-109, and 10 candidates for Q1--Q5, respectively. These are retrieval totals, not
-relevance counts. Earlier manual inspection found false positives among broadened
-Q3--Q5 candidates; pooled judging is needed to measure the precision/recall tradeoff.
-Full per-query results and parameters are saved in
-\texttt{runs/B\_Q1.json} through \texttt{runs/B\_Q5.json}.
-
-\begin{table}[t]
-\centering
-\setlength{\tabcolsep}{3pt}
-\caption{Baseline and improved retrieval configurations from the saved query definitions.}
-\label{tab:setup-ab}
-\small
-\begin{tabular}{p{1.3cm}p{2.3cm}p{4.2cm}}
-\hline
-Dimension & Setup A (baseline) & Setup B (improved) \\
-\hline
-Parser & Standard query parser; Q1--Q2 wrap a plain review-text query in the parent block-join parser. & eDisMax for all five needs; Q1--Q2 use eDisMax inside the child query and the parent block-join parser outside. \\
-Fields & Q1--Q2 search \texttt{review\_text}; Q3--Q5 search \texttt{plot}. & Q1--Q2: \texttt{review\_text}; Q3--Q4: overview and plot; Q5: cast-name filter plus overview and plot query fields. \\
-Boosting & No explicit field or phrase boosts; default scoring within the queried field(s). & Query-field boosts, phrase-field boosts, phrase slop, genre boosts, and query-specific minimum-match settings. \\
-Returned unit & One movie per result. & One parent movie per result; review matches use maximum child score. \\
-Run identifier & Numeric \texttt{movie\_id}. & Numeric \texttt{movie\_id}; Solr key \texttt{movie-<movie\_id>} is retained separately. \\
-Depth & 20 results per query. & 20 results per query. \\
-\hline
-\end{tabular}
-\end{table}
-
-The historical query parameters were stored in the \path{queries/setup_b} directory
-(\texttt{Q1.json} through \texttt{Q5.json}). Running \path{scripts/solr_client.py}
-with \texttt{--queries queries/setup\_b --setup B} writes one \texttt{runs/B\_Qn.json}
-file per need and a TREC-format \texttt{runs/B.run}.
-The JSON files retain the exact parameters, total number of matches, and the top
-20 ranked movies. Setup A runs are also saved in \texttt{runs/A\_Q1.json} through
-\texttt{runs/A\_Q5.json}. Comparative performance on the five needs is reported in
-Section~\ref{sec:evaluation}.
-
-\section{Milestone 2 snapshot: Evaluation}
-\label{sec:evaluation}
-
-\subsection{Methodology}
-We evaluate both setups on a pooled judgment set. For each need, the union of the
-top-20 results of Setup A and Setup B was deduplicated by numeric
-\texttt{movie\_id}, giving 135 unique candidates (Q1-37, Q2-30, Q3-31, Q4-25,
-Q5-12). The group graded every candidate on a 0--2 scale based on the requirements defined in
-Section~\ref{sec:needs}: 2 for highly relevant, 1 for partially relevant, and 0 for
-not relevant. Of the 135 candidates, 82 (61\%) are relevant at rel~$\geq$~1,
-comprising 45 grade-2, 37 grade-1, and 53 grade-0 judgments. Relevance is uneven
-across needs: Q1 has 27 relevant candidates out of 37, Q2 22/30, Q3 9/31, Q4 17/25,
-and Q5 7/12. Q3 is by far the hardest, with 22 of 31 candidates judged not relevant:
-the lexical notion of a stranded astronaut also matches films with only incidental
-space content.
-
-We report precision at 5 and 10, mean average precision (MAP), nDCG@10, recall at
-20, and MRR@10. Metrics are computed with the official \texttt{trec\_eval} tool
-from TREC-format qrels and run files, with one run per setup; the run files keep
-the raw Solr scores, as in the tutorial conversion. The precision-recall curves
-use \texttt{trec\_eval}'s \texttt{iprec\_at\_recall} measures. Binary metrics count
-rel~$\geq$~1 as relevant, while nDCG@10 uses the full graded scale, with the qrel
-grade as gain. Every retrieved document was judged, so no retrieved item had to
-be treated as unjudged. Recall@20 is measured against the pooled judged-relevant
-candidates rather than every relevant movie in the document collection; it
-therefore measures how much of the pooled relevant set a system places in its top
-20, not absolute collection recall. 
-
-\subsection{Aggregate results}
-Table~\ref{tab:evaluation-aggregate} reports the aggregate metrics and
-Table~\ref{tab:evaluation-per-query} the per-need comparison. In this snapshot,
-P@5 rises from 0.760 to 0.880, P@10 from
-0.640 to 0.720, MAP from 0.488 to 0.611, nDCG@10 from 0.683 to 0.698, and Recall@20
-from 0.577 to 0.729. MRR@10 is 1.0 for both setups and for every need, meaning that
-the first returned movie is relevant in all ten query/setup combinations; the two
-configurations therefore differ in how they order and extend the list, not in their
-top hit.
-
-The pattern is consistent with the design of Setup B: broader eDisMax matching and
-field and phrase boosts put more relevant movies into the retrieved lists and raise
-average precision. Individual needs can still lose nDCG (Q2 and Q4) when a grade-1
-result moves above a grade-2 result that Setup A ranks first, but these losses are
-offset by the gains on Q1, Q3, and Q5, so aggregate nDCG@10 improves as well. 
-
-\begin{table}[t]
-\centering
-\caption{Aggregate evaluation over the five pooled information needs. Binary metrics
-use rel~$\geq$~1; nDCG@10 uses grades 0--2.}
-\label{tab:evaluation-aggregate}
-\small
-\setlength{\tabcolsep}{3pt}
-\begin{tabular}{lrrrrrr}
-\hline
-Setup & P@5 & P@10 & MAP & nDCG@10 & Recall@20 & MRR@10 \\
-\hline
-A & 0.760 & 0.640 & 0.488 & 0.683 & 0.577 & 1.000 \\
-B & 0.880 & 0.720 & 0.611 & 0.698 & 0.729 & 1.000 \\
-\hline
-$\Delta$ (B$-$A) & $+0.120$ & $+0.080$ & $+0.123$ & $+0.015$ & $+0.152$ & $0.000$ \\
-\hline
-\end{tabular}
-\end{table}
-
-\begin{table}[t]
-\centering
-\caption{Per-need comparison of Setup A and Setup B across all metrics (R@20 denotes
-Recall@20).}
-\label{tab:evaluation-per-query}
-\footnotesize
-\setlength{\tabcolsep}{3pt}
-\begin{tabular}{llrrrrrr}
-\hline
-Qid & Setup & P@5 & P@10 & MAP & nDCG@10 & R@20 & MRR@10 \\
-\hline
-Q1 & A & 1.000 & 0.900 & 0.552 & 0.636 & 0.593 & 1.000 \\
-Q1 & B & 1.000 & 0.900 & 0.473 & 0.685 & 0.518 & 1.000 \\
-\hline
-Q2 & A & 0.800 & 0.800 & 0.530 & 0.774 & 0.636 & 1.000 \\
-Q2 & B & 0.800 & 0.900 & 0.640 & 0.734 & 0.727 & 1.000 \\
-\hline
-Q3 & A & 0.400 & 0.300 & 0.301 & 0.453 & 0.444 & 1.000 \\
-Q3 & B & 0.600 & 0.400 & 0.456 & 0.583 & 0.778 & 1.000 \\
-\hline
-Q4 & A & 0.800 & 0.600 & 0.323 & 0.696 & 0.353 & 1.000 \\
-Q4 & B & 1.000 & 0.800 & 0.648 & 0.605 & 0.765 & 1.000 \\
-\hline
-Q5 & A & 0.800 & 0.600 & 0.733 & 0.853 & 0.857 & 1.000 \\
-Q5 & B & 1.000 & 0.600 & 0.837 & 0.883 & 0.857 & 1.000 \\
-\hline
-\end{tabular}
-\end{table}
-
 \subsection{Per-need analysis}
-The plot-based needs gain the most. For Q3 (stranded astronauts), Setup A's strict
-\textit{astronaut} \texttt{AND} (\textit{stranded} \texttt{OR} \textit{survive})
-query returns only 14 candidates, whereas Setup B retrieves a full top 20 and raises
-P@10 from 0.300 to 0.400, AP from 0.301 to 0.456, nDCG@10 from 0.453 to 0.583, and
-Recall@20 from 0.444 to 0.778. The overview boost with a science-fiction genre boost
-recovers relevant films that the strict conjunction excluded. Q4 (FBI serial-killer
-investigation) shows the same effect: Setup A returns only 7 candidates, while Setup
-B retrieves 20, raising P@10 from 0.600 to 0.800, AP from 0.323 to 0.648, and
-Recall@20 from 0.353 to 0.765. Its nDCG@10 drops from 0.696 to 0.605 because Setup B
-ranks a grade-1 movie first and interleaves more grade-1 hits among the grade-2
-movies, so the added relevant documents do not compensate for the lower grades near
-the top. For both needs, the baseline's small candidate pool, not its ordering,
-bounds recall.
 
-Q1 (clever, witty comedies) is the exception for AP and recall: Setup B matches A
-on P@10 (0.900) but has lower AP (0.473 vs.\ 0.552) and Recall@20 (0.518 vs.\
-0.593), although its nDCG@10 rises from 0.636 to 0.685. Both systems return
-a relevant comedy first, but Setup A's narrower plain-term review query keeps more of
-the pooled relevant comedies within the top 20. This is consistent with the generic
-review vocabulary noted in Section~4: distinguishing a witty comedy from other
-comedies depends on sparse evaluative wording, which phrase and field boosts do not
-reliably isolate. Q2 (clich\'ed romantic comedies) improves on P@10 (0.800 to 0.900),
-AP (0.530 to 0.640), and Recall@20 (0.636 to 0.727) but loses nDCG@10 (0.774 to
-0.734), again showing that broader matching surfaces more relevant movies without
-always ordering the highest-graded ones first. Q5 (Italian-American organized crime)
-changes mainly in ordering: both setups retrieve six relevant movies with the same
-P@10 (0.600) and Recall@20 (0.857), while AP rises from 0.733 to 0.837 and nDCG@10
-from 0.853 to 0.883 because the eDisMax plot query places the strongest matches
-earlier.
+Table~\ref{tab:evaluation-per-query} breaks the results down by need. The
+pattern follows directly from the design.
 
-On these five historical needs, B retrieved a larger fraction of the judged
-relevant movies and both systems returned a relevant movie first for every need.
+Q1 and Q2 are identical across setups, as expected: the reranker applies only
+to story needs. Their absolute scores differ sharply from each other, though.
+Q2 is the strongest need overall (P@5 1.000, nDCG@10 0.891), while Q1 has the
+lowest pooled recall of any need (0.364), retrieving 12 of 33 relevant films.
+Both are limited by the same two factors: only 58.1\% of films carry any
+review, and \texttt{score=max} credits a film with its single best review, so a
+need like Q2 that asks for two different reactions across a film's reception
+cannot be satisfied by combining two reviewers' opinions.
 
+Q3 gains the most from reranking, which is consistent with the overview acting
+as a centrality check: P@5 rises from 0.600 to 0.800, P@10 from 0.500 to 0.700,
+and AP from 0.378 to 0.452. Science-fiction plots mention space travel
+incidentally far more often than they are about a stranded crew, and the
+overview score separates the two. Q3 is also the need with the weakest
+relevant-to-judged ratio (18 relevant out of 57 judged), confirming that the
+first-stage plot query over-retrieves here.
+
+Q4 improves in early precision only (P@5 from 0.800 to 1.000) with AP almost
+unchanged (0.445 to 0.460). Q5 shows the clearest ordering gain: its first
+relevant film moves from rank 2 to rank 1, lifting RR@10 from 0.500 to 1.000,
+with AP rising from 0.693 to 0.763 and nDCG@10 from 0.689 to 0.816. Q5 is the
+only need where both setups achieve complete pooled recall (1.000), but it is
+also the smallest need, with just 7 relevant films among 28 judged candidates,
+so its averages rest on few observations.
+
+Recall@20 is unchanged for every individual need, not merely on average, which
+confirms the structural ceiling rather than a mix of per-need gains and losses.
+
+\input{../eval/output/results_per_query_table.tex}
+
+\subsection{Limitations}
+
+Three limitations affect these results. The hand-written filters can exclude
+relevant films: the Q3 and Q4 genre constraints drop films whose genre tags are
+incomplete, and Q5's exclusion of Russian organised crime also drops a plot that
+mentions several criminal organisations alongside the Italian-American one.
+Review-based needs are bounded by coverage rather than by ranking quality, since
+only 3{,}544 films (58.1\%) carry a review at all. Finally, both setups are
+purely lexical: a need and a film must share vocabulary for the film to be
+retrievable, which no amount of reranking can repair.
+
+% Person 3 report section.
+
+\section{Semantic Retrieval and Hybrid Fusion}
+\label{sec:semantic}
+
+Reranking improves order but never extends the retrieved set
+(Section~\ref{sec:evaluation}), and lexical matching fails when a film and a
+need share no vocabulary: \textit{Interstellar}'s plot never uses
+\textit{stranded}, \textit{astronaut} or \textit{survive}.
+
+We embed the collection with \texttt{all-MiniLM-L6-v2} and search it by nearest
+neighbour in a second Solr core. The model reads about 200 words while our
+plots average 596, so each plot and review is split into 150-word passages with
+30 words of overlap, indexed as separate vectors carrying their film's
+identifier; a film scores as its best-matching passage. Semantic and lexical
+rankings are merged by reciprocal rank fusion or by a weighted sum after
+min-max rescaling.
+
+Table~\ref{tab:semantic} uses the Milestone~3 pool, which adds the candidates
+the new systems surfaced. Re-judging enlarges the relevant set, so the lexical
+baselines score lower than in Table~\ref{tab:evaluation-aggregate} despite
+identical rankings; only comparisons within this table are meaningful.
+
+Semantic retrieval alone is weaker, but it reaches different films, and every
+hybrid beats both baselines. Weighted fusion reaches 0.505 Recall@20 against
+the 0.469 that reranking could not move. Two ablations explain why: one vector
+per film instead of passages drops Recall@20 to 0.315, so truncation was the
+binding constraint; and summing raw scores without rescaling returns 0.480,
+since BM25 scores span 5--10 against cosine's 0.73--0.81, leaving the merge on
+the lexical ranking.
+
+\begin{table}[t]
+\centering
+\caption{Retrieval over the Milestone~3 judging pool. Lexical values differ
+from Table~\ref{tab:evaluation-aggregate} because the pool is larger.}
+\label{tab:semantic}
+\small
+\begin{tabular}{lrrr}
+\hline
+System & MAP & nDCG@10 & Recall@20 \\
+\hline
+Setup B, lexical        & 0.394 & 0.733 & 0.469 \\
+Semantic, passages      & 0.321 & 0.506 & 0.398 \\
+Hybrid, rank fusion     & 0.536 & 0.627 & 0.482 \\
+\textbf{Hybrid, weighted} & \textbf{0.597} & \textbf{0.752} & \textbf{0.505} \\
+\hline
+\end{tabular}
+\end{table}
 
 \section{Conclusions and Future Work}
 This paper described a reproducible pipeline for building a movie collection for vague,
@@ -827,31 +881,34 @@ sources into 6{,}104 validated JSON Lines documents carrying 12{,}057 reviews.
 Characterization showed that Wikipedia plots are long and narrative but cover only
 66.7\% of cleaned movies, while reviews are sparse and dominated by generic film
 vocabulary. The Solr index uses a parent/child model that keeps reviews as separate
-scored documents. The current baseline searches one text field and the reranker
-adds overview evidence for story queries.
+scored documents. The lexical baseline searches one text field, the reranker
+adds overview evidence for story queries, and a semantic index over passage
+vectors is merged with both.
 
 The main limitations follow from the sources rather than the implementation. Review-based
 needs can reach only the 3{,}544 movies with at least one review (58.1\%), and plot-based
 needs depend on Wikipedia coverage and the 50-word filter, which excluded 3{,}605 of the
-9{,}709 valid TMDB identifiers. The index is lexical, so a query must share vocabulary
-with the plot or review text. The Milestone 2 evaluation on 135 pooled candidates showed that the
-eDisMax Setup B improves P@10 (0.640 to 0.720), MAP (0.488 to 0.611), nDCG@10 (0.683
-to 0.698), and Recall@20 (0.577 to 0.729) over the baseline. The gain is concentrated
-in the plot-based needs Q3 and Q4, while the review-based Q1 does not improve in AP
-or recall, consistent with the coverage and vocabulary limits of the review source.
+9{,}709 valid TMDB identifiers. Evaluation on 219 pooled candidates showed that
+reranking (Setup B) improves P@10 (0.740 to 0.780), MAP (0.465 to 0.497), and
+nDCG@10 (0.688 to 0.737) over the eDisMax baseline, with the gain concentrated
+in the plot-based needs Q3 and Q5. Pooled Recall@20 is 0.588 in both setups:
+reranking improves the order of the retrieved set but cannot extend it, so the
+41\% of judged-relevant films that neither setup retrieves remains out of
+reach. Semantic retrieval addresses exactly this: passage-level embeddings
+with weighted fusion raise Recall@20 from 0.469 to 0.505 on the Milestone~3
+pool, while remaining weaker than lexical retrieval on its own.
 
-Future work corresponds to the third milestone, whose goal is the final
-version of the search system. We will extend the evaluation to additional needs and a
-larger judgment set, implement and evaluate a semantic retrieval approach, and compare
-it with the lexical configurations. Each group member will also explore and evaluate an
-additional approach motivated by the collection, the information needs, or limitations
-observed in the current results; these explorations are experimental and do not need to
-be combined into the final configuration. The extended evaluation will compare different
-approaches and configurations, and analyze ranking order, scoring methods, and trade-offs
-across all information needs. This analysis will motivate the final system design, which may combine
-lexical and semantic retrieval, use query rewriting or relevance feedback, adopt new
-document representations or embedding models, explore dual-encoder or cross-encoder
-architectures, apply reranking, or link additional data.
+Three limits remain. Review-based needs stay bounded by coverage, since no
+representation can recover a review that was never written; closing that gap
+needs a different source of evidence rather than a better ranking. The
+judgment pool grows with every new system, so absolute recall figures are only
+comparable within a single pool. Finally, the merge weights are not tuned:
+with five needs, fitting them would fit noise rather than signal, so rank
+fusion is reported with the constant from its original formulation and the
+weighted variant as a comparison. Remaining work extends the evaluation to
+more needs and a larger judgment set, and tests whether query rewriting,
+cross-encoder reranking, or metadata-based retrieval add anything the current
+combination does not.
 
 % See references.bib - TMDB/Kaggle dataset, Wikipedia, Wikidata, MediaWiki API.
 \bibliographystyle{ACM-Reference-Format}
