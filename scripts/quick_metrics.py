@@ -6,9 +6,8 @@ measures eval/metrics.py produces, using the same conventions documented in
 docs/p1_handoff.md: binary relevance is grade >= 1, and anything retrieved
 but not yet in eval/data/qrels.csv is treated as grade 0.
 
-Because most of the M3 pool is still unjudged, these numbers are provisional
-and will change as more judging happens. Treat them as a snapshot, not a
-final result.
+The full M3 judging pool (eval/data/pool_m3.csv) is judged, so these are
+final numbers, not a snapshot.
 
     python3 scripts/quick_metrics.py
 """
@@ -126,9 +125,7 @@ def main() -> None:
               f"{fmt(row[4]):>9}{fmt(row[5]):>11}")
 
     print()
-    print("PROVISIONAL: most of the M3 pool is still unjudged and counts as not")
-    print("relevant until graded. Numbers will move, sometimes a lot, as judging")
-    print("continues. Do not treat this table as final.")
+    print("Full M3 judging pool is judged. Final numbers.")
 
 
 if __name__ == "__main__":
