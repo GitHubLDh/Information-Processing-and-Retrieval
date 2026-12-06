@@ -847,10 +847,11 @@ rankings are merged by reciprocal rank fusion~\cite{rrf} or by a weighted sum
 after min-max rescaling.
 
 Table~\ref{tab:semantic} uses the Milestone~3 pool, which adds the candidates
-the new systems surfaced. Re-judging enlarges the relevant set, so the lexical
-baselines score lower than in Table~\ref{tab:evaluation-aggregate} despite
-identical rankings~\cite{incomplete-judgments}; only comparisons within this
-table are meaningful.
+the new systems surfaced. Re-judging enlarges the relevant set, which is the
+denominator of pooled recall, so the lexical baselines score lower here than in
+Table~\ref{tab:evaluation-aggregate} while retrieving exactly the same films in
+the same order~\cite{incomplete-judgments}; only comparisons within this table
+are meaningful.
 
 Semantic retrieval alone is weaker, but it reaches different films, and every
 hybrid beats both baselines. Weighted fusion reaches 0.505 Recall@20 against
