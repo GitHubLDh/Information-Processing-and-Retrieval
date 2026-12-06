@@ -1,0 +1,826 @@
+{
+  "system": "m3_lexical",
+  "setup": "m3_lexical",
+  "qid": "Q1",
+  "need": "I want a comedy whose reviewers praise the subtle humor for its clever writing, witty dialogue or intellectually sharp jokes.",
+  "endpoint": "http://localhost:8983/solr/movies/select",
+  "num_found": 987,
+  "query_params": {
+    "q": "{!parent which=\"doc_type:movie\" score=max v=$childq}",
+    "text": "I want a comedy whose reviewers praise the subtle humor for its clever writing, witty dialogue or intellectually sharp jokes.",
+    "qf": "review_text",
+    "mm": "1",
+    "q.op": "OR",
+    "fq": [
+      "doc_type:movie",
+      "genres:comedy"
+    ],
+    "rows": 100,
+    "fl": "movie_id,id,title,score,overview,year",
+    "wt": "json",
+    "childq": "{!edismax v=$text}"
+  },
+  "latency_ms": 36.187,
+  "results": [
+    {
+      "rank": 1,
+      "movie_id": 137,
+      "title": "Groundhog Day",
+      "score": 10.139492,
+      "overview": "A cynical TV weatherman, along with his idealistic producer and his sardonic cameraman, is sent to report on Groundhog Day in the small town of Punxsutawney, where he finds himself repeating the same day over and over.",
+      "year": 1993
+    },
+    {
+      "rank": 2,
+      "movie_id": 5236,
+      "title": "Kiss Kiss Bang Bang",
+      "score": 9.837476,
+      "overview": "A petty thief posing as an actor is brought to Los Angeles for an unlikely audition and finds himself in the middle of a murder investigation along with his high school dream girl and a detective who's been training him for his upcoming role...",
+      "year": 2005
+    },
+    {
+      "rank": 3,
+      "movie_id": 346698,
+      "title": "Barbie",
+      "score": 9.815824,
+      "overview": "Barbie and Ken are having the time of their lives in the colorful and seemingly perfect world of Barbie Land. However, when they get a chance to go to the real world, they soon discover the joys and perils of living among humans.",
+      "year": 2023
+    },
+    {
+      "rank": 4,
+      "movie_id": 533535,
+      "title": "Deadpool & Wolverine",
+      "score": 9.192543,
+      "overview": "A listless Wade Wilson toils away in civilian life with his days as the morally flexible mercenary, Deadpool, behind him. But when his homeworld faces an existential threat, Wade must reluctantly suit-up again with an even more reluctant Wolverine.",
+      "year": 2024
+    },
+    {
+      "rank": 5,
+      "movie_id": 522627,
+      "title": "The Gentlemen",
+      "score": 8.963051,
+      "overview": "American expat Mickey Pearson has built a highly profitable marijuana empire in London. When word gets out that he’s looking to cash out of the business forever it triggers plots, schemes, bribery and blackmail in an attempt to steal his domain out from under him.",
+      "year": 2020
+    },
+    {
+      "rank": 6,
+      "movie_id": 493529,
+      "title": "Dungeons & Dragons: Honor Among Thieves",
+      "score": 8.953368,
+      "overview": "A charming thief and a band of unlikely adventurers undertake an epic heist to retrieve a lost relic, but things go dangerously awry when they run afoul of the wrong people.",
+      "year": 2023
+    },
+    {
+      "rank": 7,
+      "movie_id": 419479,
+      "title": "The Babysitter",
+      "score": 8.793292,
+      "overview": "When Cole stays up past his bedtime, he discovers that his hot babysitter is part of a Satanic cult that will stop at nothing to keep him quiet.",
+      "year": 2017
+    },
+    {
+      "rank": 8,
+      "movie_id": 593643,
+      "title": "The Menu",
+      "score": 8.456525,
+      "overview": "A young couple travels to a remote island to eat at an exclusive restaurant where the chef has prepared a lavish menu, with some shocking surprises.",
+      "year": 2022
+    },
+    {
+      "rank": 9,
+      "movie_id": 546554,
+      "title": "Knives Out",
+      "score": 8.439745,
+      "overview": "When renowned crime novelist Harlan Thrombey is found dead at his estate just after his 85th birthday, the inquisitive and debonair Detective Benoit Blanc is mysteriously enlisted to investigate. From Harlan's dysfunctional family to his devoted staff, Blanc sifts through a web of red herrings and self-serving lies to uncover the truth behind Harlan's untimely death.",
+      "year": 2019
+    },
+    {
+      "rank": 10,
+      "movie_id": 350,
+      "title": "The Devil Wears Prada",
+      "score": 8.346288,
+      "overview": "A young woman from the Midwest gets more than she bargained for when she moves to New York to become a writer and ends up as the assistant to the tyrannical, larger-than-life editor-in-chief of a major fashion magazine.",
+      "year": 2006
+    },
+    {
+      "rank": 11,
+      "movie_id": 748783,
+      "title": "The Garfield Movie",
+      "score": 8.035619,
+      "overview": "Garfield, the world-famous, Monday-hating, lasagna-loving indoor cat, is about to have a wild outdoor adventure! After an unexpected reunion with his long-lost father – scruffy street cat Vic – Garfield and his canine friend Odie are forced from their perfectly pampered life into joining Vic in a hilarious, high-stakes heist.",
+      "year": 2024
+    },
+    {
+      "rank": 12,
+      "movie_id": 583,
+      "title": "Life of Brian",
+      "score": 8.010942,
+      "overview": "Brian Cohen is an average young Jewish man, but through a series of ridiculous events, he gains a reputation as the Messiah. When he's not dodging his followers or being scolded by his shrill mother, the hapless Brian has to contend with the pompous Pontius Pilate and acronym-obsessed members of a separatist movement. Rife with Monty Python's signature absurdity, the tale finds Brian's life paralleling Biblical lore, albeit with many more laughs.",
+      "year": 1979
+    },
+    {
+      "rank": 13,
+      "movie_id": 706693,
+      "title": "Timestalker",
+      "score": 7.8581166,
+      "overview": "Hapless Agnes repeatedly falls for the wrong guy, dies a grim death, and is reincarnated a century later. As she experiences romantic misfortune spanning various eras, Agnes aims to avoid repeat mistakes and finally break the cycle.",
+      "year": 2024
+    },
+    {
+      "rank": 14,
+      "movie_id": 43347,
+      "title": "Love & Other Drugs",
+      "score": 7.744266,
+      "overview": "Maggie is an alluring free spirit who won't let anyone – or anything – tie her down. But she meets her match in Jamie, whose relentless and nearly infallible charm serves him well with the ladies and the cutthroat world of pharmaceutical sales. Maggie and Jamie's evolving relationship takes them both by surprise, as they find themselves under the influence of the ultimate drug: love.",
+      "year": 2010
+    },
+    {
+      "rank": 15,
+      "movie_id": 762,
+      "title": "Monty Python and the Holy Grail",
+      "score": 7.601056,
+      "overview": "King Arthur, accompanied by his squire, recruits his Knights of the Round Table, including Sir Bedevere the Wise, Sir Lancelot the Brave, Sir Robin the Not-Quite-So-Brave-As-Sir-Lancelot and Sir Galahad the Pure. On the way, Arthur battles the Black Knight who, despite having had all his limbs chopped off, insists he can still fight. They reach Camelot, but Arthur decides not  to enter, as \"it is a silly place\".",
+      "year": 1975
+    },
+    {
+      "rank": 16,
+      "movie_id": 818,
+      "title": "Austin Powers in Goldmember",
+      "score": 7.568876,
+      "overview": "The world's most shagadelic spy continues his fight against Dr. Evil. This time, the diabolical doctor and his clone, Mini-Me, team up with a new foe—'70s kingpin Goldmember. While pursuing the team of villains to stop them from world domination, Austin gets help from his dad and an old girlfriend.",
+      "year": 2002
+    },
+    {
+      "rank": 17,
+      "movie_id": 522931,
+      "title": "Hitman's Wife's Bodyguard",
+      "score": 7.2546268,
+      "overview": "The world’s most lethal odd couple – bodyguard Michael Bryce and hitman Darius Kincaid – are back on another life-threatening mission. Still unlicensed and under scrutiny, Bryce is forced into action by Darius's even more volatile wife, the infamous international con artist Sonia Kincaid. As Bryce is driven over the edge by his two most dangerous protectees, the trio get in over their heads in a global plot and soon find that they are all that stand between Europe and a vengeful and powerful madman.",
+      "year": 2021
+    },
+    {
+      "rank": 18,
+      "movie_id": 587792,
+      "title": "Palm Springs",
+      "score": 7.2466288,
+      "overview": "When carefree Nyles and reluctant maid of honor Sarah have a chance encounter at a Palm Springs wedding, things get complicated when they find themselves unable to escape the venue, themselves, or each other.",
+      "year": 2020
+    },
+    {
+      "rank": 19,
+      "movie_id": 37137,
+      "title": "The Naked Gun 2½: The Smell of Fear",
+      "score": 7.037832,
+      "overview": "Bumbling lieutenant Frank Drebin is out to foil the big boys in the energy industry, who intend to suppress technology that will put them out of business.",
+      "year": 1991
+    },
+    {
+      "rank": 20,
+      "movie_id": 816,
+      "title": "Austin Powers: International Man of Mystery",
+      "score": 6.996981,
+      "overview": "As a swinging fashion photographer by day and a groovy British superagent by night, Austin Powers is the '60s' most shagadelic spy. But can he stop megalomaniac Dr. Evil after the bald villain freezes himself and unthaws in the '90s? With the help of sexy sidekick Vanessa Kensington, he just might.",
+      "year": 1997
+    },
+    {
+      "rank": 21,
+      "movie_id": 649609,
+      "title": "Renfield",
+      "score": 6.961006,
+      "overview": "Having grown sick and tired of his centuries as Dracula's lackey, Renfield finds a new lease on life — and maybe even redemption — when he falls for feisty, perennially angry traffic cop Rebecca Quincy.",
+      "year": 2023
+    },
+    {
+      "rank": 22,
+      "movie_id": 844185,
+      "title": "Unfrosted",
+      "score": 6.9547234,
+      "overview": "In a time when breakfast is ruled by milk and cereal, a fierce corporate battle begins over a revolutionary new pastry.",
+      "year": 2024
+    },
+    {
+      "rank": 23,
+      "movie_id": 19382,
+      "title": "Biloxi Blues",
+      "score": 6.938831,
+      "overview": "A Jewish teenager sets three goals: lose his virginity, become a writer, and survive World War II.",
+      "year": 1988
+    },
+    {
+      "rank": 24,
+      "movie_id": 615665,
+      "title": "Holidate",
+      "score": 6.8439956,
+      "overview": "Fed up with being single on holidays, two strangers agree to be each other's platonic plus-ones all year long, only to catch real feelings along the way.",
+      "year": 2020
+    },
+    {
+      "rank": 25,
+      "movie_id": 11282,
+      "title": "Harold & Kumar Go to White Castle",
+      "score": 6.7745094,
+      "overview": "Nerdy accountant Harold and his irrepressible friend, Kumar, get stoned watching television and find themselves utterly bewitched by a commercial for White Castle. Convinced there must be one nearby, the two set out on a late-night odyssey that takes them deep into New Jersey. Somehow, the boys manage to run afoul of rednecks, cops and even a car-stealing Neil Patrick Harris before getting anywhere near their beloved sliders.",
+      "year": 2004
+    },
+    {
+      "rank": 26,
+      "movie_id": 40805,
+      "title": "The Green Hornet",
+      "score": 6.7364073,
+      "overview": "Britt Reid, the heir to the largest newspaper fortune in Los Angeles, is a spoiled playboy who has been, thus far, happy to lead an aimless life. After his father dies, Britt meets Kato, a resourceful company employee. Realizing that they have the talent and resources to make something of their lives, Britt and Kato join forces as costumed crime-fighters to bring down the city's most-powerful criminal, Chudnofsky.",
+      "year": 2011
+    },
+    {
+      "rank": 27,
+      "movie_id": 570480,
+      "title": "Trouble",
+      "score": 6.6881237,
+      "overview": "A pampered dog named Trouble must learn to live in the real world while trying to escape from his former owner's greedy children and must learn how to survive on the big-city streets.",
+      "year": 2019
+    },
+    {
+      "rank": 28,
+      "movie_id": 43074,
+      "title": "Ghostbusters",
+      "score": 6.63215,
+      "overview": "Following a ghost invasion of Manhattan, paranormal enthusiasts Erin Gilbert and Abby Yates, nuclear engineer Jillian Holtzmann, and subway worker Patty Tolan band together to stop the otherworldly threat.",
+      "year": 2016
+    },
+    {
+      "rank": 29,
+      "movie_id": 746036,
+      "title": "The Fall Guy",
+      "score": 6.5685654,
+      "overview": "Fresh off an almost career-ending accident, stuntman Colt Seavers has to track down a missing movie star, solve a conspiracy and try to win back the love of his life while still doing his day job.",
+      "year": 2024
+    },
+    {
+      "rank": 30,
+      "movie_id": 2292,
+      "title": "Clerks",
+      "score": 6.5404167,
+      "overview": "Convenience and video store clerks Dante and Randal are sharp-witted, potty-mouthed and bored out of their minds. So in between needling customers, the counter jockeys play hockey on the roof, visit a funeral home and deal with their love lives.",
+      "year": 1994
+    },
+    {
+      "rank": 31,
+      "movie_id": 2639,
+      "title": "Deconstructing Harry",
+      "score": 6.4966846,
+      "overview": "Writer Harry Block draws inspiration from people he knows, and from events that happened to him, sometimes causing these people to become alienated from him as a result.",
+      "year": 1997
+    },
+    {
+      "rank": 32,
+      "movie_id": 153,
+      "title": "Lost in Translation",
+      "score": 6.3724055,
+      "overview": "Two lost souls visiting Tokyo -- the young, neglected wife of a photographer and a washed-up movie star shooting a TV commercial -- find an odd solace and pensive freedom to be real in each other's company, away from their lives in America.",
+      "year": 2003
+    },
+    {
+      "rank": 33,
+      "movie_id": 639,
+      "title": "When Harry Met Sally...",
+      "score": 6.322014,
+      "overview": "Sex always gets in the way of friendships between men and women. At least, that's what Harry Burns believes. So when Harry meets Sally Albright and a deep friendship blossoms between them, Harry's determined not to let his attraction to Sally destroy it. But when a night of weakness ends in a morning of panic, can the pair avoid succumbing to Harry's fears by remaining friends and admitting they just might be the perfect match for each other?",
+      "year": 1989
+    },
+    {
+      "rank": 34,
+      "movie_id": 269149,
+      "title": "Zootopia",
+      "score": 6.2863064,
+      "overview": "Determined to prove herself, Officer Judy Hopps, the first bunny on Zootopia's police force, jumps at the chance to crack her first case - even if it means partnering with scam-artist fox Nick Wilde to solve the mystery.",
+      "year": 2016
+    },
+    {
+      "rank": 35,
+      "movie_id": 1029955,
+      "title": "Kinds of Kindness",
+      "score": 6.2832456,
+      "overview": "A triptych fable following a man without choice who tries to take control of his own life; a policeman who is alarmed that his wife who was missing-at-sea has returned and seems a different person; and a woman determined to find a specific someone with a special ability, who is destined to become a prodigious spiritual leader.",
+      "year": 2024
+    },
+    {
+      "rank": 36,
+      "movie_id": 268531,
+      "title": "Captain Underpants: The First Epic Movie",
+      "score": 6.2679615,
+      "overview": "Based on the bestselling book series, this outrageous comedy tells the story of George and Harold,  two overly imaginative pranksters who hypnotize their principal into thinking he’s an enthusiastic, yet dimwitted, superhero named Captain Underpants.",
+      "year": 2017
+    },
+    {
+      "rank": 37,
+      "movie_id": 1597,
+      "title": "Meet the Parents",
+      "score": 6.2453322,
+      "overview": "Greg Focker is ready to marry his girlfriend, Pam, but before he pops the question, he must win over her formidable father, humorless former CIA agent Jack Byrnes, at the wedding of Pam's sister. As Greg bends over backward to make a good impression, his visit to the Byrnes home turns into a hilarious series of disasters, and everything that can go wrong does, all under Jack's critical, hawklike gaze.",
+      "year": 2000
+    },
+    {
+      "rank": 38,
+      "movie_id": 436969,
+      "title": "The Suicide Squad",
+      "score": 6.1951714,
+      "overview": "Supervillains Harley Quinn, Bloodsport, Peacemaker and a collection of nutty cons at Belle Reve prison join the super-secret, super-shady Task Force X as they are dropped off at the remote, enemy-infused island of Corto Maltese.",
+      "year": 2021
+    },
+    {
+      "rank": 39,
+      "movie_id": 813,
+      "title": "Airplane!",
+      "score": 6.188148,
+      "overview": "An ex-fighter pilot forced to take over the controls of an airliner when the flight crew succumbs to food poisoning.",
+      "year": 1980
+    },
+    {
+      "rank": 40,
+      "movie_id": 449562,
+      "title": "The Hustle",
+      "score": 6.1101923,
+      "overview": "Two female scam artists, one low rent and the other high class, compete to swindle a naïve tech prodigy out of his fortune. A remake of the 1988 comedy \"Dirty Rotten Scoundrels.\"",
+      "year": 2019
+    },
+    {
+      "rank": 41,
+      "movie_id": 459992,
+      "title": "Long Shot",
+      "score": 6.079993,
+      "overview": "Journalist Fred Flarsky reunites with his childhood crush, Charlotte Field, now one of the most influential women in the world. As she prepares to make a run for the Presidency, Charlotte hires Fred as her speechwriter — much to the dismay of her trusted advisers.",
+      "year": 2019
+    },
+    {
+      "rank": 42,
+      "movie_id": 10189,
+      "title": "Pineapple Express",
+      "score": 6.038851,
+      "overview": "A stoner and his dealer are forced to go on the run from the police after the pothead witnesses a cop commit a murder.",
+      "year": 2008
+    },
+    {
+      "rank": 43,
+      "movie_id": 9493,
+      "title": "Twins",
+      "score": 6.0078316,
+      "overview": "Julius and Vincent Benedict are the results of an experiment that would allow for the perfect child. Julius was planned and grows to athletic proportions. Vincent is an accident and is somewhat smaller in stature. Vincent is placed in an orphanage while Julius is taken to a south seas island and raised by philosophers. Vincent becomes the ultimate low life and is about to be killed by loan sharks.",
+      "year": 1988
+    },
+    {
+      "rank": 44,
+      "movie_id": 680,
+      "title": "Pulp Fiction",
+      "score": 5.987042,
+      "overview": "A burger-loving hit man, his philosophical partner, a drug-addled gangster's moll and a washed-up boxer converge in this sprawling, comedic crime caper. Their adventures unfurl in three stories that ingeniously trip back and forth in time.",
+      "year": 1994
+    },
+    {
+      "rank": 45,
+      "movie_id": 11665,
+      "title": "Get Smart",
+      "score": 5.911655,
+      "overview": "When members of the nefarious crime syndicate KAOS attack the U.S. spy agency Control and the identities of secret agents are compromised, the Chief has to promote hapless but eager analyst Maxwell Smart to field agent. He is partnered with veteran and capable Agent 99, the only spy whose cover remains intact. Can they work together to thwart the evil world-domination plans of KAOS and its crafty operative?",
+      "year": 2008
+    },
+    {
+      "rank": 46,
+      "movie_id": 59436,
+      "title": "Midnight in Paris",
+      "score": 5.8588724,
+      "overview": "While on a trip to Paris with his fiancée's family, a nostalgic screenwriter finds himself mysteriously going back to the 1920s every day at midnight.",
+      "year": 2011
+    },
+    {
+      "rank": 47,
+      "movie_id": 515001,
+      "title": "Jojo Rabbit",
+      "score": 5.8503475,
+      "overview": "Jojo, a lonely German boy during World War II has his world shaken when he learns that his single mother is hiding a Jewish girl in their home. Influenced by a buffoonish imaginary version of Adolf Hitler, he begins to question his beliefs and confront the conflict between propaganda and his own humanity.",
+      "year": 2019
+    },
+    {
+      "rank": 48,
+      "movie_id": 804150,
+      "title": "Cocaine Bear",
+      "score": 5.8065686,
+      "overview": "Inspired by a true story, an oddball group of cops, criminals, tourists and teens converge in a Georgia forest where a 500-pound black bear goes on a murderous rampage after unintentionally ingesting cocaine.",
+      "year": 2023
+    },
+    {
+      "rank": 49,
+      "movie_id": 535581,
+      "title": "The Dead Don't Die",
+      "score": 5.8065476,
+      "overview": "In the sleepy town of Centerville, the lives of a number of interconnected characters are disrupted by the undead.",
+      "year": 2019
+    },
+    {
+      "rank": 50,
+      "movie_id": 565310,
+      "title": "The Farewell",
+      "score": 5.79498,
+      "overview": "A headstrong Chinese-American woman returns to China when her beloved grandmother is given a terminal diagnosis. Billi struggles with her family's decision to keep grandma in the dark about her own illness as they all stage an impromptu wedding to see grandma one last time.",
+      "year": 2019
+    },
+    {
+      "rank": 51,
+      "movie_id": 8467,
+      "title": "Dumb and Dumber",
+      "score": 5.7942457,
+      "overview": "Lloyd and Harry are two men whose stupidity is really indescribable. When Mary, a beautiful woman, loses an important suitcase with money before she leaves for Aspen, the two friends (who have found the suitcase) decide to return it to her. After some \"adventures\" they finally get to Aspen where, using the lost money they live it up and fight for Mary's heart.",
+      "year": 1994
+    },
+    {
+      "rank": 52,
+      "movie_id": 7518,
+      "title": "Over the Hedge",
+      "score": 5.7677827,
+      "overview": "A scheming raccoon fools a mismatched family of forest creatures into helping him repay a debt of food, by invading the new suburban sprawl that popped up while they were hibernating – and learns a lesson about family himself.",
+      "year": 2006
+    },
+    {
+      "rank": 53,
+      "movie_id": 5680,
+      "title": "Elvira: Mistress of the Dark",
+      "score": 5.7633276,
+      "overview": "Arriving in the small town of Fallwell, Massachusetts to claim her inheritance, horror hostess Elvira receives a less than enthusiastic reception from the conservative locals, including her sinister uncle Vincent.",
+      "year": 1988
+    },
+    {
+      "rank": 54,
+      "movie_id": 153518,
+      "title": "The Angry Birds Movie",
+      "score": 5.762867,
+      "overview": "An island populated entirely by happy, flightless birds or almost entirely. In this paradise, Red, a bird with a temper problem, speedy Chuck, and the volatile Bomb have always been outsiders. But when the island is visited by mysterious green piggies, it’s up to these unlikely outcasts to figure out what the pigs are up to.",
+      "year": 2016
+    },
+    {
+      "rank": 55,
+      "movie_id": 284053,
+      "title": "Thor: Ragnarok",
+      "score": 5.760807,
+      "overview": "Thor is imprisoned on the other side of the universe and finds himself in a race against time to get back to Asgard to stop Ragnarok, the destruction of his home-world and the end of Asgardian civilization, at the hands of a powerful new threat, the ruthless Hela.",
+      "year": 2017
+    },
+    {
+      "rank": 56,
+      "movie_id": 766,
+      "title": "Army of Darkness",
+      "score": 5.744203,
+      "overview": "Ash, a handsome, shotgun-toting, chainsaw-armed department store clerk, is time warped backwards into England's Dark Ages, where he romances a beauty and faces legions of the undead.",
+      "year": 1992
+    },
+    {
+      "rank": 57,
+      "movie_id": 1234731,
+      "title": "Anaconda",
+      "score": 5.728441,
+      "overview": "A group of friends facing mid-life crises head to the rainforest with the intention of remaking their favorite movie from their youth, only to find themselves in a fight for their lives against natural disasters, giant snakes and violent criminals.",
+      "year": 2025
+    },
+    {
+      "rank": 58,
+      "movie_id": 34016,
+      "title": "She's Out of My League",
+      "score": 5.7144923,
+      "overview": "When he starts dating drop-dead gorgeous Molly, insecure airport security agent Kirk can't believe it. As his friends and family share their doubts about the relationship lasting, Kirk does everything he can to avoid losing Molly forever.",
+      "year": 2010
+    },
+    {
+      "rank": 59,
+      "movie_id": 7512,
+      "title": "Idiocracy",
+      "score": 5.704882,
+      "overview": "To test its top-secret Human Hibernation Project, the Pentagon picks the most average Americans it can find - an Army private and a prostitute - and sends them to the year 2505 after a series of freak events. But when they arrive, they find a civilization so dumbed-down that they're the smartest people around.",
+      "year": 2006
+    },
+    {
+      "rank": 60,
+      "movie_id": 5072,
+      "title": "Severance",
+      "score": 5.685834,
+      "overview": "Seven employees of an international weapons manufacturer are treated to a team-building weekend at the company’s newly built luxury spa lodge. Things quickly go awry as the colleagues find their corporate weekend sabotaged by a deadly enemy.",
+      "year": 2006
+    },
+    {
+      "rank": 61,
+      "movie_id": 3034,
+      "title": "Young Frankenstein",
+      "score": 5.6443167,
+      "overview": "A young neurosurgeon inherits the castle of his grandfather, the famous Dr. Victor von Frankenstein. In the castle he finds a funny hunchback, a pretty lab assistant and the elderly housekeeper. Young Frankenstein believes that the work of his grandfather was delusional, but when he discovers the book where the mad doctor described his reanimation experiment, he suddenly changes his mind.",
+      "year": 1974
+    },
+    {
+      "rank": 62,
+      "movie_id": 2759,
+      "title": "The Adventures of Priscilla, Queen of the Desert",
+      "score": 5.611598,
+      "overview": "Two drag performers and a transgender woman travel across the desert to perform their unique style of cabaret.",
+      "year": 1994
+    },
+    {
+      "rank": 63,
+      "movie_id": 1299655,
+      "title": "Blue Moon",
+      "score": 5.602417,
+      "overview": "On the evening of March 31, 1943, legendary lyricist Lorenz Hart confronts his shattered self-confidence in Sardi’s bar as his former collaborator, Richard Rodgers, celebrates the opening night of his ground-breaking hit musical, “Oklahoma!”",
+      "year": 2025
+    },
+    {
+      "rank": 64,
+      "movie_id": 620,
+      "title": "Ghostbusters",
+      "score": 5.5925574,
+      "overview": "After losing their academic posts at a prestigious university, a team of parapsychologists goes into business as proton-pack-toting \"ghostbusters\" who exterminate ghouls, hobgoblins and supernatural pests of all stripes. An ad campaign pays off when a knockout cellist hires the squad to purge her swanky digs of demons that appear to be living in her refrigerator.",
+      "year": 1984
+    },
+    {
+      "rank": 65,
+      "movie_id": 592834,
+      "title": "My Spy",
+      "score": 5.5713987,
+      "overview": "A hardened CIA operative finds himself at the mercy of a precocious 9-year-old girl, having been sent undercover to surveil her family.",
+      "year": 2020
+    },
+    {
+      "rank": 66,
+      "movie_id": 674324,
+      "title": "The Banshees of Inisherin",
+      "score": 5.5602207,
+      "overview": "Two lifelong friends find themselves at an impasse when one abruptly ends their relationship, with alarming consequences for both of them.",
+      "year": 2022
+    },
+    {
+      "rank": 67,
+      "movie_id": 353070,
+      "title": "Going in Style",
+      "score": 5.549637,
+      "overview": "Desperate to pay the bills and come through for their loved ones, three lifelong pals risk it all by embarking on a daring bid to knock off the very bank that absconded with their money.",
+      "year": 2017
+    },
+    {
+      "rank": 68,
+      "movie_id": 256591,
+      "title": "Focus",
+      "score": 5.540071,
+      "overview": "Nicky, an accomplished con artist, gets romantically involved with his disciple Jess but later ends their relationship. Years later, she returns as a femme fatale to spoil his plans.",
+      "year": 2015
+    },
+    {
+      "rank": 69,
+      "movie_id": 774370,
+      "title": "Dog Man",
+      "score": 5.5353947,
+      "overview": "When a faithful police dog and his human police officer owner are injured together on the job, a harebrained but life-saving surgery fuses the two of them together and Dog Man is born. Dog Man is sworn to protect and serve—and fetch, sit and roll over. As Dog Man embraces his new identity and strives to impress his Chief, he must stop the pretty evil plots of feline supervillain Petey the Cat.",
+      "year": 2025
+    },
+    {
+      "rank": 70,
+      "movie_id": 37136,
+      "title": "The Naked Gun: From the Files of Police Squad!",
+      "score": 5.52675,
+      "overview": "When the bumbling Lieutenant Frank Drebin investigates events following the shooting of his partner, he stumbles upon an attempt to assassinate Queen Elizabeth II.",
+      "year": 1988
+    },
+    {
+      "rank": 71,
+      "movie_id": 402900,
+      "title": "Ocean's Eight",
+      "score": 5.5216064,
+      "overview": "Debbie Ocean, a criminal mastermind, gathers a crew of female thieves to pull off the heist of the century at New York's annual Met Gala.",
+      "year": 2018
+    },
+    {
+      "rank": 72,
+      "movie_id": 37735,
+      "title": "Easy A",
+      "score": 5.5178337,
+      "overview": "Olive, an average high school student, sees her below-the-radar existence turn around overnight once she decides to use the school's gossip grapevine to advance her social standing. Now her classmates are turning against her and the school board is becoming concerned, including her favorite teacher and the distracted guidance counselor. With the support of her hilariously idiosyncratic parents and a little help from a long-time crush, Olive attempts to take on her notorious new identity and crush the rumor mill once and for all.",
+      "year": 2010
+    },
+    {
+      "rank": 73,
+      "movie_id": 1267905,
+      "title": "The Roses",
+      "score": 5.4852014,
+      "overview": "Life seems easy for picture-perfect couple Ivy and Theo: successful careers, a loving marriage, great kids. But beneath the façade of their supposed ideal life, a storm is brewing – as Theo's career nosedives while Ivy's own ambitions take off, a tinderbox of fierce competition and hidden resentment ignites.",
+      "year": 2025
+    },
+    {
+      "rank": 74,
+      "movie_id": 1064213,
+      "title": "Anora",
+      "score": 5.4850564,
+      "overview": "A young sex worker from Brooklyn gets her chance at a Cinderella story when she meets and impulsively marries the son of an oligarch. Once the news reaches Russia, her fairytale is threatened as his parents set out to get the marriage annulled.",
+      "year": 2024
+    },
+    {
+      "rank": 75,
+      "movie_id": 293660,
+      "title": "Deadpool",
+      "score": 5.48084,
+      "overview": "The origin story of former Special Forces operative turned mercenary Wade Wilson, who, after being subjected to a rogue experiment that leaves him with accelerated healing powers, adopts the alter ego Deadpool. Armed with his new abilities and a dark, twisted sense of humor, Deadpool hunts down the man who nearly destroyed his life.",
+      "year": 2016
+    },
+    {
+      "rank": 76,
+      "movie_id": 46838,
+      "title": "Tucker and Dale vs. Evil",
+      "score": 5.438409,
+      "overview": "Two hillbillies are suspected of being killers by a group of paranoid college kids camping near the duo's West Virginian cabin. As the body count climbs, so does the fear and confusion as the college kids try to seek revenge against the pair.",
+      "year": 2010
+    },
+    {
+      "rank": 77,
+      "movie_id": 752623,
+      "title": "The Lost City",
+      "score": 5.4260445,
+      "overview": "Reclusive author Loretta Sage writes about exotic places in her popular adventure novels that feature a handsome cover model named Alan. While on tour promoting her new book with Alan, Loretta gets kidnapped by an eccentric billionaire who hopes she can lead him to the ancient city's lost treasure that featured in her latest story. Alan, determined to prove he can be a hero in real life and not just on the pages of her books, sets off to rescue her.",
+      "year": 2022
+    },
+    {
+      "rank": 78,
+      "movie_id": 539681,
+      "title": "DC League of Super-Pets",
+      "score": 5.410457,
+      "overview": "When Superman and the rest of the Justice League are kidnapped, Krypto the Super-Dog must convince a rag-tag shelter pack - Ace the hound, PB the potbellied pig, Merton the turtle and Chip the squirrel - to master their own newfound powers and help him rescue the superheroes.",
+      "year": 2022
+    },
+    {
+      "rank": 79,
+      "movie_id": 90,
+      "title": "Beverly Hills Cop",
+      "score": 5.353429,
+      "overview": "Fast-talking, quick-thinking Detroit street cop Axel Foley has bent more than a few rules and regs in his time, but when his best friend is murdered, he heads to sunny Beverly Hills to work the case like only he can.",
+      "year": 1984
+    },
+    {
+      "rank": 80,
+      "movie_id": 929204,
+      "title": "Wallace & Gromit: Vengeance Most Fowl",
+      "score": 5.3259525,
+      "overview": "Gromit’s concern that Wallace is becoming too dependent on his inventions proves justified, when Wallace invents a “smart” gnome that seems to develop a mind of its own. When it emerges that a vengeful figure from the past might be masterminding things, it falls to Gromit to battle sinister forces and save his master… or Wallace may never be able to invent again!",
+      "year": 2024
+    },
+    {
+      "rank": 81,
+      "movie_id": 496243,
+      "title": "Parasite",
+      "score": 5.3079743,
+      "overview": "All unemployed, Ki-taek's family takes peculiar interest in the wealthy and glamorous Parks for their livelihood until they get entangled in an unexpected incident.",
+      "year": 2019
+    },
+    {
+      "rank": 82,
+      "movie_id": 999582,
+      "title": "Babes",
+      "score": 5.2994423,
+      "overview": "After getting pregnant from a one-night stand, a single woman leans on her married best friend and mother of two to guide her through gestation and beyond.",
+      "year": 2024
+    },
+    {
+      "rank": 83,
+      "movie_id": 71668,
+      "title": "Piranha 3DD",
+      "score": 5.2966022,
+      "overview": "After the events at Lake Victoria, the prehistoric school of blood-thirsty piranhas make their way into swimming pools, plumbing, and a newly opened water park.",
+      "year": 2012
+    },
+    {
+      "rank": 84,
+      "movie_id": 573435,
+      "title": "Bad Boys: Ride or Die",
+      "score": 5.2752748,
+      "overview": "After their late former Captain is framed, Lowrey and Burnett try to clear his name, only to end up on the run themselves.",
+      "year": 2024
+    },
+    {
+      "rank": 85,
+      "movie_id": 297222,
+      "title": "PK",
+      "score": 5.2735624,
+      "overview": "A stranger in the city asks questions no one has asked before. Known only by his initials, the man's innocent questions and childlike curiosity take him on a journey of love, laughter and letting go.",
+      "year": 2014
+    },
+    {
+      "rank": 86,
+      "movie_id": 287947,
+      "title": "Shazam!",
+      "score": 5.271967,
+      "overview": "A boy is given the ability to become an adult superhero in times of need with a single magic word.",
+      "year": 2019
+    },
+    {
+      "rank": 87,
+      "movie_id": 1035259,
+      "title": "The Naked Gun",
+      "score": 5.2481894,
+      "overview": "Only one man has the particular set of skills... to lead Police Squad and save the world: Lt. Frank Drebin Jr. Following in his father's footsteps, he must solve a murder case to prevent Police Squad from closure.",
+      "year": 2025
+    },
+    {
+      "rank": 88,
+      "movie_id": 278154,
+      "title": "Ice Age: Collision Course",
+      "score": 5.2481008,
+      "overview": "Set after the events of Continental Drift, Scrat's epic pursuit of his elusive acorn catapults him outside of Earth, where he accidentally sets off a series of cosmic events that transform and threaten the planet. To save themselves from peril, Manny, Sid, Diego, and the rest of the herd leave their home and embark on a quest full of thrills and spills, highs and lows, laughter and adventure while traveling to exotic new lands and locations.",
+      "year": 2016
+    },
+    {
+      "rank": 89,
+      "movie_id": 974635,
+      "title": "Hit Man",
+      "score": 5.243474,
+      "overview": "A mild-mannered professor moonlighting as a fake hit man in police stings ignites a chain reaction of trouble when he falls for a potential client.",
+      "year": 2024
+    },
+    {
+      "rank": 90,
+      "movie_id": 263109,
+      "title": "Shaun the Sheep Movie",
+      "score": 5.209484,
+      "overview": "When Shaun decides to take the day off and have some fun, he gets a little more action than he bargained for. A mix up with the Farmer, a caravan and a very steep hill lead them all to the Big City and it's up to Shaun and the flock to return everyone safely to the green grass of home.",
+      "year": 2015
+    },
+    {
+      "rank": 91,
+      "movie_id": 9273,
+      "title": "Ace Ventura: When Nature Calls",
+      "score": 5.200639,
+      "overview": "Summoned from an ashram in Tibet, Ace finds himself on a perilous journey into the jungles of Africa to find Shikaka, the missing sacred animal of the friendly Wachati tribe. He must accomplish this before the wedding of the Wachati's Princess to the prince of the warrior Wachootoos. If Ace fails, the result will be a vicious tribal war.",
+      "year": 1995
+    },
+    {
+      "rank": 92,
+      "movie_id": 315162,
+      "title": "Puss in Boots: The Last Wish",
+      "score": 5.14133,
+      "overview": "Puss in Boots discovers that his passion for adventure has taken its toll: He has burned through eight of his nine lives, leaving him with only one life left. Puss sets out on an epic journey to find the mythical Last Wish and restore his nine lives.",
+      "year": 2022
+    },
+    {
+      "rank": 93,
+      "movie_id": 1011985,
+      "title": "Kung Fu Panda 4",
+      "score": 5.1280556,
+      "overview": "Po is gearing up to become the spiritual leader of his Valley of Peace, but also needs someone to take his place as Dragon Warrior. As such, he will train a new kung fu practitioner for the spot and will encounter a villain called the Chameleon who conjures villains from the past.",
+      "year": 2024
+    },
+    {
+      "rank": 94,
+      "movie_id": 7552,
+      "title": "Fun with Dick and Jane",
+      "score": 5.1219835,
+      "overview": "After Dick Harper loses his job at Globodyne in an Enron-esque collapse, he and his wife, Jane, turn to crime in order to handle the massive debt they now face. Two intelligent people, Dick and Jane actually get pretty good at robbing people and even enjoy it -- but they have second thoughts when they're reminded that crime can hurt innocent people. When the couple hears that Globodyne boss Jack McCallister actually swindled the company, they plot revenge.",
+      "year": 2005
+    },
+    {
+      "rank": 95,
+      "movie_id": 787699,
+      "title": "Wonka",
+      "score": 5.1050477,
+      "overview": "Willy Wonka – chock-full of ideas and determined to change the world one delectable bite at a time – is proof that the best things in life begin with a dream, and if you’re lucky enough to meet Willy Wonka, anything is possible.",
+      "year": 2023
+    },
+    {
+      "rank": 96,
+      "movie_id": 868759,
+      "title": "Ghosted",
+      "score": 5.0989685,
+      "overview": "Salt-of-the-earth Cole falls head over heels for enigmatic Sadie—but then makes the shocking discovery that she's a secret agent. Before they can decide on a second date, Cole and Sadie are swept away on an international adventure to save the world.",
+      "year": 2023
+    },
+    {
+      "rank": 97,
+      "movie_id": 810,
+      "title": "Shrek the Third",
+      "score": 5.0830026,
+      "overview": "The King of Far Far Away has died and Shrek and Fiona are to become King & Queen. However, Shrek wants to return to his cozy swamp and live in peace and quiet, so when he finds out there is another heir to the throne, they set off to bring him back to rule the kingdom.",
+      "year": 2007
+    },
+    {
+      "rank": 98,
+      "movie_id": 620725,
+      "title": "Jexi",
+      "score": 5.0814347,
+      "overview": "Phil's new phone comes with an unexpected feature, Jexi...an A.I. determined to keep him all to herself in a comedy about what can happen when you love your phone more than all else.",
+      "year": 2019
+    },
+    {
+      "rank": 99,
+      "movie_id": 49444,
+      "title": "Kung Fu Panda 2",
+      "score": 5.077738,
+      "overview": "Po is finally living the dream as the Dragon Warrior—until a dark secret from his past comes roaring back. When the ruthless peacock lord Shen unleashes a terrifying new weapon to wipe out kung fu itself, Po and the Furious Five race across China to put an end to his plans. But if Po is to have any hope of stopping him, he must first unravel the mystery of where he came from and come to terms with his trauma.",
+      "year": 2011
+    },
+    {
+      "rank": 100,
+      "movie_id": 391713,
+      "title": "Lady Bird",
+      "score": 5.075324,
+      "overview": "Lady Bird McPherson, a strong willed, deeply opinionated, artistic 17 year old comes of age in Sacramento. Her relationship with her mother and her upbringing are questioned and tested as she plans to head off to college.",
+      "year": 2017
+    }
+  ]
+}
