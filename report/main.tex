@@ -569,7 +569,8 @@ sentence, picks out keywords, or branches on the query identifier, so the
 difference between them is confined to the ranking configuration.
 
 Setup A is the baseline. It uses the eDisMax query parser over a single text
-field, with \texttt{mm=1} and \texttt{q.op=OR}, and deliberately omits the
+field, with \texttt{mm=1} and \texttt{q.op=OR}, ranking matches by Solr's
+default BM25 similarity~\cite{bm25}, and deliberately omits the
 features that distinguish Setup B: no field weighting, no phrase proximity, and
 no reranking. The field depends on where the evidence for a need lives. Needs
 about audience reception (Q1, Q2) search \texttt{review\_text}; needs about
@@ -673,7 +674,8 @@ Relevance was assessed manually at the movie level, following the per-need
 criteria of Section~\ref{sec:needs}, on a graded scale: 2 for a clear match, 1
 for a partial match, 0 for not relevant. Judgments were pooled rather than
 exhaustive, because the collection holds 6{,}104 movies, so judging every movie
-against every need is infeasible. The union of both setups' top 20 results was
+against every need is infeasible. Pooled judgments are necessarily incomplete,
+which is known to affect retrieval measures~\cite{incomplete-judgments}. The union of both setups' top 20 results was
 assembled per need, giving 100 distinct query--movie pairs for the current
 runs, all of which were judged. Combined with judgments accumulated from
 earlier configurations, 219 assessed pairs are available; 84 of these were newly
@@ -715,7 +717,7 @@ before adopting the reranker (Table~\ref{tab:rerank-selection}). Adding
 \texttt{overview} directly to the first-stage query, as a second weighted
 field, performed worst: it changed which candidates were retrieved at all and
 displaced relevant Q3 films, whose AP fell from 0.378 to 0.228, while pooled
-recall dropped from 0.588 to 0.572. Reciprocal rank fusion of the two rankings,
+recall dropped from 0.588 to 0.572. Reciprocal rank fusion~\cite{rrf} of the two rankings,
 scoring each candidate by $\sum 1/(60 + \mathrm{rank})$, recovered early
 precision but lost the most recall (0.561), because a film ranked highly by only
 one of the two lists can be displaced by films ranked moderately by both.
@@ -835,18 +837,20 @@ Reranking improves order but never extends the retrieved set
 need share no vocabulary: \textit{Interstellar}'s plot never uses
 \textit{stranded}, \textit{astronaut} or \textit{survive}.
 
-We embed the collection with \texttt{all-MiniLM-L6-v2} and search it by nearest
-neighbour in a second Solr core. The model reads about 200 words while our
+We embed the collection with \texttt{all-MiniLM-L6-v2}, a sentence-transformer
+model mapping text to vectors comparable by cosine similarity~\cite{sbert}, and
+search it by nearest neighbour in a second Solr core. The model reads about 200 words while our
 plots average 596, so each plot and review is split into 150-word passages with
 30 words of overlap, indexed as separate vectors carrying their film's
 identifier; a film scores as its best-matching passage. Semantic and lexical
-rankings are merged by reciprocal rank fusion or by a weighted sum after
-min-max rescaling.
+rankings are merged by reciprocal rank fusion~\cite{rrf} or by a weighted sum
+after min-max rescaling.
 
 Table~\ref{tab:semantic} uses the Milestone~3 pool, which adds the candidates
 the new systems surfaced. Re-judging enlarges the relevant set, so the lexical
 baselines score lower than in Table~\ref{tab:evaluation-aggregate} despite
-identical rankings; only comparisons within this table are meaningful.
+identical rankings~\cite{incomplete-judgments}; only comparisons within this
+table are meaningful.
 
 Semantic retrieval alone is weaker, but it reaches different films, and every
 hybrid beats both baselines. Weighted fusion reaches 0.505 Recall@20 against
