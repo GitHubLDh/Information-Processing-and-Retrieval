@@ -853,9 +853,17 @@ Table~\ref{tab:evaluation-aggregate} while retrieving exactly the same films in
 the same order~\cite{incomplete-judgments}; only comparisons within this table
 are meaningful.
 
-Semantic retrieval alone is weaker, but it reaches different films, and every
-hybrid beats both baselines. Weighted fusion reaches 0.505 Recall@20 against
-the 0.469 that reranking could not move. Two ablations explain why: one vector
+Semantic retrieval alone is weaker, but the aggregate hides a sharp per-need
+split. It wins Q3 outright, raising Recall@20 from 0.294 to 0.559 with a
+perfect P@10, because a stranded crew is a situation plots describe in many
+different words. It loses the needs that turn on specific terms or on a
+distinction between near neighbours: Q4 matches \textit{FBI} and
+\textit{serial killer} literally, and Q5 must separate Italian-American from
+Russian organised crime, which sit close together in vector space. The two
+systems therefore fail on different needs, and it is this complementarity, not
+an overall advantage, that the hybrids exploit: every hybrid beats both
+baselines, and weighted fusion reaches 0.505 Recall@20 against the 0.469 that
+reranking could not move. Two ablations explain why: one vector
 per film instead of passages drops Recall@20 to 0.315, so truncation was the
 binding constraint; and summing raw scores without rescaling returns 0.480,
 since BM25 scores span 5--10 against cosine's 0.73--0.81, leaving the merge on
