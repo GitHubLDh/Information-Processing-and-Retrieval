@@ -1,0 +1,42 @@
+{
+  "add-field-type": [
+    {
+      "name": "textFoldLower",
+      "class": "solr.TextField",
+      "indexAnalyzer": {
+        "tokenizer": { "class": "solr.StandardTokenizerFactory" },
+        "filters": [
+          { "class": "solr.ASCIIFoldingFilterFactory", "preserveOriginal": false },
+          { "class": "solr.LowerCaseFilterFactory" },
+          { "class": "solr.StopFilterFactory", "words": "lang/stopwords_en.txt", "ignoreCase": true },
+          { "class": "solr.KStemFilterFactory" }
+        ]
+      },
+      "queryAnalyzer": {
+        "tokenizer": { "class": "solr.StandardTokenizerFactory" },
+        "filters": [
+          { "class": "solr.ASCIIFoldingFilterFactory", "preserveOriginal": false },
+          { "class": "solr.LowerCaseFilterFactory" },
+          { "class": "solr.StopFilterFactory", "words": "lang/stopwords_en.txt", "ignoreCase": true },
+          { "class": "solr.KStemFilterFactory" }
+        ]
+      }
+    },
+    {
+      "name": "movieVector",
+      "class": "solr.DenseVectorField",
+      "vectorDimension": 384,
+      "similarityFunction": "cosine",
+      "knnAlgorithm": "hnsw"
+    }
+  ],
+  "add-field": [
+    { "name": "movie_id", "type": "plong", "indexed": true, "stored": true, "multiValued": false },
+    { "name": "source", "type": "string", "indexed": true, "stored": true, "multiValued": false },
+    { "name": "title", "type": "string", "indexed": false, "stored": true, "multiValued": false },
+    { "name": "year", "type": "pint", "indexed": false, "stored": true, "multiValued": false },
+    { "name": "text", "type": "string", "indexed": false, "stored": true, "multiValued": false },
+    { "name": "genres", "type": "textFoldLower", "indexed": true, "stored": true, "multiValued": true },
+    { "name": "vector", "type": "movieVector", "indexed": true, "stored": false, "multiValued": false }
+  ]
+}
