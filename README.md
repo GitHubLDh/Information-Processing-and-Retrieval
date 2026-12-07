@@ -59,6 +59,7 @@ scripts/
   demo_queries.py         prints a side-by-side A/B demo against the running index
   verify_index.py         checks the indexed collection against the source documents
   fuse.py                 merges two or more TREC runs with RRF or weighted score fusion
+  cross_encoder_rerank.py re-ranks Setup B's top-X with a MiniLM cross-encoder over plot/review passages
 
 eval/
   README.md         evaluation workflow and directory layout
