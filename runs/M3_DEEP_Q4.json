@@ -1,0 +1,827 @@
+{
+  "system": "m3_lexical",
+  "setup": "m3_lexical",
+  "qid": "Q4",
+  "need": "An FBI agent investigates a series of murders by a serial killer in a crime film or thriller.",
+  "endpoint": "http://localhost:8983/solr/movies/select",
+  "num_found": 1518,
+  "query_params": {
+    "q": "{!edismax v=$text}",
+    "text": "An FBI agent investigates a series of murders by a serial killer in a crime film or thriller.",
+    "qf": "plot",
+    "mm": "1",
+    "q.op": "OR",
+    "fq": [
+      "doc_type:movie",
+      "genres:(crime OR thriller)"
+    ],
+    "rows": 100,
+    "fl": "movie_id,id,title,score,overview,year",
+    "wt": "json",
+    "overviewq": "{!edismax qf=overview v=$text}",
+    "rq": "{!rerank reRankQuery=$overviewq reRankDocs=20 reRankWeight=1}"
+  },
+  "latency_ms": 12.94,
+  "results": [
+    {
+      "rank": 1,
+      "movie_id": 339527,
+      "title": "Solace",
+      "score": 18.983631,
+      "overview": "A psychic doctor, John Clancy, works with an FBI special agent in search of a serial killer.",
+      "year": 2015
+    },
+    {
+      "rank": 2,
+      "movie_id": 181283,
+      "title": "Child 44",
+      "score": 18.832148,
+      "overview": "Set in Stalin-era Soviet Union, a disgraced MGB agent is dispatched to investigate a series of child murders -- a case that begins to connect with the very top of party leadership.",
+      "year": 2015
+    },
+    {
+      "rank": 3,
+      "movie_id": 12395,
+      "title": "Thunderheart",
+      "score": 16.72765,
+      "overview": "A young mixed-blood FBI agent is assigned to work with a cynical veteran investigator on a murder on a poverty-stricken Sioux reservation.",
+      "year": 1992
+    },
+    {
+      "rank": 4,
+      "movie_id": 10871,
+      "title": "Switchback",
+      "score": 16.621668,
+      "overview": "After FBI agent Frank Lacrosse believes his son was kidnapped by a notorious serial killer, he travels to Amarillo, Texas, where he believes the murderer is in hiding. Although officially taken off the case because of its personal significance to him, Frank continues to pursue the killer, causing concern for local sheriff Buck Olmstead. When another victim pops up at a nearby car garage, Frank knows that he is as close as he'll ever be to tracking down the elusive killer.",
+      "year": 1997
+    },
+    {
+      "rank": 5,
+      "movie_id": 542130,
+      "title": "Waikiki",
+      "score": 16.088037,
+      "overview": "A couple of private eyes, a laid-back Californian and a streetwise New Yorker, team up to track down a killer in Hawaii known as \"The Cane Field Murderer\" in this unsuccessful pilot to a detective series.",
+      "year": 1980
+    },
+    {
+      "rank": 6,
+      "movie_id": 3432,
+      "title": "Mr. Brooks",
+      "score": 14.774246,
+      "overview": "A psychological thriller about a man who is sometimes controlled by his murder-and-mayhem-loving alter ego.",
+      "year": 2007
+    },
+    {
+      "rank": 7,
+      "movie_id": 9411,
+      "title": "Fallen",
+      "score": 14.165734,
+      "overview": "Homicide detective John Hobbes witnesses the execution of serial killer Edgar Reese. Soon after the execution the killings start again, and they are very similar to Reese's style.",
+      "year": 1998
+    },
+    {
+      "rank": 8,
+      "movie_id": 3489,
+      "title": "88 Minutes",
+      "score": 13.741142,
+      "overview": "Famed forensic psychiatrist Dr. Jack Gramm enjoys a reputation as one of the most sought-after profilers around. His expert testimony has resulted in the conviction of many criminals, including serial killer Jon Forster. On the eve of Forster's execution, one of Gramm's students is murdered in a vicious copycat crime, and Gramm himself receives an ominous message informing him that he has less than 90 minutes to live.",
+      "year": 2007
+    },
+    {
+      "rank": 9,
+      "movie_id": 12149,
+      "title": "Frailty",
+      "score": 13.712046,
+      "overview": "A mysterious man arrives at the offices of an FBI agent and recounts his childhood: how his religious fanatic father received visions telling him to kill people who were in fact \"demons.\"",
+      "year": 2002
+    },
+    {
+      "rank": 10,
+      "movie_id": 995926,
+      "title": "I, the Executioner",
+      "score": 13.565525,
+      "overview": "The veteran detective Seo Do-cheol and his team at Major Crimes, relentless in their pursuit of criminals, join forces with rookie cop Park Sun-woo to track down a serial killer who has plunged the nation into turmoil.",
+      "year": 2024
+    },
+    {
+      "rank": 11,
+      "movie_id": 6498,
+      "title": "Nightwatch",
+      "score": 13.37566,
+      "overview": "Martin, a law student, takes up a job as a nightwatchman at a mortuary to fund his studies. But the mortuary harbours a dark secret, and he has to find the truth before he is implicated in a serial murder case.",
+      "year": 1994
+    },
+    {
+      "rank": 12,
+      "movie_id": 581528,
+      "title": "The Gangster, the Cop, the Devil",
+      "score": 13.367529,
+      "overview": "After barely surviving a brutal attack by a sadistic serial killer, crime boss Jang Dong-su is left humiliated. Determined to catch the killer known as K, he forms an uneasy alliance with Jung Tae-seok, a relentless and incorruptible detective who often disrupts his illegal business. However, while Jang Dong-su wants K dead, Jung Tae-suk is determined to bring him to justice. With a deal in place—whoever finds K first will decide his fate—the hunt begins, blurring the lines between crime and law.",
+      "year": 2019
+    },
+    {
+      "rank": 13,
+      "movie_id": 11322,
+      "title": "Public Enemies",
+      "score": 11.100231,
+      "overview": "Depression-era bank robber John Dillinger's charm and audacity endear him to much of America's downtrodden public, but he's also a thorn in the side of J. Edgar Hoover and the fledgling FBI. Desperate to capture the elusive outlaw, Hoover makes Dillinger his first Public Enemy Number One and assigns his top agent, Melvin Purvis, the task of bringing him in dead or alive.",
+      "year": 2009
+    },
+    {
+      "rank": 14,
+      "movie_id": 9437,
+      "title": "Kiss the Girls",
+      "score": 10.847295,
+      "overview": "Forensic psychologist and detective Alex Cross travels to North Carolina and teams with escaped kidnap victim Kate McTiernan to hunt down \"Casanova,\" a serial killer who abducts strong-willed women and forces them to submit to his demands. The trail leads to Los Angeles, where the duo discovers that the psychopath may not be working alone.",
+      "year": 1997
+    },
+    {
+      "rank": 15,
+      "movie_id": 13572,
+      "title": "Twisted",
+      "score": 9.919254,
+      "overview": "Recently promoted and transferred to the homicide division, Inspector Jessica Shepard feels pressure to prove herself -- and what better way than by solving San Francisco's latest murder? However, as Shepard and her partner, Mike Delmarco, soon discover, the victim shared a romantic connection to her. As more of Shepard's ex-lovers turn up dead, her mind starts to become unstable, and she begins to wonder if she could be the very killer she's trying to track down.",
+      "year": 2004
+    },
+    {
+      "rank": 16,
+      "movie_id": 261023,
+      "title": "Black Mass",
+      "score": 9.785801,
+      "overview": "The true story of Whitey Bulger, the brother of a state senator and the most infamous violent criminal in the history of South Boston, who became an FBI informant to take down a Mafia family invading his turf.",
+      "year": 2015
+    },
+    {
+      "rank": 17,
+      "movie_id": 15472,
+      "title": "The Girl with the Dragon Tattoo",
+      "score": 9.671224,
+      "overview": "Swedish thriller based on Stieg Larsson's novel about a male journalist and a young female hacker. In the opening of the movie, Mikael Blomkvist, a middle-aged publisher for the magazine Millennium, loses a libel case brought by corrupt Swedish industrialist Hans-Erik Wennerström. Nevertheless, he is hired by Henrik Vanger in order to solve a cold case, the disappearance of Vanger's niece",
+      "year": 2009
+    },
+    {
+      "rank": 18,
+      "movie_id": 62835,
+      "title": "Colombiana",
+      "score": 9.062394,
+      "overview": "After witnessing her parents’ murder as a child in Bogota, Cataleya Restrepo grows up to be a stone-cold assassin. She works for her uncle as a hitman by day, but her personal time is spent engaging in vigilante murders that she hopes will lead her to her ultimate target: the mobster responsible for her parents' death.",
+      "year": 2011
+    },
+    {
+      "rank": 19,
+      "movie_id": 881164,
+      "title": "Boston Strangler",
+      "score": 7.8382897,
+      "overview": "Reporters Loretta McLaughlin and Jean Cole bravely pursue the story of the Boston Strangler at great personal risk, putting their own lives on the line in their quest to uncover the truth.",
+      "year": 2023
+    },
+    {
+      "rank": 20,
+      "movie_id": 112205,
+      "title": "The Family",
+      "score": 7.2367387,
+      "overview": "After ratting out his Mafia cohorts, Giovanni Manzoni and his family enter the Witness Protection Program and relocate to a sleepy town in France. Despite the best efforts of their handler to keep them in line, Giovanni (now called Fred Blake), his wife and children can't help but resort to doing things the \"family\" way. However, their dependence on such old habits places everyone in danger from vengeful mobsters.",
+      "year": 2013
+    },
+    {
+      "rank": 21,
+      "movie_id": 818397,
+      "title": "Memory",
+      "score": 7.1524568,
+      "overview": "Alex, an assassin-for-hire, finds that he's become a target after he refuses to complete a job for a dangerous criminal organization. With the crime syndicate and FBI in hot pursuit, Alex has the skills to stay ahead, except for one thing: he is struggling with severe memory loss, affecting his every move. Alex must question his every action and whom he can ultimately trust.",
+      "year": 2022
+    },
+    {
+      "rank": 22,
+      "movie_id": 253306,
+      "title": "Housebound",
+      "score": 7.1471505,
+      "overview": "When Kylie Bucknell is sentenced to home detention, she's forced to come to terms with her unsociable behaviour, her blabbering mother and a hostile spirit who seems less than happy about the new living arrangement.",
+      "year": 2014
+    },
+    {
+      "rank": 23,
+      "movie_id": 934433,
+      "title": "Scream VI",
+      "score": 6.8493576,
+      "overview": "Following the latest Ghostface killings, the four survivors leave Woodsboro behind and start a fresh chapter.",
+      "year": 2023
+    },
+    {
+      "rank": 24,
+      "movie_id": 602269,
+      "title": "The Little Things",
+      "score": 6.8049498,
+      "overview": "Deputy Sheriff Joe \"Deke\" Deacon joins forces with Sgt. Jim Baxter to search for a serial killer who's terrorizing Los Angeles. As they track the culprit, Baxter is unaware that the investigation is dredging up echoes of Deke's past, uncovering disturbing secrets that could threaten more than his case.",
+      "year": 2021
+    },
+    {
+      "rank": 25,
+      "movie_id": 65754,
+      "title": "The Girl with the Dragon Tattoo",
+      "score": 6.7406406,
+      "overview": "Disgraced journalist Mikael Blomkvist investigates the disappearance of a weary patriarch's niece from 40 years ago. He is aided by the pierced, tattooed, punk computer hacker named Lisbeth Salander. As they work together in the investigation, Blomkvist and Salander uncover immense corruption beyond anything they have ever imagined.",
+      "year": 2011
+    },
+    {
+      "rank": 26,
+      "movie_id": 347757,
+      "title": "Worry Dolls",
+      "score": 6.7082314,
+      "overview": "A brutal serial killer is finally gunned down in the middle of carrying out one last heinous act of bloody murder. In the maniac’s possession, a box of Guatemalan talismans, which mistakenly end up being sold as charm jewelry in Chloe’s Collectables thrift shop. Soon those who bought the Worry Dolls begin to act strangely out of character and cause another rash of senseless slaughter. An ancient curse is consuming the city and pits a hardened detective against the clock to save his 8 year-old daughter’s life.",
+      "year": 2016
+    },
+    {
+      "rank": 27,
+      "movie_id": 15196,
+      "title": "Clue",
+      "score": 6.7055583,
+      "overview": "Clue finds six colorful dinner guests gathered at the mansion of their host, Mr. Boddy -- who turns up dead after his secret is exposed: He was blackmailing all of them. With the killer among them, the guests and Boddy's chatty butler must suss out the culprit before the body count rises.",
+      "year": 1985
+    },
+    {
+      "rank": 28,
+      "movie_id": 11423,
+      "title": "Memories of Murder",
+      "score": 6.6434827,
+      "overview": "A sadistic serial rapist and murderer of young women terrorizes a small province in 1980s South Korea. To prevent further crimes, three increasingly desperate detectives with conflicting methods race against time to unravel the violent mind of the killer in a futile effort to solve the case.",
+      "year": 2003
+    },
+    {
+      "rank": 29,
+      "movie_id": 693827,
+      "title": "Lansky",
+      "score": 6.55762,
+      "overview": "When the aging Meyer Lansky is investigated one last time by the Feds who suspect he has stashed away millions of dollars over half a century, the retired gangster spins a dizzying tale, revealing the untold truth about his life as the notorious boss of Murder Inc. and the National Crime Syndicate.",
+      "year": 2021
+    },
+    {
+      "rank": 30,
+      "movie_id": 1082195,
+      "title": "The Order",
+      "score": 6.525627,
+      "overview": "A string of violent robberies in the Pacific Northwest leads veteran FBI agent Terry Husk into a white supremacist plot to overthrow the federal government.",
+      "year": 2024
+    },
+    {
+      "rank": 31,
+      "movie_id": 974573,
+      "title": "Another Simple Favor",
+      "score": 6.5145435,
+      "overview": "Stephanie and Emily reunite on the beautiful island of Capri, Italy for Emily's extravagant wedding to a rich Italian businessman. Along with the glamorous guests, expect murder and betrayal to RSVP for a wedding with more twists and turns than the road from the Marina Grande to the Capri town square.",
+      "year": 2025
+    },
+    {
+      "rank": 32,
+      "movie_id": 37233,
+      "title": "The Firm",
+      "score": 6.5070314,
+      "overview": "Mitch McDeere is a young man with a promising future in Law. About to sit his Bar exam, he is approached by 'The Firm' and made an offer he doesn't refuse. Seduced by the money and gifts showered on him, he is totally oblivious to the more sinister side of his company. Then, two Associates are murdered. The FBI contact him, asking him for information and suddenly his life is ruined. He has a choice - work with the FBI, or stay with the Firm. Either way he will lose his life as he knows it. Mitch figures the only way out is to follow his own plan...",
+      "year": 1993
+    },
+    {
+      "rank": 33,
+      "movie_id": 86838,
+      "title": "Seven Psychopaths",
+      "score": 6.487303,
+      "overview": "A struggling screenwriter inadvertently becomes entangled in the Los Angeles criminal underworld after his oddball friends kidnap a gangster's beloved Shih Tzu.",
+      "year": 2012
+    },
+    {
+      "rank": 34,
+      "movie_id": 9631,
+      "title": "The Negotiator",
+      "score": 6.46674,
+      "overview": "The police try to arrest expert hostage negotiator Danny Roman, who insists he's being framed for his partner's murder in what he believes is an elaborate conspiracy. Thinking there's evidence in the Internal Affairs offices that might clear him, he takes everyone in the office hostage and demands that another well-known negotiator be brought in to handle the situation and secretly investigate the conspiracy.",
+      "year": 1998
+    },
+    {
+      "rank": 35,
+      "movie_id": 185349,
+      "title": "Murder101",
+      "score": 6.4273324,
+      "overview": "With a passion for solving crime, fueled by the unsolved murder of her father’s death at the hands of a mass murderer days before she was born, law student Fiona Reid sets about the task of catching a mass murderer.",
+      "year": 2014
+    },
+    {
+      "rank": 36,
+      "movie_id": 467632,
+      "title": "Bad Samaritan",
+      "score": 6.4262133,
+      "overview": "A thief makes a disturbing discovery in the house where he breaks in. Later, when he returns to the same house with his partner in crime, things are no longer how he expected.",
+      "year": 2018
+    },
+    {
+      "rank": 37,
+      "movie_id": 11022,
+      "title": "Narc",
+      "score": 6.385044,
+      "overview": "Narcotics Sergeant Nick Tellis, on leave after a trauma, is called back to investigate the murder of fellow undercover operative Michael Calvess, joined by the victim's unpredictable and brutal ex-partner, Henry Oak. Working together in the back alleys of Detroit, Tellis and Oak delve into a dark investigation that leads them to uncover shocking secrets and question the corruption and morality within the department, encountering unorthodox methods and a brutal truth about Calvess's death.",
+      "year": 2002
+    },
+    {
+      "rank": 38,
+      "movie_id": 7485,
+      "title": "Shooter",
+      "score": 6.3783536,
+      "overview": "A top Marine sniper, Bob Lee Swagger, leaves the military after a mission goes horribly awry and disappears, living in seclusion. He is coaxed back into service after a high-profile government official convinces him to help thwart a plot to kill the President of the United States. Ultimately double-crossed and framed for the attempt, Swagger becomes the target of a nationwide manhunt. He goes on the run to track the real killer and find out who exactly set him up, and why, eventually seeking revenge against some of the most powerful and corrupt leaders in the free world.",
+      "year": 2007
+    },
+    {
+      "rank": 39,
+      "movie_id": 9544,
+      "title": "FearDotCom",
+      "score": 6.3628397,
+      "overview": "When four bodies are discovered among the industrial decay and urban grime of New York City, brash young detective Mike Reilly teams with ambitious Department of Health researcher Terry Huston to uncover the cause behind their violent and inexplicable deaths. The only common factor shared by the victims? Each died exactly 48 hours after logging onto a website called feardotcom.",
+      "year": 2002
+    },
+    {
+      "rank": 40,
+      "movie_id": 31001,
+      "title": "Sanctimony",
+      "score": 6.348993,
+      "overview": "A handsome, brilliant stock trader, bored with his existence, becomes a serial killer.",
+      "year": 2000
+    },
+    {
+      "rank": 41,
+      "movie_id": 209251,
+      "title": "Cannibal",
+      "score": 6.3073974,
+      "overview": "Carlos is a respectable man, the most prestigious tailor in Granada, Spain. His life is reduced to work and his main hobby is eating; but not just anything.",
+      "year": 2013
+    },
+    {
+      "rank": 42,
+      "movie_id": 640,
+      "title": "Catch Me If You Can",
+      "score": 6.3017225,
+      "overview": "A true story about Frank Abagnale Jr. who, before his 19th birthday, successfully conned millions of dollars worth of checks as a Pan Am pilot, doctor, and legal prosecutor. An FBI agent makes it his mission to put him behind bars. But Frank not only eludes capture, he revels in the pursuit.",
+      "year": 2002
+    },
+    {
+      "rank": 43,
+      "movie_id": 414906,
+      "title": "The Batman",
+      "score": 6.2851257,
+      "overview": "In his second year of fighting crime, Batman uncovers corruption in Gotham City that connects to his own family while facing a serial killer known as the Riddler.",
+      "year": 2022
+    },
+    {
+      "rank": 44,
+      "movie_id": 54075,
+      "title": "Choose",
+      "score": 6.2611485,
+      "overview": "Fiona Wagner, a journalism student, tracks a cold-blooded killer with the help of her detective father and a therapist.",
+      "year": 2011
+    },
+    {
+      "rank": 45,
+      "movie_id": 136795,
+      "title": "The Heat",
+      "score": 6.250849,
+      "overview": "Uptight and straight-laced, FBI Special Agent Sarah Ashburn is a methodical investigator with a reputation for excellence--and hyper-arrogance. Shannon Mullins, one of Boston P.D.'s \"finest,\" is foul-mouthed and has a very short fuse, and uses her gut instinct and street smarts to catch the most elusive criminals. Neither has ever had a partner, or a friend for that matter. When these two wildly incompatible law officers join forces to bring down a ruthless drug lord, they become the last thing anyone expected: buddies.",
+      "year": 2013
+    },
+    {
+      "rank": 46,
+      "movie_id": 637649,
+      "title": "Wrath of Man",
+      "score": 6.2214074,
+      "overview": "A cold and mysterious new security guard for a Los Angeles cash truck company surprises his co-workers when he unleashes precision skills during a heist. The crew is left wondering who he is and where he came from. Soon, the marksman's ultimate motive becomes clear as he takes dramatic and irrevocable steps to settle a score.",
+      "year": 2021
+    },
+    {
+      "rank": 47,
+      "movie_id": 9277,
+      "title": "The Sting",
+      "score": 6.192239,
+      "overview": "A novice con man teams up with an acknowledged master to avenge the murder of a mutual friend by pulling off the ultimate big con and swindling a fortune from a big-time mobster.",
+      "year": 1973
+    },
+    {
+      "rank": 48,
+      "movie_id": 55846,
+      "title": "Blitz",
+      "score": 6.121801,
+      "overview": "A tough cop is dispatched to take down a serial killer who has been targeting police officers.",
+      "year": 2011
+    },
+    {
+      "rank": 49,
+      "movie_id": 75656,
+      "title": "Now You See Me",
+      "score": 6.1037765,
+      "overview": "An FBI agent and an Interpol detective track a team of illusionists who pull off bank heists during their performances and reward their audiences with the money.",
+      "year": 2013
+    },
+    {
+      "rank": 50,
+      "movie_id": 274,
+      "title": "The Silence of the Lambs",
+      "score": 6.0965753,
+      "overview": "Clarice Starling is a top student at the FBI's training academy.  Jack Crawford wants Clarice to interview Dr. Hannibal Lecter, a brilliant psychiatrist who is also a violent psychopath, serving life behind bars for various acts of murder and cannibalism.  Crawford believes that Lecter may have insight into a case and that Starling, as an attractive young woman, may be just the bait to draw him out.",
+      "year": 1991
+    },
+    {
+      "rank": 51,
+      "movie_id": 1029281,
+      "title": "Strange Darling",
+      "score": 6.0937414,
+      "overview": "Nothing is what it seems when a twisted one-night stand spirals into a serial killer’s vicious murder spree.",
+      "year": 2024
+    },
+    {
+      "rank": 52,
+      "movie_id": 10718,
+      "title": "Torque",
+      "score": 6.0925627,
+      "overview": "Biker Cary Ford is framed by an old rival and biker gang leader for the murder of another gang member who happens to be the brother of Trey, leader of the most feared biker gang in the country. Ford is now on the run trying to clear his name from the murder with Trey and his gang looking for his blood.",
+      "year": 2004
+    },
+    {
+      "rank": 53,
+      "movie_id": 87462,
+      "title": "Relentless",
+      "score": 6.0828557,
+      "overview": "Two Los Angeles police detectives hunt for a serial killer who randomly chooses his victims from a phone directory.",
+      "year": 1989
+    },
+    {
+      "rank": 54,
+      "movie_id": 4232,
+      "title": "Scream",
+      "score": 6.0771856,
+      "overview": "A year after the murder of her mother, a teenage girl is terrorized by a masked killer who targets her and her friends by using scary movies as part of a deadly game.",
+      "year": 1996
+    },
+    {
+      "rank": 55,
+      "movie_id": 180,
+      "title": "Minority Report",
+      "score": 6.074749,
+      "overview": "John Anderton is a top 'Precrime' cop in the late-21st century, when technology can predict crimes before they're committed. But Anderton becomes the quarry when another investigator targets him for a murder charge.",
+      "year": 2002
+    },
+    {
+      "rank": 56,
+      "movie_id": 977294,
+      "title": "Tin Soldier",
+      "score": 6.04051,
+      "overview": "An ex-special forces operative seeks revenge against a cult leader who has corrupted his former comrades, the Shinjas. This leader, known as The Bokushi, promises veterans a purpose and protection, but is revealed to be a destructive influence. The ex-soldier, Nash Cavanaugh, joins forces with military operative Emmanuel Ashburn to infiltrate the Bokushi's fortress and expose his reign of terror",
+      "year": 2025
+    },
+    {
+      "rank": 57,
+      "movie_id": 1226578,
+      "title": "Longlegs",
+      "score": 6.039765,
+      "overview": "FBI Agent Lee Harker is a gifted new recruit assigned to the unsolved case of an elusive serial killer. As the case takes complex turns, unearthing evidence of the occult, Harker discovers a personal connection to the merciless killer and must race against time to stop him before he claims the lives of another innocent family.",
+      "year": 2024
+    },
+    {
+      "rank": 58,
+      "movie_id": 823625,
+      "title": "Blacklight",
+      "score": 5.947713,
+      "overview": "Travis Block is a shadowy Government agent who specializes in removing operatives whose covers have been exposed. He then has to uncover a deadly conspiracy within his own ranks that reaches the highest echelons of power.",
+      "year": 2022
+    },
+    {
+      "rank": 59,
+      "movie_id": 76640,
+      "title": "The Last Stand",
+      "score": 5.9113436,
+      "overview": "Ray Owens is sheriff of the quiet US border town of Sommerton Junction after leaving the LAPD following a bungled operation. Following his escape from the FBI, a notorious drug baron, his gang, and a hostage are heading toward Sommerton Junction where the police are preparing to make a last stand to intercept them before they cross the border. Owens is reluctant to become involved but ultimately joins in with the law enforcement efforts.",
+      "year": 2013
+    },
+    {
+      "rank": 60,
+      "movie_id": 663,
+      "title": "Saw IV",
+      "score": 5.888263,
+      "overview": "Despite Jigsaw's death, and in order to save the lives of two of his colleagues, Lieutenant Rigg is forced to take part in a new game, which promises to test him to the limit.",
+      "year": 2007
+    },
+    {
+      "rank": 61,
+      "movie_id": 499932,
+      "title": "The Devil All the Time",
+      "score": 5.855755,
+      "overview": "In Knockemstiff, Ohio and its neighboring backwoods, sinister characters converge around young Arvin Russell as he fights the evil forces that threaten him and his family.",
+      "year": 2020
+    },
+    {
+      "rank": 62,
+      "movie_id": 169,
+      "title": "Predator 2",
+      "score": 5.831032,
+      "overview": "A police chief in the war-torn streets of Los Angeles discovers that an extraterrestrial creature is hunting down residents - and that he is the next target.",
+      "year": 1990
+    },
+    {
+      "rank": 63,
+      "movie_id": 2322,
+      "title": "Sneakers",
+      "score": 5.8306684,
+      "overview": "When shadowy U.S. intelligence agents blackmail a reformed computer hacker and his eccentric team of security experts into stealing a code-breaking 'black box' from a Soviet-funded genius, they uncover a bigger conspiracy. Now, he and his 'sneakers' must save themselves and the world economy by retrieving the box from their blackmailers.",
+      "year": 1992
+    },
+    {
+      "rank": 64,
+      "movie_id": 1949,
+      "title": "Zodiac",
+      "score": 5.8229704,
+      "overview": "Over the course of a decade, editors of the San Francisco Chronicle entice themselves in the murders of the Zodiac Killer. However, as time runs its course, interest in the case dwindles in the eyes of the professionals. The Killer stops interacting with the public. However, believing he has the answers, an amateur cartoonist from the initial sightings races against time to prevent what he believes is another murder.",
+      "year": 2007
+    },
+    {
+      "rank": 65,
+      "movie_id": 28560,
+      "title": "Naked Alibi",
+      "score": 5.8122215,
+      "overview": "Questioned as a murder suspect, solid (but drunk) citizen Al Willis attacks his police questioners, is beaten, and swears vengeance against them. Next night, Lieut. Parks is murdered; Willis is the only suspect in the eyes of tough Chief Conroy, who pursues him doggedly despite lack of evidence. The obsessed Conroy is dismissed from the force, but continues to harass Willis, who flees to a sleazy town on the Mexican border. Of course, Conroy follows. But which is crazy, Conroy or Willis?",
+      "year": 1954
+    },
+    {
+      "rank": 66,
+      "movie_id": 1113120,
+      "title": "Sons",
+      "score": 5.7883787,
+      "overview": "Eva, an idealistic prison officer, is faced with the dilemma of her life when a young man from her past gets transferred to the prison where she works. Without revealing her secret, Eva asks to be moved to the young man’s ward – the toughest and most violent in the prison. Here begins an unsettling psychological thriller, where Eva’s sense of justice puts both her morality and future at stake.",
+      "year": 2024
+    },
+    {
+      "rank": 67,
+      "movie_id": 19959,
+      "title": "Surrogates",
+      "score": 5.77245,
+      "overview": "Set in a futuristic world where humans live in isolation and interact through surrogate robots, a cop is forced to leave his home for the first time in years in order to investigate the murders of others' surrogates.",
+      "year": 2009
+    },
+    {
+      "rank": 68,
+      "movie_id": 146216,
+      "title": "RED 2",
+      "score": 5.7676263,
+      "overview": "Retired C.I.A. agent Frank Moses reunites his unlikely team of elite operatives for a global quest to track down a missing portable nuclear device.",
+      "year": 2013
+    },
+    {
+      "rank": 69,
+      "movie_id": 769,
+      "title": "GoodFellas",
+      "score": 5.756972,
+      "overview": "The true story of Henry Hill, a half-Irish, half-Sicilian Brooklyn kid who is adopted by neighbourhood gangsters at an early age and climbs the ranks of a Mafia family under the guidance of Jimmy Conway.",
+      "year": 1990
+    },
+    {
+      "rank": 70,
+      "movie_id": 169917,
+      "title": "A Walk Among the Tombstones",
+      "score": 5.7517433,
+      "overview": "Private investigator Matthew Scudder is hired by a drug kingpin to find out who kidnapped and murdered his wife.",
+      "year": 2014
+    },
+    {
+      "rank": 71,
+      "movie_id": 10431,
+      "title": "War",
+      "score": 5.7013955,
+      "overview": "FBI agent Jack Crawford is out for revenge when his partner is killed and all clues point to the mysterious assassin Rogue. But when Rogue turns up years later to take care of some unfinished business, he triggers a violent clash of rival gangs. Will the truth come out before it's too late? And when the dust settles, who will remain standing?",
+      "year": 2007
+    },
+    {
+      "rank": 72,
+      "movie_id": 75780,
+      "title": "Jack Reacher",
+      "score": 5.6971884,
+      "overview": "One morning in an ordinary town, five people are shot dead in a seemingly random attack. All evidence points to a single suspect: an ex-military sniper who is quickly brought into custody. The interrogation yields one written note: 'Get Jack Reacher!'. Reacher, an enigmatic ex-Army investigator, believes the authorities have the right man but agrees to help the sniper's defense attorney. However, the more Reacher delves into the case, the less clear-cut it appears. So begins an extraordinary chase for the truth, pitting Jack Reacher against an unexpected enemy, with a skill for violence and a secret to keep.",
+      "year": 2012
+    },
+    {
+      "rank": 73,
+      "movie_id": 91586,
+      "title": "Insidious: Chapter 2",
+      "score": 5.680454,
+      "overview": "The haunted Lambert family seeks to uncover the mysterious childhood secret that has left them dangerously connected to the spirit world.",
+      "year": 2013
+    },
+    {
+      "rank": 74,
+      "movie_id": 34314,
+      "title": "Turbulence",
+      "score": 5.6677895,
+      "overview": "On a flight transporting dangerous convicts, murderer Ryan Weaver manages to break free and cause complete chaos throughout the plane. As various people on board fall victim to Weaver, it is ultimately down to flight attendant Teri Halloran to keep the aircraft from crashing, with on-ground support from an air traffic controller. While Halloran struggles to pilot the plane, Weaver continues to terrorize the surviving members of the crew.",
+      "year": 1997
+    },
+    {
+      "rank": 75,
+      "movie_id": 495764,
+      "title": "Birds of Prey (and the Fantabulous Emancipation of One Harley Quinn)",
+      "score": 5.61887,
+      "overview": "Harley Quinn joins forces with a singer, an assassin and a police detective to help a young girl who had a hit placed on her after she stole a rare diamond from a crime lord.",
+      "year": 2020
+    },
+    {
+      "rank": 76,
+      "movie_id": 7220,
+      "title": "The Punisher",
+      "score": 5.610148,
+      "overview": "When undercover FBI agent Frank Castle's wife and son are slaughtered, he becomes 'the Punisher' -- a ruthless vigilante willing to go to any length to avenge his family.",
+      "year": 2004
+    },
+    {
+      "rank": 77,
+      "movie_id": 1089,
+      "title": "Point Break",
+      "score": 5.605647,
+      "overview": "In Los Angeles, a gang of bank robbers who call themselves The Ex-Presidents commit their crimes while wearing masks of Reagan, Carter, Nixon and Johnson. Believing that the members of the gang could be surfers, the F.B.I. sends young agent Johnny Utah to the beach undercover to mix with the surfers and gather information.",
+      "year": 1991
+    },
+    {
+      "rank": 78,
+      "movie_id": 646593,
+      "title": "Wander",
+      "score": 5.4942436,
+      "overview": "After getting hired to probe a suspicious death in the small town of Wander, a mentally unstable private investigator becomes convinced the case is linked to the same 'conspiracy cover up' that caused the death of his daughter.",
+      "year": 2020
+    },
+    {
+      "rank": 79,
+      "movie_id": 1032823,
+      "title": "Trap",
+      "score": 5.460661,
+      "overview": "A father and teen daughter attend a pop concert, where they realize they're at the center of a dark and sinister event.",
+      "year": 2024
+    },
+    {
+      "rank": 80,
+      "movie_id": 820,
+      "title": "JFK",
+      "score": 5.436072,
+      "overview": "Follows the investigation into the assassination of President John F. Kennedy led by New Orleans district attorney Jim Garrison.",
+      "year": 1991
+    },
+    {
+      "rank": 81,
+      "movie_id": 417644,
+      "title": "CHiPs",
+      "score": 5.428575,
+      "overview": "The adventures of two California Highway Patrol motorcycle officers as they make their rounds on the freeways of Los Angeles.",
+      "year": 2017
+    },
+    {
+      "rank": 82,
+      "movie_id": 605886,
+      "title": "To Catch a Killer",
+      "score": 5.424718,
+      "overview": "Baltimore. New Year's Eve. A talented but troubled police officer is recruited by the FBI's chief investigator to help profile and track down a mass murderer.",
+      "year": 2023
+    },
+    {
+      "rank": 83,
+      "movie_id": 809970,
+      "title": "Operation Hyacinth",
+      "score": 5.418197,
+      "overview": "Not satisfied with the result of a murder investigation in Warsaw's gay community, an officer in 1980s communist Poland resolves to uncover the truth.",
+      "year": 2021
+    },
+    {
+      "rank": 84,
+      "movie_id": 9798,
+      "title": "Enemy of the State",
+      "score": 5.390316,
+      "overview": "When the videotape of the murder of a congressman unknowingly ends up in the hands of labor lawyer and dedicated family man Robert Clayton Dean, he is framed for the murder. With the help of the mysterious Brill, Dean attempts to throw the NSA off his trail and prove his innocence.",
+      "year": 1998
+    },
+    {
+      "rank": 85,
+      "movie_id": 801937,
+      "title": "Silent Night, Deadly Night",
+      "score": 5.3810534,
+      "overview": "After witnessing his parents' brutal murder on Christmas Eve, Billy transforms into a Killer Santa, delivering a yearly spree of calculated, chilling violence. This year, his blood-soaked mission collides with love, as a young woman challenges him to confront his darkness.",
+      "year": 2025
+    },
+    {
+      "rank": 86,
+      "movie_id": 9386,
+      "title": "In the Line of Fire",
+      "score": 5.360124,
+      "overview": "Veteran Secret Service agent Frank Horrigan is a man haunted by his failure to save President Kennedy while serving protection detail in Dallas. Thirty years later, a man calling himself \"Booth\" threatens the life of the current President, forcing Horrigan to come back to protection detail to confront the ghosts from his past.",
+      "year": 1993
+    },
+    {
+      "rank": 87,
+      "movie_id": 8374,
+      "title": "The Boondock Saints",
+      "score": 5.3508606,
+      "overview": "Tired of the crime overrunning the streets of Boston, Irish Catholic twin brothers Conner and Murphy are inspired by their faith to cleanse their hometown of evil with their own brand of zealous vigilante justice. As they hunt down and kill one notorious gangster after another, they become controversial folk heroes in the community. But Paul Smecker, an eccentric FBI agent, is fast closing in on their blood-soaked trail.",
+      "year": 1999
+    },
+    {
+      "rank": 88,
+      "movie_id": 7516,
+      "title": "Smokin' Aces",
+      "score": 5.3364825,
+      "overview": "When a Las Vegas performer-turned-snitch named Buddy Israel decides to turn state's evidence and testify against the mob, it seems that a whole lot of people would like to make sure he's no longer breathing.",
+      "year": 2006
+    },
+    {
+      "rank": 89,
+      "movie_id": 619297,
+      "title": "Sweet Girl",
+      "score": 5.3361936,
+      "overview": "A man vows to bring justice to those responsible for his wife's death while protecting the only family he has left, his daughter.",
+      "year": 2021
+    },
+    {
+      "rank": 90,
+      "movie_id": 412988,
+      "title": "The Happytime Murders",
+      "score": 5.3005114,
+      "overview": "In a world where humans coexist with puppets—who are seen as lesser citizens—cast members of a beloved 1990s children's television series begin getting murdered one by one. Puppet Phil Philips, an ex-LAPD detective-turned-private eye, takes on the case at the request of his old boss in order to assist his former partner, Detective Connie Edwards.",
+      "year": 2018
+    },
+    {
+      "rank": 91,
+      "movie_id": 89535,
+      "title": "Night Visitor",
+      "score": 5.289754,
+      "overview": "A teenager insists he saw a satanist kill the call girl next door, and tries to prove it.",
+      "year": 1989
+    },
+    {
+      "rank": 92,
+      "movie_id": 82507,
+      "title": "Sinister",
+      "score": 5.2771077,
+      "overview": "True-crime writer Ellison Oswalt is in a slump; he hasn't had a best seller in more than 10 years and is becoming increasingly desperate for a hit. So, when he discovers the existence of a snuff film showing the deaths of a family, he vows to solve the mystery. He moves his own family into the victims' home and gets to work. However, when old film footage and other clues hint at the presence of a supernatural force, Ellison learns that living in the house may be fatal.",
+      "year": 2012
+    },
+    {
+      "rank": 93,
+      "movie_id": 12101,
+      "title": "Soylent Green",
+      "score": 5.2479486,
+      "overview": "In the year 2022, overcrowding, pollution,  and resource depletion have reduced society’s leaders to finding food for the teeming masses. The answer is Soylent Green.",
+      "year": 1973
+    },
+    {
+      "rank": 94,
+      "movie_id": 392499,
+      "title": "Fallout",
+      "score": 5.2342834,
+      "overview": "A London policeman returns to the estate where he grew up to investigate the murder of a young boy. Adapted by the playwright from his 2002 play.",
+      "year": 2008
+    },
+    {
+      "rank": 95,
+      "movie_id": 58233,
+      "title": "Johnny English Reborn",
+      "score": 5.198451,
+      "overview": "The most prominent heads of state in the world begin gathering for a conference that could have a major impact on global politics. When MI-7 receives word that the Chinese premier has become the target of some high-powered killers, it falls on Johnny English to save the day. Armed with the latest high-tech weaponry and gadgets that would make even James Bond jealous, the once-disgraced agent uncovers evidence of a massive conspiracy involving some of the world's most powerful organisations, and vows to redeem his tarnished reputation by stopping the killers before they can strike.",
+      "year": 2011
+    },
+    {
+      "rank": 96,
+      "movie_id": 458594,
+      "title": "Peppermint",
+      "score": 5.195688,
+      "overview": "A grieving mother transforms herself into a vigilante following the murders of her husband and daughter, eluding the authorities to deliver her own personal brand of justice.",
+      "year": 2018
+    },
+    {
+      "rank": 97,
+      "movie_id": 25376,
+      "title": "The Secret in Their Eyes",
+      "score": 5.1881576,
+      "overview": "Hoping to put to rest years of unease concerning a past case, retired criminal investigator Benjamín begins writing a novel based on the unsolved mystery of a newlywed’s rape and murder. With the help of a former colleague, judge Irene, he attempts to make sense of the past.",
+      "year": 2009
+    },
+    {
+      "rank": 98,
+      "movie_id": 866398,
+      "title": "The Beekeeper",
+      "score": 5.1641545,
+      "overview": "One man's campaign for vengeance takes on national stakes after he is revealed to be a former operative of a powerful and clandestine organization known as Beekeepers.",
+      "year": 2024
+    },
+    {
+      "rank": 99,
+      "movie_id": 399035,
+      "title": "The Commuter",
+      "score": 5.1599646,
+      "overview": "A businessman, on his daily commute home, gets unwittingly caught up in a criminal conspiracy that threatens not only his life but the lives of those around him.",
+      "year": 2018
+    },
+    {
+      "rank": 100,
+      "movie_id": 166271,
+      "title": "Haunter",
+      "score": 5.14509,
+      "overview": "A teenager is stuck in a time loop that is not quite the same each time. She must uncover the truth but her actions have consequences for herself and others.",
+      "year": 2013
+    }
+  ]
+}

@@ -1,0 +1,826 @@
+{
+  "system": "m3_lexical",
+  "setup": "m3_lexical",
+  "qid": "Q2",
+  "need": "Reviewers describe a romantic comedy as predictable and clichéd, yet some find it genuinely heartwarming.",
+  "endpoint": "http://localhost:8983/solr/movies/select",
+  "num_found": 388,
+  "query_params": {
+    "q": "{!parent which=\"doc_type:movie\" score=max v=$childq}",
+    "text": "Reviewers describe a romantic comedy as predictable and clichéd, yet some find it genuinely heartwarming.",
+    "qf": "review_text",
+    "mm": "1",
+    "q.op": "OR",
+    "fq": [
+      "doc_type:movie",
+      "genres:romance"
+    ],
+    "rows": 100,
+    "fl": "movie_id,id,title,score,overview,year",
+    "wt": "json",
+    "childq": "{!edismax v=$text}"
+  },
+  "latency_ms": 17.691,
+  "results": [
+    {
+      "rank": 1,
+      "movie_id": 10096,
+      "title": "13 Going on 30",
+      "score": 9.394094,
+      "overview": "After total humiliation at her thirteenth birthday party, Jenna Rink wants to just hide until she's thirty. Thanks to some magic wishing dust, Jenna's prayer has been answered. With a knockout body, a fabulous wardrobe, an athlete boyfriend, a dream job, and superstar friends, this can't be a better life. But soon Jenna realizes that adult life isn’t as easy as she hoped for.",
+      "year": 2004
+    },
+    {
+      "rank": 2,
+      "movie_id": 843527,
+      "title": "The Idea of You",
+      "score": 8.86609,
+      "overview": "40-year-old single mom Solène begins an unexpected romance with 24-year-old Hayes Campbell, the lead singer of August Moon, the hottest boy band on the planet. As they begin a whirlwind romance, it isn't long before Hayes' superstar status poses unavoidable challenges to their relationship, and Solène soon discovers that life in the glare of his spotlight might be more than she bargained for.",
+      "year": 2024
+    },
+    {
+      "rank": 3,
+      "movie_id": 455207,
+      "title": "Crazy Rich Asians",
+      "score": 7.7924027,
+      "overview": "An American-born Chinese economics professor accompanies her boyfriend to Singapore for his best friend's wedding, only to get thrust into the lives of Asia's rich and famous.",
+      "year": 2018
+    },
+    {
+      "rank": 4,
+      "movie_id": 987686,
+      "title": "A Family Affair",
+      "score": 7.68893,
+      "overview": "The only thing worse than being the assistant to a high-maintenance movie star who doesn't take you seriously? Finding out he's smitten with your mom.",
+      "year": 2024
+    },
+    {
+      "rank": 5,
+      "movie_id": 884605,
+      "title": "No Hard Feelings",
+      "score": 7.2620754,
+      "overview": "On the brink of losing her childhood home, Maddie discovers an intriguing job listing: wealthy helicopter parents looking for someone to “date” their introverted 19-year-old son, Percy, before he leaves for college. To her surprise, Maddie soon discovers the awkward Percy is no sure thing.",
+      "year": 2023
+    },
+    {
+      "rank": 6,
+      "movie_id": 758009,
+      "title": "Shotgun Wedding",
+      "score": 7.167388,
+      "overview": "Darcy and Tom gather their families for the ultimate destination wedding but when the entire party is taken hostage, “’Til Death Do Us Part” takes on a whole new meaning. Now, Darcy and Tom must save their loved ones—if they don’t kill each other first.",
+      "year": 2022
+    },
+    {
+      "rank": 7,
+      "movie_id": 956842,
+      "title": "Fly Me to the Moon",
+      "score": 6.783579,
+      "overview": "Sparks fly in all directions as marketing maven Kelly Jones, brought in to fix NASA's public image, wreaks havoc on Apollo 11 launch director Cole Davis' already difficult task of putting a man on the moon. When the White House deems the mission too important to fail, Jones is directed to stage a fake moon landing as backup, and the countdown truly begins.",
+      "year": 2024
+    },
+    {
+      "rank": 8,
+      "movie_id": 843543,
+      "title": "Meet Cute",
+      "score": 6.67715,
+      "overview": "A wildly inventive deconstruction of the romantic comedy built around the question: What would you do if you could travel to your loved ones’ past, heal their traumas, fix their problems, and change them into the perfect partner?",
+      "year": 2022
+    },
+    {
+      "rank": 9,
+      "movie_id": 521007,
+      "title": "Superintelligence",
+      "score": 6.622751,
+      "overview": "When an all-powerful Superintelligence chooses to study the most average person on Earth, Carol Peters, the fate of the world hangs in the balance. As the A.I. decides to enslave, save or destroy humanity, it’s up to Carol to prove that people are worth saving.",
+      "year": 2020
+    },
+    {
+      "rank": 10,
+      "movie_id": 114,
+      "title": "Pretty Woman",
+      "score": 6.4777145,
+      "overview": "While on a business trip in Los Angeles, Edward Lewis, a millionaire entrepreneur who makes a living buying and breaking up companies, picks up a prostitute, Vivian, while asking for directions; after, Edward hires Vivian to stay with him for the weekend to accompany him to a few social events, and the two get closer only to discover there are significant hurdles to overcome as they try to bridge the gap between their very different worlds.",
+      "year": 1990
+    },
+    {
+      "rank": 11,
+      "movie_id": 930094,
+      "title": "Red, White & Royal Blue",
+      "score": 6.2276907,
+      "overview": "After an altercation between Alex, the president's son, and Britain's Prince Henry at a royal event becomes tabloid fodder, their long-running feud now threatens to drive a wedge in U.S./British relations. When the rivals are forced into a staged truce, their icy relationship begins to thaw and the friction between them sparks something deeper than they ever expected.",
+      "year": 2023
+    },
+    {
+      "rank": 12,
+      "movie_id": 10642,
+      "title": "Loser",
+      "score": 5.9681544,
+      "overview": "On a university scholarship, a good natured student from the midwest gets a crash course in city life while dealing with three evil roommates. He befriends a virtually homeless college student whom he falls for, but she's dating a nasty professor.",
+      "year": 2000
+    },
+    {
+      "rank": 13,
+      "movie_id": 137,
+      "title": "Groundhog Day",
+      "score": 5.9100347,
+      "overview": "A cynical TV weatherman, along with his idealistic producer and his sardonic cameraman, is sent to report on Groundhog Day in the small town of Punxsutawney, where he finds himself repeating the same day over and over.",
+      "year": 1993
+    },
+    {
+      "rank": 14,
+      "movie_id": 82693,
+      "title": "Silver Linings Playbook",
+      "score": 5.8585024,
+      "overview": "After losing his job and wife, and spending time in an institution, a former teacher winds up living with his parents. He wants to rebuild his life and reconcile with his wife, but his father would be happy if he shared his obsession with the Philadelphia Eagles. Things get complicated when he meets Tiffany Maxwell who offers to help him reconnect with his wife if he will do something very important for her in exchange.",
+      "year": 2012
+    },
+    {
+      "rank": 15,
+      "movie_id": 9602,
+      "title": "Coming to America",
+      "score": 5.460905,
+      "overview": "An African prince decides it’s time for him to find a princess... and his mission leads him and his most loyal friend to Queens, New York. In disguise as an impoverished immigrant, the pampered prince quickly finds himself a new job, new friends, new digs, new enemies and lots of trouble.",
+      "year": 1988
+    },
+    {
+      "rank": 16,
+      "movie_id": 11529,
+      "title": "Sweet Home Alabama",
+      "score": 5.4265904,
+      "overview": "New York fashion designer, Melanie Carmichael suddenly finds herself engaged to the city's most eligible bachelor. But her past holds many secrets—including Jake, the redneck husband she married in high school, who refuses to divorce her. Bound and determined to end their contentious relationship once and for all, Melanie sneaks back home to Alabama to confront her past.",
+      "year": 2002
+    },
+    {
+      "rank": 17,
+      "movie_id": 1064213,
+      "title": "Anora",
+      "score": 5.2547317,
+      "overview": "A young sex worker from Brooklyn gets her chance at a Cinderella story when she meets and impulsively marries the son of an oligarch. Once the news reaches Russia, her fairytale is threatened as his parents set out to get the marriage annulled.",
+      "year": 2024
+    },
+    {
+      "rank": 18,
+      "movie_id": 114150,
+      "title": "Pitch Perfect",
+      "score": 5.1957526,
+      "overview": "College student Beca knows she does not want to be part of a clique, but that's exactly where she finds herself after arriving at her new school. Thrust in among mean gals, nice gals and just plain weird gals, Beca finds that the only thing they have in common is how well they sing together. She takes the women of the group out of their comfort zone of traditional arrangements and into a world of amazing harmonic combinations in a fight to the top of college music competitions.",
+      "year": 2012
+    },
+    {
+      "rank": 19,
+      "movie_id": 549053,
+      "title": "Last Christmas",
+      "score": 5.193506,
+      "overview": "Kate is a young woman who has a habit of making bad decisions, and her last date with disaster occurs after she accepts work as Santa's elf for a department store. However, after she meets Tom there, her life takes a new turn.",
+      "year": 2019
+    },
+    {
+      "rank": 20,
+      "movie_id": 330483,
+      "title": "The Choice",
+      "score": 5.1718245,
+      "overview": "Travis and Gabby first meet as neighbors in a small coastal town and wind up in a relationship that is tested by life's most defining events.",
+      "year": 2016
+    },
+    {
+      "rank": 21,
+      "movie_id": 38317,
+      "title": "Zookeeper",
+      "score": 5.169942,
+      "overview": "Kindhearted Griffin Keyes is one of the best-loved caretakers at the Franklin Park Zoo, but he's more comfortable with the animals than with females of his own species as proven by his failed marriage proposal to the self-absorbed Stephanie several years ago. The animals have listened to Griffin pine over her for years and, after she reappears in his life, they decide to help Griffin rekindle the relationship and become the alpha male she wants him to be. They inadvertently reveal their secret ability to talk and, after Griffin's initial shock, teach him the rules of courtship, animal-style. Surprisingly, the animals' advice really works and Griffin is about to get everything he's ever dreamed of--or is he?",
+      "year": 2011
+    },
+    {
+      "rank": 22,
+      "movie_id": 17130,
+      "title": "Crossroads",
+      "score": 4.8311973,
+      "overview": "After eight years apart, three childhood friends - Lucy, Kit, and Mimi - rediscover their friendship on a cross-country trip. With barely a plan, practically no money but plenty of dreams, the girls catch a lift with Mimi's handsome friend Ben in his convertible. Along the way they not only gather experiences that will change their lives, but they also discover how important it is to hold onto their hearts' desires.",
+      "year": 2002
+    },
+    {
+      "rank": 23,
+      "movie_id": 122906,
+      "title": "About Time",
+      "score": 4.8194666,
+      "overview": "The night after another unsatisfactory New Year's party, Tim's father tells his son that the men in his family have always had the ability to travel through time. They can't change history, but they can change what happens and has happened in their own lives. Thus begins the start of a lesson in learning to appreciate life itself as it is, as it comes, and most importantly, the people living alongside us.",
+      "year": 2013
+    },
+    {
+      "rank": 24,
+      "movie_id": 256591,
+      "title": "Focus",
+      "score": 4.8075275,
+      "overview": "Nicky, an accomplished con artist, gets romantically involved with his disciple Jess but later ends their relationship. Years later, she returns as a femme fatale to spoil his plans.",
+      "year": 2015
+    },
+    {
+      "rank": 25,
+      "movie_id": 1242011,
+      "title": "Together",
+      "score": 4.7953253,
+      "overview": "Years into their relationship, Tim and Millie find themselves at a crossroads as they move to the country, abandoning all that is familiar in their lives except each other. With tensions already flaring, a nightmarish encounter with a mysterious, unnatural force threatens to corrupt their lives, their love, and their flesh.",
+      "year": 2025
+    },
+    {
+      "rank": 26,
+      "movie_id": 556678,
+      "title": "Emma.",
+      "score": 4.641076,
+      "overview": "In 1800s England, a well-meaning but selfish young woman meddles in the love lives of her friends.",
+      "year": 2020
+    },
+    {
+      "rank": 27,
+      "movie_id": 1032472,
+      "title": "Touch",
+      "score": 4.610435,
+      "overview": "Soon after the break of the pandemic and realizing that his clock is ticking, Kristofer gets the urge to embark on a journey to try to find out what really happened when his Japanese girlfriend mysteriously vanished without a trace from London fifty years earlier.",
+      "year": 2024
+    },
+    {
+      "rank": 28,
+      "movie_id": 459992,
+      "title": "Long Shot",
+      "score": 4.588993,
+      "overview": "Journalist Fred Flarsky reunites with his childhood crush, Charlotte Field, now one of the most influential women in the world. As she prepares to make a run for the Presidency, Charlotte hires Fred as her speechwriter — much to the dismay of her trusted advisers.",
+      "year": 2019
+    },
+    {
+      "rank": 29,
+      "movie_id": 868759,
+      "title": "Ghosted",
+      "score": 4.5725656,
+      "overview": "Salt-of-the-earth Cole falls head over heels for enigmatic Sadie—but then makes the shocking discovery that she's a secret agent. Before they can decide on a second date, Cole and Sadie are swept away on an international adventure to save the world.",
+      "year": 2023
+    },
+    {
+      "rank": 30,
+      "movie_id": 34016,
+      "title": "She's Out of My League",
+      "score": 4.5721917,
+      "overview": "When he starts dating drop-dead gorgeous Molly, insecure airport security agent Kirk can't believe it. As his friends and family share their doubts about the relationship lasting, Kirk does everything he can to avoid losing Molly forever.",
+      "year": 2010
+    },
+    {
+      "rank": 31,
+      "movie_id": 9390,
+      "title": "Jerry Maguire",
+      "score": 4.5665503,
+      "overview": "Jerry Maguire used to be a typical sports agent: willing to do just about anything he could to get the biggest possible contracts for his clients, plus a nice commission for himself. Then, one day, he suddenly has second thoughts about what he's really doing. When he voices these doubts, he ends up losing his job and all of his clients, save Rod Tidwell, an egomaniacal football player.",
+      "year": 1996
+    },
+    {
+      "rank": 32,
+      "movie_id": 82654,
+      "title": "Warm Bodies",
+      "score": 4.5204363,
+      "overview": "After a zombie becomes involved with the girlfriend of one of his victims, their romance sets in motion a sequence of events that might transform the entire lifeless world.",
+      "year": 2013
+    },
+    {
+      "rank": 33,
+      "movie_id": 615665,
+      "title": "Holidate",
+      "score": 4.429575,
+      "overview": "Fed up with being single on holidays, two strangers agree to be each other's platonic plus-ones all year long, only to catch real feelings along the way.",
+      "year": 2020
+    },
+    {
+      "rank": 34,
+      "movie_id": 152601,
+      "title": "Her",
+      "score": 4.3869476,
+      "overview": "In the not so distant future, Theodore, a lonely writer, purchases a newly developed operating system designed to meet the user's every need. To Theodore's surprise, a romantic relationship develops between him and his operating system. This unconventional love story blends science fiction and romance in a sweet tale that explores the nature of love and the ways that technology isolates and connects us all.",
+      "year": 2013
+    },
+    {
+      "rank": 35,
+      "movie_id": 804,
+      "title": "Roman Holiday",
+      "score": 4.354539,
+      "overview": "Overwhelmed by her suffocating schedule, touring European princess Ann takes off for a night while in Rome. When a sedative she took from her doctor kicks in, however, she falls asleep on a park bench and is found by an American reporter, Joe Bradley, who takes her back to his apartment for safety. At work the next morning, Joe finds out Ann's regal identity and bets his editor he can get exclusive interview with her, but romance soon gets in the way.",
+      "year": 1953
+    },
+    {
+      "rank": 36,
+      "movie_id": 1597,
+      "title": "Meet the Parents",
+      "score": 4.3428793,
+      "overview": "Greg Focker is ready to marry his girlfriend, Pam, but before he pops the question, he must win over her formidable father, humorless former CIA agent Jack Byrnes, at the wedding of Pam's sister. As Greg bends over backward to make a good impression, his visit to the Byrnes home turns into a hilarious series of disasters, and everything that can go wrong does, all under Jack's critical, hawklike gaze.",
+      "year": 2000
+    },
+    {
+      "rank": 37,
+      "movie_id": 331482,
+      "title": "Little Women",
+      "score": 4.338817,
+      "overview": "Four sisters come of age in America in the aftermath of the Civil War.",
+      "year": 2019
+    },
+    {
+      "rank": 38,
+      "movie_id": 72570,
+      "title": "The Vow",
+      "score": 4.3384843,
+      "overview": "Happy young married couple Paige and Leo are, well, happy. Then a car accident puts Paige into a life-threatening coma. Upon awakening she has lost the previous five years of memories, including those of her beloved Leo, her wedding, a confusing relationship with her parents, or the ending of her relationship with her ex-fiance. Despite these complications, Leo endeavors to win her heart again and rebuild their marriage.",
+      "year": 2012
+    },
+    {
+      "rank": 39,
+      "movie_id": 412209,
+      "title": "Tramps",
+      "score": 4.3240495,
+      "overview": "A young man and woman find love in an unlikely place while carrying out a shady deal.",
+      "year": 2016
+    },
+    {
+      "rank": 40,
+      "movie_id": 858,
+      "title": "Sleepless in Seattle",
+      "score": 4.2514997,
+      "overview": "After the death of his mother, a young boy calls a radio station in an attempt to set his father up on a date. Across the country, an engaged woman becomes convinced that they belong together, despite their never having met. Will their paths collide despite the odds?",
+      "year": 1993
+    },
+    {
+      "rank": 41,
+      "movie_id": 16996,
+      "title": "17 Again",
+      "score": 4.235138,
+      "overview": "On the brink of a midlife crisis, 30-something Mike O'Donnell wishes he could have a \"do-over.\" And that's exactly what he gets when he wakes up one morning to find he's 17 years old again. With his adult mind stuck inside the body of a teenager, Mike actually has the chance to reverse some decisions he wishes he'd never made. But maybe they weren't so bad after all.",
+      "year": 2009
+    },
+    {
+      "rank": 42,
+      "movie_id": 271718,
+      "title": "Trainwreck",
+      "score": 4.2183022,
+      "overview": "Ever since her father drilled into her head that monogamy isn't realistic, magazine writer Amy has made promiscuity her credo. As much as she enjoys an uninhibited life free of commitment, Amy is really in a rut. While writing a profile about charming and successful sports doctor Aaron Conners, she finds herself actually falling in love for the first time -- and what's more, Aaron seems to really like her too. Amy starts to wonder if it's time to clean up her act and face her fears.",
+      "year": 2015
+    },
+    {
+      "rank": 43,
+      "movie_id": 164,
+      "title": "Breakfast at Tiffany's",
+      "score": 4.196827,
+      "overview": "Holly Golightly is an eccentric New York City playgirl determined to marry a Brazilian millionaire. But when young writer Paul Varjak moves into her apartment building, her past threatens to get in their way.",
+      "year": 1961
+    },
+    {
+      "rank": 44,
+      "movie_id": 776503,
+      "title": "CODA",
+      "score": 4.1912885,
+      "overview": "As a CODA (Child of Deaf Adults), Ruby is the only hearing person in her deaf family. When the family's fishing business is threatened, Ruby finds herself torn between pursuing her love of music and her fear of abandoning her parents.",
+      "year": 2021
+    },
+    {
+      "rank": 45,
+      "movie_id": 1824,
+      "title": "50 First Dates",
+      "score": 4.1778846,
+      "overview": "Henry is a player skilled at seducing women. But when this veterinarian meets Lucy, a girl with a quirky problem when it comes to total recall, he realizes it's possible to fall in love all over again…and again, and again. That's because the delightful Lucy has no short-term memory, so Henry must woo her day after day until he finally sweeps her off her feet.",
+      "year": 2004
+    },
+    {
+      "rank": 46,
+      "movie_id": 2898,
+      "title": "As Good as It Gets",
+      "score": 4.159787,
+      "overview": "A misanthropic author, a single mother and waitress, and a gay artist form an unlikely friendship after the artist is assaulted in a robbery.",
+      "year": 1997
+    },
+    {
+      "rank": 47,
+      "movie_id": 587792,
+      "title": "Palm Springs",
+      "score": 4.1529074,
+      "overview": "When carefree Nyles and reluctant maid of honor Sarah have a chance encounter at a Palm Springs wedding, things get complicated when they find themselves unable to escape the venue, themselves, or each other.",
+      "year": 2020
+    },
+    {
+      "rank": 48,
+      "movie_id": 41630,
+      "title": "No Strings Attached",
+      "score": 4.1385803,
+      "overview": "Emma is a busy doctor who sets up a seemingly perfect arrangement when she offers her best friend Adam a relationship with one rule: No strings attached. But when a fling becomes a thing, can sex friends stay best friends?",
+      "year": 2011
+    },
+    {
+      "rank": 49,
+      "movie_id": 1136867,
+      "title": "Materialists",
+      "score": 4.134237,
+      "overview": "A young, ambitious New York City matchmaker finds herself torn between the perfect match and her imperfect ex.",
+      "year": 2025
+    },
+    {
+      "rank": 50,
+      "movie_id": 6620,
+      "title": "Sabrina",
+      "score": 4.1135106,
+      "overview": "After her return from school in Paris, a playboy finally takes notice of his family's chauffeur's daughter Sabrina, who's long had a crush on him, but he questions his more serious brother's motives when he warns against getting involved with her.",
+      "year": 1954
+    },
+    {
+      "rank": 51,
+      "movie_id": 11013,
+      "title": "Secretary",
+      "score": 4.0601707,
+      "overview": "A young woman, recently released from a mental hospital, gets a job as a secretary to a demanding lawyer, where their employer-employee relationship turns into a sexual, sadomasochistic one.",
+      "year": 2002
+    },
+    {
+      "rank": 52,
+      "movie_id": 200727,
+      "title": "Love, Rosie",
+      "score": 4.0102696,
+      "overview": "Since the moment they met at age 5, Rosie and Alex have been best friends, facing the highs and lows of growing up side by side. A fleeting shared moment, one missed opportunity, and the decisions that follow send their lives in completely different directions. As each navigates the complexities of life, love, and everything in between, they always find their way back to each other - but is it just friendship, or something more?",
+      "year": 2014
+    },
+    {
+      "rank": 53,
+      "movie_id": 251,
+      "title": "Ghost",
+      "score": 3.9808035,
+      "overview": "After a young man is murdered, his spirit stays behind to warn his lover of impending danger, with the help of a reluctant psychic.",
+      "year": 1990
+    },
+    {
+      "rank": 54,
+      "movie_id": 59436,
+      "title": "Midnight in Paris",
+      "score": 3.9155765,
+      "overview": "While on a trip to Paris with his fiancée's family, a nostalgic screenwriter finds himself mysteriously going back to the 1920s every day at midnight.",
+      "year": 2011
+    },
+    {
+      "rank": 55,
+      "movie_id": 381,
+      "title": "To Catch a Thief",
+      "score": 3.9020476,
+      "overview": "When a string of jewel robberies hits the French Riviera, suspicion falls on retired thief John “The Cat” Robie. To clear his name, he sets out to trap the copycat himself—entangling a wealthy widow and her beguiling daughter in a seductive game of pursuit, deception, and desire.",
+      "year": 1955
+    },
+    {
+      "rank": 56,
+      "movie_id": 378064,
+      "title": "A Silent Voice: The Movie",
+      "score": 3.8929543,
+      "overview": "Shouya Ishida starts bullying the new girl in class, Shouko Nishimiya, because she is deaf. But as the teasing continues, the rest of the class starts to turn on Shouya for his lack of compassion. When they leave elementary school, Shouko and Shouya do not speak to each other again... until an older, wiser Shouya, tormented by his past behaviour, decides he must see Shouko once more. He wants to atone for his sins, but is it already too late...?",
+      "year": 2016
+    },
+    {
+      "rank": 57,
+      "movie_id": 18240,
+      "title": "The Proposal",
+      "score": 3.8291419,
+      "overview": "When she learns she's in danger of losing her visa status and being deported, overbearing book editor Margaret Tate forces her put-upon assistant, Andrew Paxton, to marry her.",
+      "year": 2009
+    },
+    {
+      "rank": 58,
+      "movie_id": 1100099,
+      "title": "We Live in Time",
+      "score": 3.793106,
+      "overview": "An up-and-coming chef and a recent divorcée find their lives forever changed when a chance encounter brings them together, in a decade-spanning, deeply moving romance.",
+      "year": 2024
+    },
+    {
+      "rank": 59,
+      "movie_id": 676,
+      "title": "Pearl Harbor",
+      "score": 3.7745495,
+      "overview": "The lifelong friendship between Rafe McCawley and Danny Walker is put to the ultimate test when the two ace fighter pilots become entangled in a love triangle with beautiful Naval nurse Evelyn Johnson. But the rivalry between the friends-turned-foes is immediately put on hold when they find themselves at the center of Japan's devastating attack on Pearl Harbor on Dec. 7, 1941.",
+      "year": 2001
+    },
+    {
+      "rank": 60,
+      "movie_id": 43347,
+      "title": "Love & Other Drugs",
+      "score": 3.758409,
+      "overview": "Maggie is an alluring free spirit who won't let anyone – or anything – tie her down. But she meets her match in Jamie, whose relentless and nearly infallible charm serves him well with the ladies and the cutthroat world of pharmaceutical sales. Maggie and Jamie's evolving relationship takes them both by surprise, as they find themselves under the influence of the ultimate drug: love.",
+      "year": 2010
+    },
+    {
+      "rank": 61,
+      "movie_id": 6972,
+      "title": "Australia",
+      "score": 3.756761,
+      "overview": "Set in northern Australia before World War II, an English aristocrat who inherits a sprawling ranch reluctantly pacts with a stock-man in order to protect her new property from a takeover plot. As the pair drive 2,000 head of cattle over unforgiving landscape, they experience the bombing of Darwin by Japanese forces firsthand.",
+      "year": 2008
+    },
+    {
+      "rank": 62,
+      "movie_id": 6068,
+      "title": "Six Days Seven Nights",
+      "score": 3.7397313,
+      "overview": "In the South Pacific island of Makatea, career-driven magazine editor Robin Monroe is on a week-long vacation getaway with her boyfriend, Frank Martin. An emergency work assignment in neighboring Tahiti requires Robin to hire the cantankerous pilot Quinn Harris who had flown them to Makatea on a small transport plane. While flying, a powerful storm forces Quinn to make an emergency landing on a nearby deserted island. The dissimilar pair avoid each other at first, until they're forced to team up to escape from the island -- and some pirates who want their heads.",
+      "year": 1998
+    },
+    {
+      "rank": 63,
+      "movie_id": 1302916,
+      "title": "Heart Eyes",
+      "score": 3.7206316,
+      "overview": "When the \"Heart Eyes Killer\" strikes Seattle, a pair of co-workers pulling overtime on Valentine's Day are mistaken for a couple by the elusive couple-hunting killer. Now, they must spend the most romantic night of the year running for their lives.",
+      "year": 2025
+    },
+    {
+      "rank": 64,
+      "movie_id": 994108,
+      "title": "All of Us Strangers",
+      "score": 3.6843452,
+      "overview": "One night in his near-empty tower block in contemporary London, Adam has a chance encounter with a mysterious neighbor Harry, which punctures the rhythm of his everyday life.",
+      "year": 2023
+    },
+    {
+      "rank": 65,
+      "movie_id": 55721,
+      "title": "Bridesmaids",
+      "score": 3.6245708,
+      "overview": "Annie's life is a mess. But when she finds out her lifetime best friend is engaged, she simply must serve as Lillian's maid of honor. Though lovelorn and broke, Annie bluffs her way through the expensive and bizarre rituals. With one chance to get it perfect, she’ll show Lillian and her bridesmaids just how far you’ll go for someone you love.",
+      "year": 2011
+    },
+    {
+      "rank": 66,
+      "movie_id": 1010581,
+      "title": "My Fault",
+      "score": 3.6082456,
+      "overview": "Noah must leave her city, boyfriend, and friends to move into William Leister's mansion, the flashy and wealthy husband of her mother Rafaela. As a proud and independent 17 year old, Noah resists living in a mansion surrounded by luxury. However, it is there where she meets Nick, her new stepbrother, and the clash of their strong personalities becomes evident from the very beginning.",
+      "year": 2023
+    },
+    {
+      "rank": 67,
+      "movie_id": 9304,
+      "title": "Multiplicity",
+      "score": 3.5585184,
+      "overview": "Construction worker Doug Kinney finds that the pressures of his working life, combined with his duties to his wife Laura and daughter Jennifer leaves him with little time for himself. However, he is approached by geneticist Dr. Owen Leeds, who offers Doug a rather unusual solution to his problems: cloning.",
+      "year": 1996
+    },
+    {
+      "rank": 68,
+      "movie_id": 1259102,
+      "title": "Eternity",
+      "score": 3.5162473,
+      "overview": "In an afterlife where souls have one week to decide where to spend eternity, Joan is faced with the impossible choice between the man she spent her life with and her first love, who died young and has waited decades for her to arrive.",
+      "year": 2025
+    },
+    {
+      "rank": 69,
+      "movie_id": 293863,
+      "title": "The Age of Adaline",
+      "score": 3.5083385,
+      "overview": "After 29-year-old Adaline recovers from a nearly lethal accident, she inexplicably stops growing older. As the years stretch on and on, Adaline keeps her secret to herself  until she meets a man who changes her life.",
+      "year": 2015
+    },
+    {
+      "rank": 70,
+      "movie_id": 550205,
+      "title": "Wish Dragon",
+      "score": 3.5038185,
+      "overview": "Determined teen Din is longing to reconnect with his childhood best friend when he meets a wish-granting dragon who shows him the magic of possibilities.",
+      "year": 2021
+    },
+    {
+      "rank": 71,
+      "movie_id": 372058,
+      "title": "Your Name.",
+      "score": 3.4927065,
+      "overview": "High schoolers Mitsuha and Taki are complete strangers living separate lives. But one night, they suddenly switch places. Mitsuha wakes up in Taki’s body, and he in hers. This bizarre occurrence continues to happen randomly, and the two must adjust their lives around each other.",
+      "year": 2016
+    },
+    {
+      "rank": 72,
+      "movie_id": 313369,
+      "title": "La La Land",
+      "score": 3.4463625,
+      "overview": "Mia, an aspiring actress, serves lattes to movie stars in between auditions and Sebastian, a jazz musician, scrapes by playing cocktail party gigs in dingy bars, but as success mounts they are faced with decisions that begin to fray the fragile fabric of their love affair, and the dreams they worked so hard to maintain in each other threaten to rip them apart.",
+      "year": 2016
+    },
+    {
+      "rank": 73,
+      "movie_id": 222935,
+      "title": "The Fault in Our Stars",
+      "score": 3.3881376,
+      "overview": "Despite the tumor-shrinking medical miracle that has bought her a few years, Hazel has never been anything but terminal, her final chapter inscribed upon diagnosis. But when a patient named Augustus Waters suddenly appears at Cancer Kid Support Group, Hazel's story is about to be completely rewritten.",
+      "year": 2014
+    },
+    {
+      "rank": 74,
+      "movie_id": 974635,
+      "title": "Hit Man",
+      "score": 3.3777823,
+      "overview": "A mild-mannered professor moonlighting as a fake hit man in police stings ignites a chain reaction of trouble when he falls for a potential client.",
+      "year": 2024
+    },
+    {
+      "rank": 75,
+      "movie_id": 25704,
+      "title": "Post Grad",
+      "score": 3.3120189,
+      "overview": "Ryden Malby has a master plan. Graduate college, get a great job, hang out with her best friend and find the perfect guy. But her plan spins hilariously out of control when she’s forced to move back home with her eccentric family.",
+      "year": 2009
+    },
+    {
+      "rank": 76,
+      "movie_id": 1018754,
+      "title": "Shortcomings",
+      "score": 3.2985878,
+      "overview": "When his girlfriend leaves for New York City on a 3-month-long internship, a strongly opinionated Berkeley arthouse movie theater manager begins exploring life as a bachelor.",
+      "year": 2023
+    },
+    {
+      "rank": 77,
+      "movie_id": 9326,
+      "title": "Romancing the Stone",
+      "score": 3.2902777,
+      "overview": "Though she can spin wild tales of passionate romance, novelist Joan Wilder has no life of her own. Then one day adventure comes her way in the form of a mysterious package. It turns out that the parcel is the ransom she'll need to free her abducted sister, so Joan flies to South America to hand it over. But she gets on the wrong bus and winds up hopelessly stranded in the jungle.",
+      "year": 1984
+    },
+    {
+      "rank": 78,
+      "movie_id": 639,
+      "title": "When Harry Met Sally...",
+      "score": 3.285975,
+      "overview": "Sex always gets in the way of friendships between men and women. At least, that's what Harry Burns believes. So when Harry meets Sally Albright and a deep friendship blossoms between them, Harry's determined not to let his attraction to Sally destroy it. But when a night of weakness ends in a morning of panic, can the pair avoid succumbing to Harry's fears by remaining friends and admitting they just might be the perfect match for each other?",
+      "year": 1989
+    },
+    {
+      "rank": 79,
+      "movie_id": 858024,
+      "title": "Hamnet",
+      "score": 3.21242,
+      "overview": "The powerful story of love and loss that inspired the creation of Shakespeare's timeless masterpiece, Hamlet.",
+      "year": 2025
+    },
+    {
+      "rank": 80,
+      "movie_id": 718032,
+      "title": "Licorice Pizza",
+      "score": 3.1697736,
+      "overview": "The story of Gary Valentine and Alana Kane growing up, running around and going through the treacherous navigation of first love in the San Fernando Valley, 1973.",
+      "year": 2021
+    },
+    {
+      "rank": 81,
+      "movie_id": 20943,
+      "title": "The Ugly Truth",
+      "score": 3.1436722,
+      "overview": "A romantically challenged morning show producer is reluctantly embroiled in a series of outrageous tests by her chauvinistic correspondent to prove his theories on relationships and help her find love. His clever ploys, however, lead to an unexpected result.",
+      "year": 2009
+    },
+    {
+      "rank": 82,
+      "movie_id": 12405,
+      "title": "Slumdog Millionaire",
+      "score": 3.1426113,
+      "overview": "A teenager reflects on his life after being accused of cheating on the Indian version of \"Who Wants to be a Millionaire?\".",
+      "year": 2008
+    },
+    {
+      "rank": 83,
+      "movie_id": 515248,
+      "title": "Someone Great",
+      "score": 3.126677,
+      "overview": "An aspiring music journalist lands her dream job and is about to move to San Francisco when her boyfriend of nine years decides to call it quits. To nurse her broken heart, she and her two best friends spend one outrageous last adventure in New York City.",
+      "year": 2019
+    },
+    {
+      "rank": 84,
+      "movie_id": 1068452,
+      "title": "Hi Nanna",
+      "score": 3.1033897,
+      "overview": "Six-year-old Mahi, a spirited child with cystic fibrosis, shares a deep yet complex bond with her father, Viraj, a dedicated single parent and successful fashion photographer. Her curiosity about her absent mother leads to a journey of discovery when she runs away with her loyal dog, Pluto. A chance encounter with a kind woman named Yashna sparks unexpected revelations, intertwining their lives in ways they never anticipated. Set against a backdrop of love, sacrifice, and redemption, Mahi’s story is a heartfelt exploration of family, resilience, and the enduring power of connection.",
+      "year": 2023
+    },
+    {
+      "rank": 85,
+      "movie_id": 688,
+      "title": "The Bridges of Madison County",
+      "score": 3.1025314,
+      "overview": "Photographer Robert Kincaid wanders into the life of housewife Francesca Johnson for four days in the 1960s.",
+      "year": 1995
+    },
+    {
+      "rank": 86,
+      "movie_id": 812,
+      "title": "Aladdin",
+      "score": 3.0663314,
+      "overview": "In the boorish city of Agrabah, kind-hearted street urchin Aladdin and Princess Jasmine fall in love, although she can only marry a prince. He and power-hungry Grand Vizier Jafar vie for a magic lamp that can fulfill their wishes.",
+      "year": 1992
+    },
+    {
+      "rank": 87,
+      "movie_id": 243,
+      "title": "High Fidelity",
+      "score": 3.0473733,
+      "overview": "After his long-time girlfriend dumps him, a thirty-year-old record store owner seeks to understand why he is unlucky in love while recounting his \"top five breakups of all time\".",
+      "year": 2000
+    },
+    {
+      "rank": 88,
+      "movie_id": 6282,
+      "title": "Coyote Ugly",
+      "score": 3.0284514,
+      "overview": "Graced with a velvet voice, 21-year-old Violet Sanford heads to New York to pursue her dream of becoming a songwriter only to find her aspirations sidelined by the accolades and notoriety she receives at her \"day\" job as a barmaid at Coyote Ugly. The \"Coyotes\" as they are affectionately called tantalize customers and the media alike with their outrageous antics, making Coyote Ugly the watering hole for guys on the prowl.",
+      "year": 2000
+    },
+    {
+      "rank": 89,
+      "movie_id": 818647,
+      "title": "Through My Window",
+      "score": 3.022074,
+      "overview": "Raquel's longtime crush on her next-door neighbor turns into something more when he starts developing feelings for her, despite his family's objections.",
+      "year": 2022
+    },
+    {
+      "rank": 90,
+      "movie_id": 9833,
+      "title": "The Phantom of the Opera",
+      "score": 3.0082195,
+      "overview": "A young soprano becomes the obsession of a disfigured and murderous musical genius who lives beneath the Paris Opera House.",
+      "year": 2004
+    },
+    {
+      "rank": 91,
+      "movie_id": 8856,
+      "title": "The Karate Kid Part II",
+      "score": 2.9905777,
+      "overview": "Summoned by his dying father, Miyagi returns to his homeland of Okinawa, with Daniel, after a 40-year exile. There he must confront Yukie, the love of his youth, and Sato, his former best friend turned vengeful rival. Sato is bent on a fight to the death, even if it means the destruction of their village. Daniel finds his own love in Yukia's niece, Kumiko, and his own enemy in Sato's nephew, the vicious Chozen. Now, far away from the tournaments, cheering crowds and safety of home, Daniel will face his greatest challenge ever when the cost of honor is life itself.",
+      "year": 1986
+    },
+    {
+      "rank": 92,
+      "movie_id": 1241921,
+      "title": "A Big Bold Beautiful Journey",
+      "score": 2.9888067,
+      "overview": "Sarah and David are single strangers who meet at a mutual friend’s wedding and soon, through a surprising twist of fate, find themselves on a funny, fantastical, sweeping adventure together where they get to re-live important moments from their respective pasts, illuminating how they got to where they are in the present... and possibly getting a chance to alter their futures.",
+      "year": 2025
+    },
+    {
+      "rank": 93,
+      "movie_id": 20006,
+      "title": "Pink Cadillac",
+      "score": 2.9712543,
+      "overview": "A bounty hunter helps out the wife of a bail-jumper after her child is kidnapped by neo-Nazi types.",
+      "year": 1989
+    },
+    {
+      "rank": 94,
+      "movie_id": 24481,
+      "title": "Born Yesterday",
+      "score": 2.9600396,
+      "overview": "Uncouth, loud-mouth junkyard tycoon Harry Brock descends upon Washington D.C. to buy himself a congressman or two, bringing with him his mistress, ex-showgirl Billie Dawn.",
+      "year": 1950
+    },
+    {
+      "rank": 95,
+      "movie_id": 634,
+      "title": "Bridget Jones's Diary",
+      "score": 2.944778,
+      "overview": "Bridget Jones is an average woman struggling against expectations. As a New Year's resolution, Bridget decides to take control of her life, starting by keeping a diary in which she will always tell the complete truth. Her charming boss takes an interest in her, and she cannot stop running into a rather disagreeable acquaintance whom Bridget cannot help finding quietly attractive.",
+      "year": 2001
+    },
+    {
+      "rank": 96,
+      "movie_id": 800939,
+      "title": "Ticket to Paradise",
+      "score": 2.939354,
+      "overview": "Divorced couple Georgia and David find themselves on a shared mission: they team up and travel to Bali to stop their daughter Lily from making the same mistake they once made 25 years ago.",
+      "year": 2022
+    },
+    {
+      "rank": 97,
+      "movie_id": 153,
+      "title": "Lost in Translation",
+      "score": 2.9246645,
+      "overview": "Two lost souls visiting Tokyo -- the young, neglected wife of a photographer and a washed-up movie star shooting a TV commercial -- find an odd solace and pensive freedom to be real in each other's company, away from their lives in America.",
+      "year": 2003
+    },
+    {
+      "rank": 98,
+      "movie_id": 254320,
+      "title": "The Lobster",
+      "score": 2.8916497,
+      "overview": "In a dystopian near future, single people, according to the laws of The City, are taken to The Hotel, where they are obliged to find a romantic partner in forty-five days or are transformed into animals and sent off into The Woods.",
+      "year": 2015
+    },
+    {
+      "rank": 99,
+      "movie_id": 9603,
+      "title": "Clueless",
+      "score": 2.883669,
+      "overview": "Shallow, rich and socially successful Cher is at the top of her Beverly Hills high school's pecking scale. Seeing herself as a matchmaker, Cher first coaxes two teachers into dating each other. Emboldened by her success, she decides to give hopelessly klutzy new student Tai a makeover. When Tai becomes more popular than she is, Cher realizes that her disapproving ex-stepbrother was right about how misguided she was -- and falls for him.",
+      "year": 1995
+    },
+    {
+      "rank": 100,
+      "movie_id": 468224,
+      "title": "Tolkien",
+      "score": 2.8671753,
+      "overview": "England, early 20th century. The future writer and philologist John Ronald Reuel Tolkien (1892-1973) and three of his schoolmates create a strong bond between them as they share the same passion for literature and art, a true fellowship that strengthens as they grow up, but the outbreak of World War I threatens to shatter it.",
+      "year": 2019
+    }
+  ]
+}

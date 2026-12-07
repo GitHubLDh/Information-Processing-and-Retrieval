@@ -1,0 +1,364 @@
+{
+  "system": "m3_lexical",
+  "setup": "m3_lexical",
+  "qid": "Q5",
+  "need": "Robert De Niro stars in a film about the loyalties and conflicts within an Italian-American Mafia family.",
+  "endpoint": "http://localhost:8983/solr/movies/select",
+  "num_found": 42,
+  "query_params": {
+    "q": "{!edismax v=$text}",
+    "text": "Robert De Niro stars in a film about the loyalties and conflicts within an Italian-American Mafia family.",
+    "qf": "plot",
+    "mm": "1",
+    "q.op": "OR",
+    "fq": [
+      "doc_type:movie",
+      "cast.name:(\"Robert De Niro\" OR \"Robert Deniro\")",
+      "-plot:\"Russian mafia\""
+    ],
+    "rows": 100,
+    "fl": "movie_id,id,title,score,overview,year",
+    "wt": "json",
+    "overviewq": "{!edismax qf=overview v=$text}",
+    "rq": "{!rerank reRankQuery=$overviewq reRankDocs=20 reRankWeight=1}"
+  },
+  "latency_ms": 11.208,
+  "results": [
+    {
+      "rank": 1,
+      "movie_id": 112205,
+      "title": "The Family",
+      "score": 12.612225,
+      "overview": "After ratting out his Mafia cohorts, Giovanni Manzoni and his family enter the Witness Protection Program and relocate to a sleepy town in France. Despite the best efforts of their handler to keep them in line, Giovanni (now called Fred Blake), his wife and children can't help but resort to doing things the \"family\" way. However, their dependence on such old habits places everyone in danger from vengeful mobsters.",
+      "year": 2013
+    },
+    {
+      "rank": 2,
+      "movie_id": 977294,
+      "title": "Tin Soldier",
+      "score": 10.168826,
+      "overview": "An ex-special forces operative seeks revenge against a cult leader who has corrupted his former comrades, the Shinjas. This leader, known as The Bokushi, promises veterans a purpose and protection, but is revealed to be a destructive influence. The ex-soldier, Nash Cavanaugh, joins forces with military operative Emmanuel Ashburn to infiltrate the Bokushi's fortress and expose his reign of terror",
+      "year": 2025
+    },
+    {
+      "rank": 3,
+      "movie_id": 769,
+      "title": "GoodFellas",
+      "score": 9.984341,
+      "overview": "The true story of Henry Hill, a half-Irish, half-Sicilian Brooklyn kid who is adopted by neighbourhood gangsters at an early age and climbs the ranks of a Mafia family under the guidance of Jimmy Conway.",
+      "year": 1990
+    },
+    {
+      "rank": 4,
+      "movie_id": 398978,
+      "title": "The Irishman",
+      "score": 8.372606,
+      "overview": "Pennsylvania, 1956. Frank Sheeran, a war veteran of Irish origin who works as a truck driver, accidentally meets mobster Russell Bufalino. Once Frank becomes his trusted man, Bufalino sends him to Chicago with the task of helping Jimmy Hoffa, a powerful union leader related to organized crime, with whom Frank will maintain a close friendship for nearly twenty years.",
+      "year": 2019
+    },
+    {
+      "rank": 5,
+      "movie_id": 524,
+      "title": "Casino",
+      "score": 6.575004,
+      "overview": "In Las Vegas, two best friends--a casino executive and a Mafia enforcer--compete for a gambling empire and a fast-living, fast-loving socialite.",
+      "year": 1995
+    },
+    {
+      "rank": 6,
+      "movie_id": 240,
+      "title": "The Godfather Part II",
+      "score": 6.2055693,
+      "overview": "In the continuing saga of the Corleone crime family, a young Vito Corleone grows up in Sicily and in 1910s New York. In the 1950s, Michael Corleone attempts to expand the family business into Las Vegas, Hollywood and Cuba.",
+      "year": 1974
+    },
+    {
+      "rank": 7,
+      "movie_id": 2749,
+      "title": "15 Minutes",
+      "score": 6.1277184,
+      "overview": "When Eastern European criminals Oleg and Emil come to New York City to pick up their share of a heist score, Oleg steals a video camera and starts filming their activities, both legal and illegal. When they learn how the American media circus can make a remorseless killer look like the victim and make them rich, they target media-savvy NYPD Homicide Detective Eddie Flemming and media-naive FDNY Fire Marshal Jordy Warsaw, the cops investigating their murder and torching of their former criminal partner, filming everything to sell to the local tabloid TV show \"Top Story.\"",
+      "year": 2001
+    },
+    {
+      "rank": 8,
+      "movie_id": 1607,
+      "title": "A Bronx Tale",
+      "score": 6.0269933,
+      "overview": "Set in the Bronx during the tumultuous 1960s, an adolescent boy is torn between his honest, working-class father and a violent yet charismatic crime boss. Complicating matters is the youngster's growing attraction - forbidden in his neighborhood - for a beautiful black girl.",
+      "year": 1993
+    },
+    {
+      "rank": 9,
+      "movie_id": 1597,
+      "title": "Meet the Parents",
+      "score": 3.7925327,
+      "overview": "Greg Focker is ready to marry his girlfriend, Pam, but before he pops the question, he must win over her formidable father, humorless former CIA agent Jack Byrnes, at the wedding of Pam's sister. As Greg bends over backward to make a good impression, his visit to the Byrnes home turns into a hilarious series of disasters, and everything that can go wrong does, all under Jack's critical, hawklike gaze.",
+      "year": 2000
+    },
+    {
+      "rank": 10,
+      "movie_id": 77663,
+      "title": "Killing Season",
+      "score": 3.564969,
+      "overview": "Two veterans of the Bosnian War, one American, one Serbian, clash in the remote Smoky Mountain wilderness.",
+      "year": 2013
+    },
+    {
+      "rank": 11,
+      "movie_id": 664469,
+      "title": "Amsterdam",
+      "score": 3.4141798,
+      "overview": "In the 1930s, three friends—a doctor, a nurse, and an attorney—witness a murder, become suspects themselves and uncover one of the most outrageous plots in American history.",
+      "year": 2022
+    },
+    {
+      "rank": 12,
+      "movie_id": 2270,
+      "title": "Stardust",
+      "score": 2.9397867,
+      "overview": "In a countryside town bordering on a magical land, a young man makes a promise to his beloved that he'll retrieve a fallen star by venturing into the magical realm. His journey takes him into a world beyond his wildest dreams and reveals his true identity.",
+      "year": 2007
+    },
+    {
+      "rank": 13,
+      "movie_id": 117,
+      "title": "The Untouchables",
+      "score": 2.8002968,
+      "overview": "Elliot Ness, an ambitious prohibition agent, is determined to take down Al Capone. In order to achieve this goal, he forms a group given the nickname “The Untouchables”.",
+      "year": 1987
+    },
+    {
+      "rank": 14,
+      "movie_id": 1578,
+      "title": "Raging Bull",
+      "score": 2.5084302,
+      "overview": "The life of boxer Jake LaMotta, whose violence and temper that led him to the top in the ring destroyed his life outside of it.",
+      "year": 1980
+    },
+    {
+      "rank": 15,
+      "movie_id": 64807,
+      "title": "Grudge Match",
+      "score": 2.4598637,
+      "overview": "A pair of aging boxing rivals are coaxed out of retirement to fight one final bout -- 30 years after their last match.",
+      "year": 2013
+    },
+    {
+      "rank": 16,
+      "movie_id": 425001,
+      "title": "The War with Grandpa",
+      "score": 2.415894,
+      "overview": "Peter is thrilled that his Grandpa is coming to live with his family. That is, until Grandpa moves into Peter's room, forcing him upstairs into the creepy attic. And though he loves his Grandpa, he wants his room back - so he has no choice but to declare war.",
+      "year": 2020
+    },
+    {
+      "rank": 17,
+      "movie_id": 11778,
+      "title": "The Deer Hunter",
+      "score": 1.8316995,
+      "overview": "Three steelworkers enlist in the army and are sent to Vietnam, one leaving behind a rushed marriage, the others a shared love. What they encounter during the war changes their lives forever.",
+      "year": 1978
+    },
+    {
+      "rank": 18,
+      "movie_id": 466420,
+      "title": "Killers of the Flower Moon",
+      "score": 1.7725238,
+      "overview": "When oil is discovered in 1920s Oklahoma under Osage Nation land, the Osage people are murdered one by one—until the FBI steps in to unravel the mystery.",
+      "year": 2023
+    },
+    {
+      "rank": 19,
+      "movie_id": 62838,
+      "title": "New Year's Eve",
+      "score": 1.7570469,
+      "overview": "The lives of several couples and singles in New York intertwine over the course of New Year's Eve.",
+      "year": 2011
+    },
+    {
+      "rank": 20,
+      "movie_id": 819,
+      "title": "Sleepers",
+      "score": 1.6723689,
+      "overview": "Two gangsters seek revenge on the state jail worker who during their stay at a youth prison sexually abused them. A sensational court hearing takes place to charge him for the crimes.",
+      "year": 1996
+    },
+    {
+      "rank": 21,
+      "movie_id": 257211,
+      "title": "The Intern",
+      "score": 1.2697494,
+      "overview": "70-year-old widower Ben Whittaker has discovered that retirement isn't all it's cracked up to be. Seizing an opportunity to get back in the game, he becomes a senior intern at an online fashion site, founded and run by Jules Ostin.",
+      "year": 2015
+    },
+    {
+      "rank": 22,
+      "movie_id": 39451,
+      "title": "Little Fockers",
+      "score": 1.1554371,
+      "overview": "It has taken 10 years, two little Fockers with wife Pam and countless hurdles for Greg to finally get in with his tightly wound father-in-law, Jack. After the cash-strapped dad takes a job moonlighting for a drug company, Jack's suspicions about his favorite male nurse come roaring back. When Greg and Pam's entire clan descends for the twins' birthday party, Greg must prove to the skeptical Jack that he's fully capable as the man of the house.",
+      "year": 2010
+    },
+    {
+      "rank": 23,
+      "movie_id": 1598,
+      "title": "Cape Fear",
+      "score": 1.1399513,
+      "overview": "Sam Bowden is a small-town corporate attorney. Max Cady is a tattooed, cigar-smoking, Bible-quoting, psychotic rapist. What do they have in common? 14 years ago, Sam was a public defender assigned to Max Cady's rape trial, and he made a serious error: he hid a document from his illiterate client that could have gotten him acquitted. Now, the cagey Cady has been released, and he intends to teach Sam Bowden and his family a thing or two about loss.",
+      "year": 1991
+    },
+    {
+      "rank": 24,
+      "movie_id": 311,
+      "title": "Once Upon a Time in America",
+      "score": 1.072547,
+      "overview": "A former Prohibition-era Jewish gangster returns to the Lower East Side of Manhattan over thirty years later, where he once again must confront the ghosts and regrets of his old life.",
+      "year": 1984
+    },
+    {
+      "rank": 25,
+      "movie_id": 475557,
+      "title": "Joker",
+      "score": 1.035887,
+      "overview": "During the 1980s, a failed stand-up comedian is driven insane and turns to a life of crime and chaos in Gotham City while becoming an infamous psychopathic crime figure.",
+      "year": 2019
+    },
+    {
+      "rank": 26,
+      "movie_id": 103,
+      "title": "Taxi Driver",
+      "score": 1.0354203,
+      "overview": "Suffering from insomnia, disturbed loner Travis Bickle takes a job as a New York City cabbie, haunting the streets nightly, growing increasingly detached from reality as he dreams of cleaning up the filthy city.",
+      "year": 1976
+    },
+    {
+      "rank": 27,
+      "movie_id": 693,
+      "title": "Meet the Fockers",
+      "score": 0.94918,
+      "overview": "Hard-to-crack ex-CIA man Jack Byrnes and his wife Dina head for the warmer climes of Florida to meet the parents of their son-in-law-to-be, Greg Focker. Unlike their happily matched offspring, the future in-laws find themselves in a situation of opposites that definitely do not attract.",
+      "year": 2004
+    },
+    {
+      "rank": 28,
+      "movie_id": 49021,
+      "title": "Killer Elite",
+      "score": 0.9086287,
+      "overview": "Based on a shocking true story, Killer Elite pits two of the world’s most elite operatives—Danny, an ex-special ops agent and Hunter, his longtime mentor—against the cunning leader of a secret military society. Covering the globe from Australia to Paris, London and the Middle East, Danny and Hunter are plunged into a highly dangerous game of cat and mouse—where the predators become the prey.",
+      "year": 2011
+    },
+    {
+      "rank": 29,
+      "movie_id": 11978,
+      "title": "Men of Honor",
+      "score": 0.903901,
+      "overview": "Against formidable odds -- and an old-school diving instructor embittered by the U.S. Navy's new, less prejudicial policies -- Carl Brashear sets his sights on becoming the Navy's first African-American master diver in this uplifting true story. Their relationship starts out on the rocks, but fate ultimately conspires to bring the men together into a setting of mutual respect, triumph and honor.",
+      "year": 2000
+    },
+    {
+      "rank": 30,
+      "movie_id": 82693,
+      "title": "Silver Linings Playbook",
+      "score": 0.8982771,
+      "overview": "After losing his job and wife, and spending time in an institution, a former teacher winds up living with his parents. He wants to rebuild his life and reconcile with his wife, but his father would be happy if he shared his obsession with the Philadelphia Eagles. Things get complicated when he meets Tiffany Maxwell who offers to help him reconnect with his wife if he will do something very important for her in exchange.",
+      "year": 2012
+    },
+    {
+      "rank": 31,
+      "movie_id": 9992,
+      "title": "Arthur and the Invisibles",
+      "score": 0.84698606,
+      "overview": "Arthur is a spirited ten-year old whose parents are away looking for work, whose eccentric grandfather has been missing for several years, and who lives with his grandmother in a country house that, in two days, will be repossessed, torn down, and turned into a block of flats unless Arthur's grandfather returns to sign some papers and pay off the family debt. Arthur discovers that the key to success lies in his own descent into the land of the Minimoys, creatures no larger than a tooth, whom his grandfather helped relocate to their garden. Somewhere among them is hidden a pile of rubies, too. Can Arthur be of stout heart and save the day? Romance beckons as well, and a villain lurks.",
+      "year": 2006
+    },
+    {
+      "rank": 32,
+      "movie_id": 11005,
+      "title": "Awakenings",
+      "score": 0.7705949,
+      "overview": "Dr. Malcolm Sayer, a shy research physician, uses an experimental drug to \"awaken\" the catatonic victims of a rare disease. Leonard is the first patient to receive the controversial treatment. His awakening, filled with awe and enthusiasm, proves a rebirth for Sayer too, as the exuberant patient reveals life's simple but unutterably sweet pleasures to the introverted doctor.",
+      "year": 1990
+    },
+    {
+      "rank": 33,
+      "movie_id": 5851,
+      "title": "Showtime",
+      "score": 0.6953383,
+      "overview": "A spoof of buddy cop movies where two very different cops are forced to team up on a new reality based T.V. cop show.",
+      "year": 2002
+    },
+    {
+      "rank": 34,
+      "movie_id": 23631,
+      "title": "Machete",
+      "score": 0.6953383,
+      "overview": "After being set-up and betrayed by the man who hired him to assassinate a Texas Senator, an ex-Federale launches a brutal rampage of revenge against his former boss.",
+      "year": 2010
+    },
+    {
+      "rank": 35,
+      "movie_id": 44113,
+      "title": "Stone",
+      "score": 0.5477147,
+      "overview": "Parole officer Jack Mabry has only a few weeks left before retirement and wishes to finish out the cases he's been assigned. One such case is that of Gerald 'Stone' Creeson, a convicted arsonist who is up for parole. Jack is initially reluctant to indulge Stone in the coarse banter he wishes to pursue and feels little sympathy for the prisoner's pleads for an early release. Seeing little hope in convincing Jack himself, Stone arranges for his wife to seduce the officer, but motives and intentions steadily blur amidst the passions and buried secrets of the corrupted players in this deadly game of deception.",
+      "year": 2010
+    },
+    {
+      "rank": 36,
+      "movie_id": 291870,
+      "title": "Dirty Grandpa",
+      "score": 0.46985573,
+      "overview": "Jason Kelly is one week away from marrying his boss's uber-controlling daughter, putting him on the fast track for a partnership at the law firm. However, when the straight-laced Jason is tricked into driving his foul-mouthed grandfather, Dick, to Daytona for spring break, his pending nuptials are suddenly in jeopardy. Between riotous frat parties, bar fights, and an epic night of karaoke, Dick is on a quest to live his life to the fullest and bring Jason along for the ride.",
+      "year": 2016
+    },
+    {
+      "rank": 37,
+      "movie_id": 51876,
+      "title": "Limitless",
+      "score": 0.4465381,
+      "overview": "The life of an unsuccessful writer is transformed by a top-secret 'smart drug' that allows him to use 100% of his brain and become a perfect version of himself. His enhanced abilities soon attract shadowy forces that threaten his new life.",
+      "year": 2011
+    },
+    {
+      "rank": 38,
+      "movie_id": 184,
+      "title": "Jackie Brown",
+      "score": 0.40006706,
+      "overview": "Jackie Brown is a flight attendant who gets caught in the middle of smuggling cash into the country for her gunrunner boss. When the cops try to use Jackie to get to her boss, she hatches a plan — with help from a bail bondsman — to keep the money for herself.",
+      "year": 1997
+    },
+    {
+      "rank": 39,
+      "movie_id": 68,
+      "title": "Brazil",
+      "score": 0.38258603,
+      "overview": "Low-level bureaucrat Sam Lowry escapes the monotony of his day-to-day life through a recurring daydream of himself as a virtuous hero saving a beautiful damsel. Investigating a case that led to the wrongful arrest and eventual death of an innocent man instead of wanted terrorist Harry Tuttle, he meets the woman from his daydream, and in trying to help her gets caught in a web of mistaken identities, mindless bureaucracy and lies.",
+      "year": 1985
+    },
+    {
+      "rank": 40,
+      "movie_id": 75638,
+      "title": "Red Lights",
+      "score": 0.28503084,
+      "overview": "Two investigators of paranormal hoaxes, the veteran Dr. Margaret Matheson and her young assistant, Tom Buckley, study the most varied metaphysical phenomena with the aim of proving their fraudulent origins. Simon Silver, a legendary blind psychic, reappears after an enigmatic absence of 30 years to become the greatest international challenge to both orthodox science and professional sceptics. Tom starts to develop an intense obsession with Silver, whose magnetism becomes stronger with each new manifestation of inexplicable events. As Tom gets closer to Silver, tension mounts, and his worldview is threatened to its core.",
+      "year": 2012
+    },
+    {
+      "rank": 41,
+      "movie_id": 949,
+      "title": "Heat",
+      "score": 0.2760446,
+      "overview": "Obsessive master thief Neil McCauley leads a top-notch crew on various daring heists throughout Los Angeles while determined detective Vincent Hanna pursues him without rest. Each man recognizes and respects the ability and the dedication of the other even though they are aware their cat-and-mouse game may end in violence.",
+      "year": 1995
+    },
+    {
+      "rank": 42,
+      "movie_id": 10555,
+      "title": "Shark Tale",
+      "score": 0.2760446,
+      "overview": "Oscar is a small fish whose big aspirations often get him into trouble. Meanwhile, Lenny is a great white shark with a surprising secret that no sea creature would guess: He's a vegetarian. When a lie turns Oscar into an improbable hero and Lenny becomes an outcast, the two form an unlikely friendship.",
+      "year": 2004
+    }
+  ]
+}
