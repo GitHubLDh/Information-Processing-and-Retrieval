@@ -58,6 +58,7 @@ scripts/
   build_p1_pool.py        builds the unjudged P1 candidate pool from saved runs
   demo_queries.py         prints a side-by-side A/B demo against the running index
   verify_index.py         checks the indexed collection against the source documents
+  fuse.py                 merges two or more TREC runs with RRF or weighted score fusion
 
 eval/
   README.md         evaluation workflow and directory layout
