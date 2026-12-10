@@ -119,7 +119,7 @@ def _generate_field(
             'evaluative language such as "witty", "hilarious", or "clever" where it fits.'
         )
     context_line = f"\nThe plot of the film being reviewed:\n{context}\n" if context else ""
-    base_prompt = f"""Create one original, synthetic search document for this movie-search need.
+    base_prompt = f"""Create one original, search document for this movie-search need.
 Need: {need}
 {context_line}
 Return JSON only with exactly one string field: "{field}".
@@ -219,7 +219,6 @@ def main() -> int:
             {
                 "qid": qid,
                 "need": need,
-                "synthetic": True,
                 "model": args.model,
                 "plot": texts["plot"],
                 "review": texts["review"],
