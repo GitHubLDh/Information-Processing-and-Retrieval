@@ -10,6 +10,12 @@
 % expansion fixes compilation without switching engines or installing fonts.
 \microtypesetup{expansion=false}
 
+% Solr request listings: exact JSON parameters sent to /select.
+\usepackage{listings}
+\lstset{basicstyle=\ttfamily\scriptsize, columns=fullflexible, keepspaces=true,
+  breaklines=true, breakatwhitespace=true, frame=single, framesep=2pt,
+  xleftmargin=3pt, xrightmargin=3pt, upquote=true}
+
 % Suppress the ACM copyright block / DOI / ISBN stamp. This is a course report,
 % not an actual ACM publication.
 \settopmatter{printacmref=false}
@@ -585,31 +591,52 @@ single best-matching review. The child query is itself an eDisMax query, passed
 in through parameter dereferencing (\texttt{v=\$childq}) so that the parent and
 child queries stay separately configurable. Taking the maximum rather than the
 sum means one strongly matching review is enough to retrieve a movie, and a
-movie is not rewarded merely for having many reviews. No child-document
-transform is requested: the response carries parent movie fields only, since
-relevance is judged at the movie level. The listing below is the complete Q1
-request.
+movie is not rewarded merely for having many reviews.
 
-\begin{verbatim}
-q      = {!parent which="doc_type:movie"
-          score=max v=$childq}
-childq = {!edismax v=$text}
-text   = I want a comedy whose reviewers praise
-         the subtle humor for its clever
-         writing, witty dialogue or
-         intellectually sharp jokes.
-qf     = review_text
-mm     = 1
-q.op   = OR
-fq     = doc_type:movie
-fq     = genres:comedy
-fl     = movie_id,id,title,score,overview,year
-rows   = 20
-wt     = json
-\end{verbatim}
+Block join relies on how the documents are stored: each movie and its reviews
+are indexed together as one contiguous block, with the children written
+before their parent. The \texttt{which} argument is the \emph{parent filter}:
+it must match every parent and no child, which is why it is the
+\texttt{doc\_type:movie} field rather than a field such as \texttt{title}. The
+wrapped child query must match only children. Here that holds because
+\texttt{review\_text} exists only on review documents. For each matching
+child, Solr walks forward in the block to the next document that matches the
+parent filter, which is that review's movie. Movies without reviews form
+single-document blocks and can never be returned by a review need, which is
+the coverage limit of Section~\ref{sec:indexing}. The \texttt{fq} filters apply
+to the parent result set, so \texttt{genres:comedy} restricts movies, not
+reviews.
 
-Story needs drop the block join and query the parent field directly
-(\texttt{qf=plot}), keeping every other parameter identical.
+Solr also provides the inverse \texttt{\{!child\}} parser, configured with
+the same mask (\texttt{of="doc\_type:movie"}). It takes a \emph{parent}
+query and returns that parent's children. We use it
+in index verification (Section~\ref{sec:verification-demo}) to check that
+\texttt{id:movie-11} returns exactly its seven reviews. It is not used for
+ranking, because it returns reviews rather than movies. Likewise, no
+\texttt{[child]} document transformer is added to \texttt{fl}. That
+transformer would attach each movie's review children to its result row, which
+is useful for displaying the matching review, but relevance is judged at the
+movie level, so the response carries parent fields only.
+
+Listing~\ref{lst:setup-a} is the complete Q1 request, as saved by the runner
+in \path{runs/A_Q1.json}. Story needs drop the block join and the
+\texttt{childq} parameter: \texttt{q} becomes \texttt{\{!edismax v=\$text\}}
+and \texttt{qf} becomes \texttt{plot}, with every other parameter identical.
+
+\begin{lstlisting}[caption={Setup A request for Q1 (JSON parameters sent to /select).},label={lst:setup-a}]
+{
+  "q": "{!parent which=\"doc_type:movie\" score=max v=$childq}",
+  "childq": "{!edismax v=$text}",
+  "text": "I want a comedy whose reviewers praise the subtle humor for its clever writing, witty dialogue or intellectually sharp jokes.",
+  "qf": "review_text",
+  "mm": "1",
+  "q.op": "OR",
+  "fq": ["doc_type:movie", "genres:comedy"],
+  "fl": "movie_id,id,title,score,overview,year",
+  "rows": 20,
+  "wt": "json"
+}
+\end{lstlisting}
 
 \paragraph{Structured filters.} The \texttt{fq} constraints are written by hand
 in each need's definition file, not derived from the query sentence. They encode
@@ -632,16 +659,34 @@ indexing time.
 \section{Solr Query Configuration: Setup B}
 \label{sec:setup-b}
 
-Setup B adds a second ranking stage to the story needs. Setup A's plot query
-runs unchanged to produce a candidate list; Solr's rerank parser then re-scores
-only the top 20 of that list by adding an eDisMax score over the
-\texttt{overview} field:
+Setup B adds a second ranking stage to the story needs. Its goal is to improve
+the \emph{order} of the results, putting films that are centrally about the need
+above films that only mention it in passing. It does not aim to improve recall:
+raising recall means retrieving films the lexical query misses, which is the
+goal of the semantic retrieval in Section~\ref{sec:semantic}. Setup A's plot
+query runs unchanged to produce a candidate list. Solr's rerank parser then
+re-scores only the top 20 of that list, adding an eDisMax score over the
+\texttt{overview} field. Listing~\ref{lst:setup-b} is the complete Q3 request,
+saved in \path{runs/B_Q3.json}. Q4 and Q5 differ only in \texttt{text} and
+\texttt{fq}. The two added parameters, \texttt{rq} and \texttt{overviewq}, are
+the same for every story need. Setup B is one fixed configuration with no
+per-need boost factors.
 
-\begin{verbatim}
-rq        = {!rerank reRankQuery=$overviewq
-             reRankDocs=20 reRankWeight=1}
-overviewq = {!edismax qf=overview v=$text}
-\end{verbatim}
+\begin{lstlisting}[caption={Setup B request for Q3 (JSON parameters sent to /select).},label={lst:setup-b}]
+{
+  "q": "{!edismax v=$text}",
+  "text": "In this science fiction film, astronauts are stranded far from Earth and struggle to survive or return home.",
+  "qf": "plot",
+  "mm": "1",
+  "q.op": "OR",
+  "fq": ["doc_type:movie", "genres:\"science fiction\""],
+  "rq": "{!rerank reRankQuery=$overviewq reRankDocs=20 reRankWeight=1}",
+  "overviewq": "{!edismax qf=overview v=$text}",
+  "fl": "movie_id,id,title,score,overview,year",
+  "rows": 20,
+  "wt": "json"
+}
+\end{lstlisting}
 
 The intent is to use TMDB's editorial one-paragraph \texttt{overview} as a
 second, independent piece of evidence about what a film is centrally about. A
@@ -682,12 +727,28 @@ earlier configurations, 219 assessed pairs are available; 84 of these were newly
 graded for these runs. Table~\ref{tab:judgments} summarises the judged set.
 
 Metrics come from \texttt{trec\_eval} version 10.0, driven by
-\path{eval/metrics.py}. Binary measures (P@5, P@10, AP, Recall@20, MRR@10) treat
-a grade of 1 or 2 as relevant; nDCG@10 uses the graded scale directly as its
-gain, so a grade-2 film contributes more than a grade-1 film. Recall@20 is
-pooled recall: its denominator is the judged-relevant set, not every relevant
-film in the collection, so it measures how much of the known relevant material
-a setup places in its top 20. Aggregate values are unweighted means over the
+\path{eval/metrics.py}. Binary measures treat a grade of 1 or 2 as relevant.
+Each one shows something different about the ranked list:
+\begin{itemize}
+  \item \textbf{P@5 and P@10} are the fraction of relevant films in the first
+  5 or 10 results. They describe what a user scanning the first screen sees
+  and ignore order within that cut-off.
+  \item \textbf{Average precision (AP)} averages the precision at the rank of
+  each relevant film, counting relevant films that were not retrieved as zero.
+  It rewards placing relevant films early \emph{and} retrieving many of them.
+  MAP is its mean over the needs.
+  \item \textbf{nDCG@10} uses the graded scale as gain, discounted by
+  $\log_2(1+\mathrm{rank})$ and normalised by the ideal ordering. It is the
+  only measure here that separates a grade-2 film from a grade-1 film, so it
+  shows whether the \emph{best} matches come first.
+  \item \textbf{Recall@20} is the fraction of the judged-relevant films that
+  appear in the top 20. It is pooled recall: its denominator is the
+  judged-relevant set, not every relevant film in the collection, so it measures
+  how much of the known relevant material a setup reaches at all.
+  \item \textbf{MRR@10} is the reciprocal rank of the first relevant film
+  within the top 10. It shows how far a user must scroll before the first
+  useful answer.
+\end{itemize} Aggregate values are unweighted means over the
 five needs, so each need counts equally regardless of how many candidates it
 contributed. Five needs is a small sample; the differences below are
 descriptive and are not statistically tested.
@@ -799,14 +860,34 @@ Q3 gains the most from reranking, which is consistent with the overview acting
 as a centrality check: P@5 rises from 0.600 to 0.800, P@10 from 0.500 to 0.700,
 and AP from 0.378 to 0.452. Science-fiction plots mention space travel
 incidentally far more often than they are about a stranded crew, and the
-overview score separates the two. Q3 is also the need with the weakest
+overview score separates the two. The ranked lists show this directly.
+\textit{Project Hail Mary} (grade 2) moves from rank 7 to rank 3, and
+\textit{Moon} (grade 2) from rank 10 to rank 7. Meanwhile \textit{The Rocky
+Horror Picture Show} (grade 0), ranked fourth by Setup A, drops to rank 12,
+because its overview describes a stranded couple, not a space crew. Q3 is also
+the need with the weakest
 relevant-to-judged ratio (18 relevant out of 57 judged), confirming that the
 first-stage plot query over-retrieves here.
 
-Q4 improves in early precision only (P@5 from 0.800 to 1.000) with AP almost
-unchanged (0.445 to 0.460). Q5 shows the clearest ordering gain: its first
-relevant film moves from rank 2 to rank 1, lifting RR@10 from 0.500 to 1.000,
-with AP rising from 0.693 to 0.763 and nDCG@10 from 0.689 to 0.816. Q5 is the
+Q4 improves in early precision only (P@5 from 0.800 to 1.000), with AP almost
+unchanged (0.445 to 0.460) and nDCG@10 barely moving (0.592 to 0.603). The
+ranked list explains the gap. The reranker rewards overviews that state the
+premise literally, so \textit{Solace}, whose overview names an FBI agent and
+a serial killer, rises from rank 8 to rank 1, and \textit{Thunderheart} rises
+from rank 11 to rank 3. Both were judged grade 1. \textit{Frailty} (grade 2)
+falls from rank 4 to rank 9, because its overview mentions the FBI agent only
+as the person hearing the story. The reranker removes the one non-relevant
+film from the top 5, which lifts P@5. But it places grade-1 films above a
+grade-2 one, so the graded measure gains little: the overview signal shows that
+a film is about the topic, not how fully it satisfies the need.
+
+Q5 shows the clearest ordering gain. Setup A ranks \textit{Tin Soldier}
+(grade 0) first. Under Setup B, \textit{The Family} (grade 2) takes rank 1,
+\textit{GoodFellas} rises from rank 5 to rank 3, and \textit{Casino}, whose
+overview names a Mafia enforcer, rises from rank 9 to rank 5. Both are grade 2.
+\textit{A Bronx Tale} (grade 1) drops from rank 4 to rank 8. This time the
+grade-2 films move above the grade-1 film, the opposite of Q4. RR@10 rises from
+0.500 to 1.000, AP from 0.693 to 0.763, and nDCG@10 from 0.689 to 0.816. Q5 is the
 only need where both setups achieve complete pooled recall (1.000), but it is
 also the smallest need, with just 7 relevant films among 28 judged candidates,
 so its averages rest on few observations.
@@ -823,7 +904,7 @@ relevant films: the Q3 and Q4 genre constraints drop films whose genre tags are
 incomplete, and Q5's exclusion of Russian organised crime also drops a plot that
 mentions several criminal organisations alongside the Italian-American one.
 Review-based needs are bounded by coverage rather than by ranking quality, since
-only 3{,}544 films (58.1\%) carry a review at all. Finally, both setups are
+only 3{,}544 films (58.1\%) carry a review at all.Finally, both setups are
 purely lexical: a need and a film must share vocabulary for the film to be
 retrievable, which no amount of reranking can repair.
 

@@ -1,0 +1,917 @@
+{
+  "system": "cross_encoder_rerank",
+  "run_id": "CE_B50",
+  "qid": "Q4",
+  "need": "An FBI agent investigates a series of murders by a serial killer in a crime film or thriller.",
+  "source": "story",
+  "model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+  "rerank_depth": 50,
+  "passage_words": 150,
+  "passage_overlap": 30,
+  "first_stage": "setup_b",
+  "first_stage_ms": 43.656,
+  "rerank_ms": 5861.529,
+  "pairs_scored": 291,
+  "results": [
+    {
+      "rank": 1,
+      "movie_id": 339527,
+      "title": "Solace",
+      "year": 2015,
+      "first_stage_rank": 1,
+      "score": 5.812439918518066,
+      "best_passage": "FBI Agent Joe Merriwether and criminal psychologist Dr Katherine Cowles are investigating a series of murders committed with elaborate methods. With little progress, Merriwether decides he needs to consult with a former colleague, and psychic, Dr John Clancy. Clancy has lived in isolation since the death of his daughter two years before. He is capable of seeing the future, or possibilities of futures, from a mere touch of a person. Merriwether seems unable to convince Clancy to take part in the case, but when Cowles enters and touches him on the shoulder after giving him the case files, he envisions a violent future event with blood spilling down Katherine's forehead, among other insights into her life. Clancy reluctantly agrees. Cowles' initial skepticism of his gift soon gives way. The victims are all found to have been suffering from terminal illnesses. Clancy realizes the killer has abilities exceeding his own. Merriwether"
+    },
+    {
+      "rank": 2,
+      "movie_id": 12395,
+      "title": "Thunderheart",
+      "year": 1992,
+      "first_stage_rank": 3,
+      "score": 3.1700611114501953,
+      "best_passage": "A young mixed-blood FBI agent is assigned to work with a cynical veteran investigator on a murder on a poverty-stricken Sioux reservation."
+    },
+    {
+      "rank": 3,
+      "movie_id": 10871,
+      "title": "Switchback",
+      "year": 1997,
+      "first_stage_rank": 4,
+      "score": 2.9495444297790527,
+      "best_passage": "After FBI agent Frank Lacrosse believes his son was kidnapped by a notorious serial killer, he travels to Amarillo, Texas, where he believes the murderer is in hiding. Although officially taken off the case because of its personal significance to him, Frank continues to pursue the killer, causing concern for local sheriff Buck Olmstead. When another victim pops up at a nearby car garage, Frank knows that he is as close as he'll ever be to tracking down the elusive killer."
+    },
+    {
+      "rank": 4,
+      "movie_id": 62835,
+      "title": "Colombiana",
+      "year": 2011,
+      "first_stage_rank": 18,
+      "score": 1.4898946285247803,
+      "best_passage": "his own family, but she admits that she does not care about the risk to his family. While she is spending the night with her American boyfriend, Danny Delanay, he takes a photo of her sleeping and then shows it to a friend, who then decides to run a background check on Cataleya, which alerts the FBI. Meanwhile, FBI agent James Ross is working to identify the killer behind more than twenty unsolved murders, all of which have cataleya orchids left behind. He gets a pin on Cataleya's photo from the background check and orders her arrest, but Cataleya escapes and reaches out to Emilio, only to find that Don Luis's operatives had, indeed, caused the brutal slaughter of Emilio and his entire family. She confronts Ross at his home and threatens to kill him and his entire family, forcing him to reach out to CIA agent Steve Richard, who"
+    },
+    {
+      "rank": 5,
+      "movie_id": 181283,
+      "title": "Child 44",
+      "year": 2015,
+      "first_stage_rank": 2,
+      "score": 1.278949499130249,
+      "best_passage": "Set in Stalin-era Soviet Union, a disgraced MGB agent is dispatched to investigate a series of child murders -- a case that begins to connect with the very top of party leadership."
+    },
+    {
+      "rank": 6,
+      "movie_id": 11322,
+      "title": "Public Enemies",
+      "year": 2009,
+      "first_stage_rank": 13,
+      "score": 1.025288462638855,
+      "best_passage": "ambush of Dillinger at a hotel, and an FBI agent is killed by Baby Face Nelson , who escapes with Tommy Carroll . Purvis asks Hoover for additional, experienced agents to deal with the hardened killers. Intelligence officer Charles Winstead , of military background, subsequently arrives to assist Purvis. Police arrest Dillinger and his gang in Tucson, Arizona , after a fire breaks out in their Hotel Congress . Dillinger is extradited to Indiana, where Sheriff Lillian Holley locks him up in the Lake County Jail in Crown Point . Using a fake gun to escape, he is unable to see Frechette, who is under tight police surveillance. Dillinger learns that Frank Nitti 's associates won't help as the FBI has been prosecuting interstate crime thanks to him, imperiling Nitti's bookmaking racket . This severs Dillinger's ties with the Chicago Outfit , forcing him and Red Hamilton to seek money"
+    },
+    {
+      "rank": 7,
+      "movie_id": 12149,
+      "title": "Frailty",
+      "year": 2002,
+      "first_stage_rank": 9,
+      "score": 0.6913434267044067,
+      "best_passage": "Fenton Meiks visits FBI Agent Wesley Doyle's Dallas office and claims his brother Adam is behind the \"God's Hand\" serial killings that Doyle is investigating. Fenton says that Adam committed suicide, and Fenton buried him in a rose garden in their hometown of Thurman, Texas. The skeptical Doyle calls the Thurman Sheriff's office and learns that Fenton stole Adam's body earlier that day. Fenton begins recounting his childhood to Doyle. In the summer of 1979, Fenton and Adam live with their father, a local mechanic and a widower, in the groundskeeper's cottage just behind the rose garden. One night Meiks claims that an angel visited him and tasked their family with \"destroying\" demons disguised as humans on Earth. Fenton is confused and frightened by the story, whereas the younger Adam seems to believe Meiks. Guided by visions, Meiks acquires three \"holy\" weapons: an axe carved with the name \"Otis\", a"
+    },
+    {
+      "rank": 8,
+      "movie_id": 542130,
+      "title": "Waikiki",
+      "year": 1980,
+      "first_stage_rank": 5,
+      "score": 0.6057764887809753,
+      "best_passage": "The film is set in Waikiki, Hawaii. The main characters are two private detectives, one a laid-back Californian and the other a streetwise New Yorker. They team up to investigate a series of mysterious murders of young women occurring in the Waikiki area. The murders cause alarm in the community, and the detectives dive into the investigation, which includes visiting nightclubs, interacting with locals, and immersing themselves in the Hawaiian culture. As the story progresses, the detectives encounter danger, intrigue, and unexpected discoveries, getting closer to solving the mystery of the ruthless serial killer known as \"The Cane Field Murderer.\" [ 4 ]"
+    },
+    {
+      "rank": 9,
+      "movie_id": 693827,
+      "title": "Lansky",
+      "year": 2021,
+      "first_stage_rank": 29,
+      "score": 0.22620204091072083,
+      "best_passage": "When the aging Meyer Lansky is investigated one last time by the FBI , who suspect he has stashed away millions of dollars over half a century, the retired gangster spins a dizzying tale, revealing the untold truth about his life as the notorious boss of Murder, Inc. and the National Crime Syndicate ."
+    },
+    {
+      "rank": 10,
+      "movie_id": 15196,
+      "title": "Clue",
+      "year": 1985,
+      "first_stage_rank": 27,
+      "score": 0.062334101647138596,
+      "best_passage": "Mustard killed the motorist (his former driver), White strangled Yvette (who had sex with her husband), Scarlet murdered the police officer (whom she was bribing), and Wadsworth shot the singing telegram girl (with whom Plum had an affair). Wadsworth then reveals that he is the real Boddy and that the man killed earlier was his butler. He orchestrated the murders to eliminate his informants and evidence of his crimes, but intends to continue blackmailing the guests. However, Green draws his own revolver and kills Wadsworth, revealing himself to be an undercover FBI agent. The police arrive and arrest the guests, while Green, who was believed to be homosexual, announces that he is going home to sleep with his wife."
+    },
+    {
+      "rank": 11,
+      "movie_id": 3489,
+      "title": "88 Minutes",
+      "year": 2007,
+      "first_stage_rank": 8,
+      "score": 0.011445917189121246,
+      "best_passage": "In 1997, forensic psychiatrist Dr. Jack Gramm testifies at the trial of suspected serial killer Jon Forster. Gramm's testimony and expert psychiatric opinion are crucial in Forster's conviction for the attempted killing of Janie Cates and the murder of her twin sister Joanie, who was drugged with halothane , hanged upside down and killed after the murderer invaded the sisters' apartment. After receiving a guilty verdict from the jury, Forster taunts Gramm, saying, \"Tick-tock, Doc.\" Nine years later, as Forster's execution date approaches, several similar torture murders occur. Gramm, now teaching at the University of Washington , is questioned by a lawyer from the Attorney General 's office, as well as FBI Special Agent Frank Parks. The latest victim, Dale Morris, is revealed to be a former psychology student of Gramm's; they attended the same party on the previous night. On the way to his class, Gramm receives a phone"
+    },
+    {
+      "rank": 12,
+      "movie_id": 136795,
+      "title": "The Heat",
+      "year": 2013,
+      "first_stage_rank": 45,
+      "score": -0.2152191400527954,
+      "best_passage": "Uptight and straight-laced, FBI Special Agent Sarah Ashburn is a methodical investigator with a reputation for excellence--and hyper-arrogance. Shannon Mullins, one of Boston P.D.'s \"finest,\" is foul-mouthed and has a very short fuse, and uses her gut instinct and street smarts to catch the most elusive criminals. Neither has ever had a partner, or a friend for that matter. When these two wildly incompatible law officers join forces to bring down a ruthless drug lord, they become the last thing anyone expected: buddies."
+    },
+    {
+      "rank": 13,
+      "movie_id": 602269,
+      "title": "The Little Things",
+      "year": 2021,
+      "first_stage_rank": 24,
+      "score": -0.25236770510673523,
+      "best_passage": "shop in proximity to the murders. He tails him but is thwarted, so he takes him in for questioning. While under interrogation, Sparma taunts the detectives and is released after provoking Deacon into an angry outburst. The young woman pursued in the desert is interviewed but has seen Sparma in handcuffs at the police station, which compromises her eligibility as an objective witness to identify him as a suspect. The FBI will take charge of the investigation within the week, giving Deacon and Baxter less time to resolve it. Farris informs Baxter that eight years prior, Sparma confessed to a murder which he could not possibly have committed and is thus an unlikely suspect. Baxter and Deacon nonetheless continue investigating. Sparma's fingerprint is similar to the killer's but not a definitive match. Their next move is an illegal search at Sparma's apartment. With Baxter standing guard outside, Deacon unsuccessfully searches"
+    },
+    {
+      "rank": 14,
+      "movie_id": 9411,
+      "title": "Fallen",
+      "year": 1998,
+      "first_stage_rank": 7,
+      "score": -0.28673720359802246,
+      "best_passage": "Homicide detective John Hobbes witnesses the execution of serial killer Edgar Reese. Soon after the execution the killings start again, and they are very similar to Reese's style."
+    },
+    {
+      "rank": 15,
+      "movie_id": 995926,
+      "title": "I, the Executioner",
+      "year": 2024,
+      "first_stage_rank": 10,
+      "score": -0.32684290409088135,
+      "best_passage": "Detective Seo Do-cheol's Violent Crimes Investigation Unit raids an illegal gambling den. Soon after, a viral video surfaces showing a masked killer executing a disgraced art professor who raped a female student, leading to her suicide. The police realize this is part of a disturbing pattern. Each victim was a perpetrator in a past crime, killed in the same way their victim had suffered. As similar killings emerge, the police suspect a serial killer is targeting those who escaped justice. A popular YouTuber named \"Editor Justice\" covers the murders, dubbing the killer \"Haechi\" and framing them as a vigilante exposing flaws in the legal system. Public support for Haechi grows after more videos go viral, including a warning that ex-convict Jeon Seok-woo, who killed a pregnant woman in a drunk driving incident, is the next target. Despite public outrage, Seo's team is ordered to protect Jeon. They succeed in moving"
+    },
+    {
+      "rank": 16,
+      "movie_id": 75656,
+      "title": "Now You See Me",
+      "year": 2013,
+      "first_stage_rank": 49,
+      "score": -0.39262092113494873,
+      "best_passage": "An FBI agent and an Interpol detective track a team of illusionists who pull off bank heists during their performances and reward their audiences with the money."
+    },
+    {
+      "rank": 17,
+      "movie_id": 1082195,
+      "title": "The Order",
+      "year": 2024,
+      "first_stage_rank": 30,
+      "score": -0.4631984829902649,
+      "best_passage": "A string of violent robberies in the Pacific Northwest leads veteran FBI agent Terry Husk into a white supremacist plot to overthrow the federal government."
+    },
+    {
+      "rank": 18,
+      "movie_id": 9544,
+      "title": "FearDotCom",
+      "year": 2002,
+      "first_stage_rank": 39,
+      "score": -0.5457116961479187,
+      "best_passage": "the site in order to figure out what is happening. As they begin to experience paranoia and hallucinations, including that of a young girl and her inflatable ball, they race against time to figure out if any of it has any connection to an extremely vicious serial killer, Alistair Pratt, who has been eluding Mike and the FBI for years. It is revealed that Feardotcom is, in fact, a ghost site powered by the vengeful spirit of one of Pratt's first victims, Jeannie Richardson, seeking revenge for her own exploitation as a subject of one of Pratt's snuff films which was shared on the internet. Jeannie was tortured by Pratt for 48 hours before she begged him to kill her, which explains why the victims have 48 hours to live. Following a clue, Terry locates Jeannie's mutilated corpse in the bowels of a flooded steel mill where she once played"
+    },
+    {
+      "rank": 19,
+      "movie_id": 274,
+      "title": "The Silence of the Lambs",
+      "year": 1991,
+      "first_stage_rank": 50,
+      "score": -0.5930171608924866,
+      "best_passage": "Clarice Starling , a young FBI trainee at Quantico , is recruited by Behavioral Science Unit chief Jack Crawford to interview Dr. Hannibal Lecter , a brilliant and cannibalistic psychiatrist imprisoned at the Baltimore State Hospital for the Criminally Insane. Officially conducting a psychological survey, Starling is actually meant to draw out insights that could help capture \" Buffalo Bill \", a serial killer who murders young women and removes their skin. At the hospital, the manipulative director Dr. Frederick Chilton makes unwelcome advances toward Starling before escorting her to Lecter's cell. Initially courteous, Lecter grows dismissive upon deducing Crawford's ulterior motive. As Starling departs, inmate Miggs flings semen at her, provoking Lecter's disgust. He summons her back and offers an anagram as a clue that leads her to a storage unit containing a severed head in a jar—later revealed to belong to Benjamin Raspail, a former patient of Lecter"
+    },
+    {
+      "rank": 20,
+      "movie_id": 9437,
+      "title": "Kiss the Girls",
+      "year": 1997,
+      "first_stage_rank": 14,
+      "score": -0.6989917755126953,
+      "best_passage": "Washington D.C. Detective and forensic psychologist Dr Alex Cross is devastated to learn that his niece, Naomi, a college student in Durham, North Carolina , has been missing for four days, and he travels to Durham to investigate. Upon arrival, Cross learns that multiple young women are missing. He collaborates with Detectives Nick Ruskin and Davey Sikes, as well as FBI agents. They visit a crime scene in the woods where the body of one of the missing women has been found, murdered and tied to a tree. Meanwhile, Dr. Kate McTiernan, a doctor and kickboxer, is abducted from her home by a masked man who calls himself Casanova. She wakes up in a stone-walled room and is told by Casanova that he admires her talents and she won't suffer if she complies with his rules. Kate, however, is determined to escape. She discovers that other women are held captive"
+    },
+    {
+      "rank": 21,
+      "movie_id": 55846,
+      "title": "Blitz",
+      "year": 2011,
+      "first_stage_rank": 48,
+      "score": -0.8979644179344177,
+      "best_passage": "A serial killer is targeting police officers in South East London . After two police constables are shot dead and Chief Inspector Bruce Roberts is bludgeoned to death, the hunt for the killer's identity begins. Sergeant Porter Nash is transferred to the South East London branch of the police to head the investigation, though Nash is ridiculed by his fellow officers for being openly gay. He finds an unlikely ally in the hot-headed, gruff Detective Sergeant Tom Brant, who tends to get violent with perpetrators. One of Brant's informants, Radnor, points Brant and Nash toward a man named Barry Weiss, who recently bragged about setting a police dog on fire \"for practice\". Brant and Nash visit Weiss' flat but find no evidence against him. Brant recognises Weiss as the man he brutally beat up in a billiard hall a year earlier after catching Weiss beating others. Radnor decides to conduct"
+    },
+    {
+      "rank": 22,
+      "movie_id": 881164,
+      "title": "Boston Strangler",
+      "year": 2023,
+      "first_stage_rank": 19,
+      "score": -1.1914024353027344,
+      "best_passage": "In 1962, Boston Record American reporter Loretta McLaughlin investigates three cases of older women who were raped and murdered by strangulation in the Boston area. She confirms the victims all had stockings tied around their necks in a bow, probably connecting the crimes to a serial killer . The story angers Boston law enforcement as well as Loretta's boss, who plans to kill the report to protect the company. When a fourth victim is found, Loretta and fellow reporter Jean Cole decide to continue the investigation. The two women endure rampant sexism in their workplace and society. Loretta's marriage is strained by her long hours and her family is harassed. While writing the articles, Loretta coins the name \"the Boston Strangler\". A year later, a seventh woman named Sophie Clark is murdered. A neighbor encountered a man who could be the killer and she provides a vague description. Sophie was"
+    },
+    {
+      "rank": 23,
+      "movie_id": 467632,
+      "title": "Bad Samaritan",
+      "year": 2018,
+      "first_stage_rank": 36,
+      "score": -1.2899495363235474,
+      "best_passage": "to save her after, while a team of FBI agents also travel to the cabin after deducing that Cale is responsible for a series of similar disappearances around the country. The FBI discover that the property is in the name of Cale's family but are unable to enter the private property without a warrant. Sean finds Katie upon entering the cabin, only to be knocked out by Cale, who reveals that he intends to kill Katie and frame Sean for her murder, along with the deaths of his previous victims. Katie, however, survives Cale's attempt at killing her and frees Sean. As Sean and Katie flee the cabin, Cale pursues. Chasing Sean and Katie through the woods, Cale is ultimately overpowered by Sean and knocked unconscious. The sound of Cale's gun is also heard by the FBI team, who are able to use the gunshot's noise as probable cause to"
+    },
+    {
+      "rank": 24,
+      "movie_id": 3432,
+      "title": "Mr. Brooks",
+      "year": 2007,
+      "first_stage_rank": 6,
+      "score": -1.3365075588226318,
+      "best_passage": "Earl Brooks, a respected businessman in Portland, Oregon , leads a secret life as a serial killer . Despite his effort to curb his \"killing addiction,\" Brooks succumbs to his id , Marshall, and kills a young couple in their bedroom. As part of his psychopathology , Brooks leaves each victim's bloody thumbprint on a lampshade, an act that spawned the nickname the \"Thumbprint Killer\". He follows a meticulous modus operandi , including fastidious preparation, cleansing the crime scene, posing the bodies, locking doors before departing, and even reciting the Serenity Prayer to help himself calm down. Brooks realizes later that the bedroom curtains were open during the murder, the open window facing an apartment building. Portland Police Homicide Detective Tracy Atwood is on the case, having trailed the Thumbprint Killer for a number of years. During her investigation she finds out that another serial killer that she previously caught,"
+    },
+    {
+      "rank": 25,
+      "movie_id": 11423,
+      "title": "Memories of Murder",
+      "year": 2003,
+      "first_stage_rank": 28,
+      "score": -1.3453938961029053,
+      "best_passage": "A sadistic serial rapist and murderer of young women terrorizes a small province in 1980s South Korea. To prevent further crimes, three increasingly desperate detectives with conflicting methods race against time to unravel the violent mind of the killer in a futile effort to solve the case."
+    },
+    {
+      "rank": 26,
+      "movie_id": 37233,
+      "title": "The Firm",
+      "year": 1993,
+      "first_stage_rank": 32,
+      "score": -1.3620928525924683,
+      "best_passage": "tax-avoidance schemes. On a work trip to the Cayman Islands , Mitch overhears a client mentioning how the firm's Chicago associates \"break legs\". At the firm's Cayman condominium, he finds documents linked to four deceased associates among them Oliver Lambert and Wayne Tarrack. Meanwhile, the firm's security chief, Bill DeVasher, sends a prostitute to seduce Mitch and uses photos to blackmail him into silence. Mitch hires freelance private investigator Eddie Lomax, a former cellmate of Mitch's brother Ray, to investigate the associates' killings, but Lomax is murdered by a hit squad, witnessed by his secretary Tammy. FBI agents reveal to Mitch that BL&L's top client is the Morolto crime family of the Chicago Outfit , and most of the firm's lawyers are involved in tax fraud and money laundering . The associates were killed when they tried to leave the firm. The FBI warns Mitch that his home is bugged"
+    },
+    {
+      "rank": 27,
+      "movie_id": 934433,
+      "title": "Scream VI",
+      "year": 2023,
+      "first_stage_rank": 23,
+      "score": -1.8826651573181152,
+      "best_passage": "therapy with Dr. Christopher Stone, and has become a public pariah because of an online conspiracy theory that she was the true mastermind behind the recent killings. Quinn's father, Detective Wayne Bailey, calls Sam in for questioning as her ID was found at the scene of Jason's murder, along with a Ghostface mask worn by Richie and Amber. Ghostface calls Sam from Richie's number, then attacks Tara, kills multiple bystanders in a bodega, and leaves behind another Ghostface mask worn in the 2011 Woodsboro killings. [ b ] At the NYPD police station, the Carpenter sisters meet with FBI special agent Kirby Reed , a survivor of the 2011 killings, [ b ] and reporter Gale Weathers . Gale informs them that Sidney Prescott has gone into hiding to protect her family. Dr. Stone is murdered by Ghostface, who steals Sam's file and leaves behind a mask worn in the"
+    },
+    {
+      "rank": 28,
+      "movie_id": 11022,
+      "title": "Narc",
+      "year": 2002,
+      "first_stage_rank": 37,
+      "score": -1.968217372894287,
+      "best_passage": "Narcotics Sergeant Nick Tellis, on leave after a trauma, is called back to investigate the murder of fellow undercover operative Michael Calvess, joined by the victim's unpredictable and brutal ex-partner, Henry Oak. Working together in the back alleys of Detroit, Tellis and Oak delve into a dark investigation that leads them to uncover shocking secrets and question the corruption and morality within the department, encountering unorthodox methods and a brutal truth about Calvess's death."
+    },
+    {
+      "rank": 29,
+      "movie_id": 261023,
+      "title": "Black Mass",
+      "year": 2015,
+      "first_stage_rank": 16,
+      "score": -2.020498752593994,
+      "best_passage": "The FBI arrests the Angiulos, thus eliminating the remaining opposition to Whitey's power. Blinded by his past, Connolly grows closer to Whitey and the gang and even invites them to his house for a cookout. His wife, Marianne, sees negative changes in her husband as his agent-informant relationship with Whitey grows, including accepting expensive gifts and money from the gang. An associate, Brian Halloran, fears for his own life and goes to the FBI to report Whitey's involvement, much to Connolly's displeasure. Connolly then tells Whitey of Halloran's accusation, resulting in the murders of Halloran and an unnamed accomplice. Following his mother's death in 1985, Whitey's behavior becomes increasingly violent and unpredictable, deteriorating his informant relationship. Steve's prostitute stepdaughter, Deborah Hussey, insists that she rejected any matters to attack Whitey. Believing her, they go to an apartment complex, and Whitey kills Deborah in front of Steve. When \"bulldog\" prosecutor Fred"
+    },
+    {
+      "rank": 30,
+      "movie_id": 414906,
+      "title": "The Batman",
+      "year": 2022,
+      "first_stage_rank": 43,
+      "score": -2.0727620124816895,
+      "best_passage": "On Halloween, Gotham City mayor Don Mitchell Jr. is murdered by a masked serial killer, the Riddler . Reclusive billionaire Bruce Wayne, who has operated for two years as the vigilante Batman , investigates the murder alongside Lieutenant Jim Gordon , much to the disdain of the Gotham City Police Department (GCPD); the Riddler leaves a message for Batman at the crime scene. The following night, the Riddler kills the police commissioner, Pete Savage, and leaves another message for Batman. Batman and Gordon discover that the Riddler left a thumb drive in Mitchell's car; it contains images of Mitchell's affair with a woman, Annika Kosolov, at the Iceberg Lounge —a nightclub operated by the Penguin , crime boss Carmine Falcone 's lieutenant. While questioning the Penguin, who pleads ignorance, Batman notices that Annika's roommate, Selina Kyle , works at the club as a waitress. Annika disappears; while searching for answers,"
+    },
+    {
+      "rank": 31,
+      "movie_id": 185349,
+      "title": "Murder101",
+      "year": 2014,
+      "first_stage_rank": 35,
+      "score": -2.364342212677002,
+      "best_passage": "Fiona (Paige LaPierre) is a beautiful and highly intelligent young law student that is eager to take on her latest class, a course in criminology by Professor Mark Sloan (Randy Irwin). She's horror-struck when a series of brutal and seemingly random slayings begin around the campus community, leading Detective Caterson (Sheldon F. Robins) to suspect that it's the work of a mass murderer . Unwilling to watch the deaths keep piling up without doing anything, Fiona decides to investigate the murders- a decision made partially due to fact that her father died at the hands of a mass murderer that was never caught or identified. However, as the murders increase Fiona finds that the victims are closely connected to her life and her past, leading her to suspect that someone close to her is the killer."
+    },
+    {
+      "rank": 32,
+      "movie_id": 9277,
+      "title": "The Sting",
+      "year": 1973,
+      "first_stage_rank": 47,
+      "score": -2.4526801109313965,
+      "best_passage": "his money back, at which point Polk, Snyder, and a half-dozen FBI agents storm the parlor. Polk tells Hooker he is free to go. Shocked at the betrayal, Gondorff shoots Hooker. Polk shoots Gondorff and orders Snyder to shield the ostensibly respectable Lonnegan from the crime scene. With Lonnegan and Snyder safely away, Hooker and Gondorff rise (\"bleeding\" only from fake bullets ) amid cheers and laughter. \"Polk\" is actually fellow con man Hickey, who has been posing with his \"FBI agents\" to divert Snyder and ensure that Lonnegan abandoned the money without ever realizing he was taken. As the men strip the room, Hooker refuses his share, claiming he would lose it anyway, and walks away with Gondorff."
+    },
+    {
+      "rank": 33,
+      "movie_id": 637649,
+      "title": "Wrath of Man",
+      "year": 2021,
+      "first_stage_rank": 46,
+      "score": -2.4888100624084473,
+      "best_passage": "In Los Angeles, California , a Fortico armored-truck robbery leaves two guards and a bystander dead, which sets off a series of events told in four acts. Five months after the opening scene's robbery, Patrick Hill joins Fortico Security as an armored truck guard. Hill barely passes firearm training and gets off to a rocky start with his colleagues, though company trainer \"Bullet\" likes him. During a pickup, Bullet is taken hostage. Hill kills the robbers with expert marksmanship . He is questioned by FBI agents who realize Hill's true identity; their superior, Agent King, tells them to let Hill be, much to their confusion. Hill receives a dossier of Fortico employee files and an autopsy report from the opening murder. Three months later, Hill and Bullet become targets of a new heist in Chinatown , but the robbers flee at the sight of Hill, seeming to recognize him. Hill's"
+    },
+    {
+      "rank": 34,
+      "movie_id": 9631,
+      "title": "The Negotiator",
+      "year": 1998,
+      "first_stage_rank": 34,
+      "score": -2.5997185707092285,
+      "best_passage": "the prime suspect in the embezzlement and Nate's murder. Forced to surrender his duty weapon and badge, ostracized by his colleagues, and with charges against him pending, Danny storms into Niebaum's office for a confrontation. When the investigator refuses to cooperate, Danny takes Niebaum, his administrative assistant Maggie, Danny's commander and friend Grant Frost, and con man Rudy Timmons as hostages. With the building evacuated and placed under siege by his own unit and the FBI , Danny will only speak to fellow negotiator Lieutenant Chris Sabian of the west precinct. He also issues his demands: the render of his badge, a department funeral if he gets killed, and the identities of Nate's informant and killer. Chris, who sees tactical action as a last resort, clashes with Danny's unit, particularly chief Allen Travis and commander Adam Beck. A breach of Niebaum's office backfires when a SWAT marksman refuses to shoot"
+    },
+    {
+      "rank": 35,
+      "movie_id": 31001,
+      "title": "Sanctimony",
+      "year": 2000,
+      "first_stage_rank": 40,
+      "score": -2.735426902770996,
+      "best_passage": "In an anonymous American town, Tom Gerrick is a Wall Street Whiz Kid. He's also a serial killer. Six victims have had their eyes cut out, six their ears cut off and three their tongues removed. By the time he gets to his fourth 'tongue' victim, Gerrick is getting sick of his success. Detectives Jim Renart and Dorothy Smith are under pressure from their superior to capture the killer, and they finally get a break when Gerrick offers himself for questioning. He calls the police himself, claiming to have found the body of the sixteen-year-old girl on the street. He wants to get caught, but first he wants to play with his captors for a while. His initial sensitivity to the crime is soon replaced with a psycho-smirk and a high priced lawyer. By the time the police find out he is the killer, he is on a shooting spree,"
+    },
+    {
+      "rank": 36,
+      "movie_id": 6498,
+      "title": "Nightwatch",
+      "year": 1994,
+      "first_stage_rank": 11,
+      "score": -2.813225746154785,
+      "best_passage": "Martin, a law student, takes up a job as a nightwatchman at a mortuary to fund his studies. But the mortuary harbours a dark secret, and he has to find the truth before he is implicated in a serial murder case."
+    },
+    {
+      "rank": 37,
+      "movie_id": 13572,
+      "title": "Twisted",
+      "year": 2004,
+      "first_stage_rank": 15,
+      "score": -2.8420908451080322,
+      "best_passage": "with the victim yet remains assigned to the case. A few days later, another of Shepard's numerous one-night stands is murdered and soon the police come to the conclusion that the killer is stalking Shepard. At Mills' insistence, Shepard remains on the case to bait out the killer. As investigations progress, Shepard keeps having alcoholic blackouts at night, having already had them on the nights of the two murders. She confides this to Mills, who encourages her to carry on. Shepard discovers a third murder, Cutler's defense attorney Ray Porter, whom she also had previously had sex with, who had summoned her via note to meet him that morning. Inspector Dale Becker focuses the investigation on Shepard herself, due to Shepard's fleeting sexual relationship with the victims and her occasional flashes of violent behaviour in the line of police duty. Shepard begins to fear that she is becoming like her"
+    },
+    {
+      "rank": 38,
+      "movie_id": 818397,
+      "title": "Memory",
+      "year": 2022,
+      "first_stage_rank": 21,
+      "score": -2.8460373878479004,
+      "best_passage": "Alex Lewis is a contract killer living in Mexico who suffers from early-onset Alzheimer's and works for Davana Sealman. He is assigned to kill a man in El Paso , Texas , where he grew up and where his brother lives in a nursing home due to severe Alzheimer's disease. The target of the hit is Ellis Van Camp, a builder for the Texas Central Processing Facility. Meanwhile, Vincent Serra of the FBI 's Child Exploitation Task Force is undercover in El Paso trying to arrest \"Papa Leon,\" a sex trafficker. Vincent accidentally kills Papa Leon after the latter takes his daughter Beatriz hostage during the sting operation. Beatriz is taken to the Processing Facility, where she had been held previously, before ending up at a group home. Vincent is frustrated that his domestic investigations into trafficking are frequently foiled. Alex kills Ellis and steals a flash drive from his"
+    },
+    {
+      "rank": 39,
+      "movie_id": 65754,
+      "title": "The Girl with the Dragon Tattoo",
+      "year": 2011,
+      "first_stage_rank": 25,
+      "score": -2.925380229949951,
+      "best_passage": "research assistant, and she discovers a connection between the list and a number of young women brutally murdered from 1947 to 1967 across Sweden, which suggests the activity of a serial killer. Many of the victims had given names from the Old Testament , leading her to theorize that they were Jewish and that the murders were motivated by anti-semitism . One morning, Blomkvist finds his cat's mutilated corpse on the doorstep. Another time, someone shoots at him, the bullet grazing his forehead. After Salander tends to his wound, she initiates sex. Investigating separate leads, Blomkvist and Salander both deduce that Harriet's late father, Gottfried, committed the first murders and Martin, her brother, those that took place after Gottfried's death. While looking for more proof in Martin's house, Blomkvist is caught by him, gassed unconscious, and restrained in a specially prepared basement. Martin brags about killing and raping women for"
+    },
+    {
+      "rank": 40,
+      "movie_id": 54075,
+      "title": "Choose",
+      "year": 2011,
+      "first_stage_rank": 44,
+      "score": -3.2304978370666504,
+      "best_passage": "Fiona Wagner is studying for a master's degree in Journalism and still grieves for her mother Samantha who committed suicide 3 years ago. Her father, Detective Tom Wagner, is investigating the brutal death of lawyer Elliot Vincent, by the hands of his teenage daughter. His daughter was forced to choose between killing him or having her mother, younger brother and herself killed by a sadistic criminal who broke into their home. When pianist Simon Campbell is forced to choose between losing his fingers or his hearing, Tom realizes a deranged serial-killer is out on a rampage. Meanwhile, Fiona is contacted by the killer using the code name ISO_17 and thus unleashes many unanswered mysteries."
+    },
+    {
+      "rank": 41,
+      "movie_id": 581528,
+      "title": "The Gangster, the Cop, the Devil",
+      "year": 2019,
+      "first_stage_rank": 12,
+      "score": -3.35269832611084,
+      "best_passage": "After a man's car is hit by a stranger, the stranger kills him as he takes pictures of the damage to submit to his car insurance . Jung Tae-suk is a cop who goes through the crime scene and suspects it to be the work of a serial killer , but his commanding officer does not believe him. Jang Dong-soo is a crime boss who, while on his way home after a meeting, is hit by the same killer, who tries to kill him as well. A brutal fight ensues, leaving both of them injured. Finally, the killer escapes after hitting Dong-soo with his car. Dong-soo is admitted to the hospital, and his henchmen assume that the attack was committed by a rival gang, whom they counter-attack . However, Dong-soo believes the killer was not a rival gang member as his moves seemed to be random and purposeless. Tae-suk visits"
+    },
+    {
+      "rank": 42,
+      "movie_id": 15472,
+      "title": "The Girl with the Dragon Tattoo",
+      "year": 2009,
+      "first_stage_rank": 17,
+      "score": -3.7177906036376953,
+      "best_passage": "Vanger estate, discovers a list of names and numbers in Harriet's diary, linked to biblical verses. Salander, secretly accessing Blomkvist’s files, identifies the biblical references and joins Blomkvist, proposing they might relate to a series of unsolved murders connected to antisemitic motives within the Vanger family. Their investigation leads them to suspect Martin, Harriet’s brother, who eventually captures Blomkvist. In Martin's custody, Blomkvist learns of the serial murders conducted by Martin and his late father. Salander arrives in time to rescue Blomkvist, and Martin dies in a subsequent car crash. The duo discover that Harriet is alive in Australia , having escaped to avoid further abuse. Reunited with Henrik, she explains that she sent him annual pressed flowers as a signal that she was still alive. The film closes as Blomkvist, aided by Salander, publishes an exposé on Wennerström, which revitalises his career and leads to Wennerström’s downfall. Salander, having"
+    },
+    {
+      "rank": 43,
+      "movie_id": 7485,
+      "title": "Shooter",
+      "year": 2007,
+      "first_stage_rank": 38,
+      "score": -3.8179209232330322,
+      "best_passage": "Swagger joins Johnson at an overwatch position during the event; when he tells them it is time to take down the sniper , Officer Stanley Timmons of the Philadelphia Police Department , also at the position, shoots Swagger. At the same time, a gunshot kills Ethiopian Archbishop Desmond Mutumbo, who is standing two feet away from the President. Swagger jumps out a window to escape. On a nearby street, he disarms rookie FBI Agent Nick Memphis and tells him he did not shoot the President, before commandeering Memphis's vehicle and, with police in pursuit, driving it into the Delaware River ; he escapes, dangling on a rope behind a barge . News reports are released naming Swagger as the assassin. Timmons is found shot to death, supposedly by a mugger. Evading the authorities, Swagger travels to Kentucky and seeks out Fenn's widow, Sarah, who treats his injuries and agrees to"
+    },
+    {
+      "rank": 44,
+      "movie_id": 347757,
+      "title": "Worry Dolls",
+      "year": 2016,
+      "first_stage_rank": 26,
+      "score": -3.9254403114318848,
+      "best_passage": "The film opens with a young woman, Amber, fleeing from Henry, a serial killer. She is almost caught and murdered, but is saved by the appearance of Matt, a detective that shoots and kills Henry. Matt and his partner Darcy find a box containing four cursed worry dolls , which belonged to Henry. Della, an old woman that raised Henry after his father died, unsuccessfully tries to claim the dolls, which are confiscated as evidence. Matt visits his ex-wife Amy, but unbeknownst to him, their young daughter Chloe finds the worry dolls and takes them for herself. She turns the dolls into necklaces and sells them at her mother's store. Every person that purchases the necklaces will become possessed and violent, committing murder. This includes Chloe herself, as her mother bought one of the dolls for her daughter – resulting in Chloe's hospitalization after killing a dog. Matt and his"
+    },
+    {
+      "rank": 45,
+      "movie_id": 112205,
+      "title": "The Family",
+      "year": 2013,
+      "first_stage_rank": 20,
+      "score": -3.9937376976013184,
+      "best_passage": "returns home to warn his family. Henri breaks up with Belle, which causes her to contemplate suicide, but she stops when she sees the hitmen enter the police station and kill officers. Maggie returns home, finds her children gone, and goes to ask the FBI surveillance team for help. Giovanni returns home and Maggie goes to speak with him, but sees the hitmen. She returns to the FBI safe house across the street. The hitmen blow up the family's house and kill neighbors who leave their homes to investigate. A gunfight ensues, which involves all family members. Maggie stabs a hitman after he raids the safe house and tries to sexually assault her. Belle kills a hitman who went to look for weapons in his car's trunk. Using weapons from the trunk, she shoots a hitman near the burning house. Warren also gets guns and shoots two hitmen while being"
+    },
+    {
+      "rank": 46,
+      "movie_id": 86838,
+      "title": "Seven Psychopaths",
+      "year": 2012,
+      "first_stage_rank": 33,
+      "score": -4.035651683807373,
+      "best_passage": "Quaker\", who stalked his daughter's killer for decades to drive him to suicide, but Marty is so drunk that he believes it was his own idea, leaving Billy frustrated. Billy puts an ad in the paper inviting psychopaths to share their stories with Marty, and Zachariah Rigby tells them about being half of a serial killer duo (with Maggie, his now-ex-lover) who killed other serial killers: the Texarkana Moonlight Murderer , the Cleveland Torso Murderer , and the Zodiac Killer . Zachariah implores Marty to include his phone number in the credits in the hope that Maggie will see the movie and seek him out again, and Marty agrees. He also comes up with a fourth psychopath: a former Viet Cong fighter who travels to the U.S. dressed as a priest, to take revenge on the soldiers responsible for killing his family in the My Lai massacre . Billy is"
+    },
+    {
+      "rank": 47,
+      "movie_id": 640,
+      "title": "Catch Me If You Can",
+      "year": 2002,
+      "first_stage_rank": 42,
+      "score": -4.036176681518555,
+      "best_passage": "turns to confidence scams to survive and his cons progressively grows bolder. He poses as a Pan Am pilot named Frank Taylor and forges payroll checks from Pan Am. Soon, his forgeries are worth millions of dollars. News of the crimes reaches the FBI and Carl begins tracking Frank. He finds him at a motel, but Frank tricks Carl into believing he is a Secret Service agent named Barry Allen . He escapes before Carl realizes the deception. Adopting a new identity as Dr. Frank Conners, Frank falls in love with Brenda, a naive young hospital nurse, and asks her attorney father for both her hand in marriage and help with arrangements to take the Louisiana State Bar exam, which Frank passes. Carl tracks Frank to his and Brenda's engagement party, but Frank escapes through a bedroom window, telling Brenda to meet him at Miami International Airport two days later."
+    },
+    {
+      "rank": 48,
+      "movie_id": 974573,
+      "title": "Another Simple Favor",
+      "year": 2025,
+      "first_stage_rank": 31,
+      "score": -5.12725305557251,
+      "best_passage": "her of marrying Dante for his money. At the pre-wedding lunch, bitter and intoxicated, Sean argues heatedly with Dante. Stephanie and Emily reconnect at her \"bachelorette party\", where she is the only guest. Returning to the hotel, Stephanie finds Sean murdered in his hotel room, which local police write off as an \"accident\". Suspecting Emily's involvement, she follows her the next day, but an American tourist distracts her. The 'tourist' is FBI agent Irene Walker, investigating Linda. She shows Stephanie a photo of Linda talking to a mysterious woman with Emily's tattoo. They are interrupted by Dante, who Stephanie later sees in a heated discussion with Matteo Bartolo, a Versanos' rival family member. Emily and Dante are married. At the reception, he overtly burns their prenuptial agreement , declaring it a gesture of peace between the Versanos and the Bartolos. Later that evening, Stephanie follows Dante as he leaves the"
+    },
+    {
+      "rank": 49,
+      "movie_id": 209251,
+      "title": "Cannibal",
+      "year": 2013,
+      "first_stage_rank": 41,
+      "score": -6.198314666748047,
+      "best_passage": "Carlos is a soft-spoken tailor that hides a secret double life as a serial killer. He stalks his prey carefully and carts them off to a remote mountain cabin where he slices them up and takes a bit of their meat home with him to devour later at his convenience. Carlos otherwise lives his life uneventfully until his path crosses with the beautiful Alexandra, who tries to spark a relationship with him. Shortly thereafter, Alexandra goes to his apartment after an apparent altercation with her boyfriend. She wants to report it to the police. He eventually offers to take her to the police station. She goes missing and Carlos is contacted by Alexandra's twin sister Nina, who believes that Alexandra ran off after stealing money from their parents. Carlos offers to help Nina to a degree that makes her suspicious, but she stays with him because Alexandra's brutish boyfriend is"
+    },
+    {
+      "rank": 50,
+      "movie_id": 253306,
+      "title": "Housebound",
+      "year": 2014,
+      "first_stage_rank": 22,
+      "score": -6.563939094543457,
+      "best_passage": "back home and hides in the basement, she panics and accidentally stabs Graeme. Amos attempts to break into her neighbour's house next but the neighbour says that he is not the killer. He tells the story of a young savant, Eugene, whom he adopted. Eugene is an expert at mechanics and electronics, and disappeared a year before the killing, though the neighbour believes him to be responsible. Kylie discovers Eugene's secret hallways in their house and comes face to face with Eugene. After narrowly escaping, Kylie converges with Amos at the police station, and Amos corroborates her wild stories of a serial killer living in the hidden passageways. However, the police find no evidence, and Dennis convinces all involved that it would be best if Kylie were institutionalised. Once Dennis reveals that he wears a partial denture, Kylie becomes suspicious of him. When she confronts him with evidence that he"
+    },
+    {
+      "rank": 51,
+      "movie_id": 1029281,
+      "title": "Strange Darling",
+      "year": 2024,
+      "first_stage_rank": 51,
+      "score": -7.563939094543457,
+      "best_passage": null
+    },
+    {
+      "rank": 52,
+      "movie_id": 10718,
+      "title": "Torque",
+      "year": 2004,
+      "first_stage_rank": 52,
+      "score": -8.563939094543457,
+      "best_passage": null
+    },
+    {
+      "rank": 53,
+      "movie_id": 87462,
+      "title": "Relentless",
+      "year": 1989,
+      "first_stage_rank": 53,
+      "score": -9.563939094543457,
+      "best_passage": null
+    },
+    {
+      "rank": 54,
+      "movie_id": 4232,
+      "title": "Scream",
+      "year": 1996,
+      "first_stage_rank": 54,
+      "score": -10.563939094543457,
+      "best_passage": null
+    },
+    {
+      "rank": 55,
+      "movie_id": 180,
+      "title": "Minority Report",
+      "year": 2002,
+      "first_stage_rank": 55,
+      "score": -11.563939094543457,
+      "best_passage": null
+    },
+    {
+      "rank": 56,
+      "movie_id": 977294,
+      "title": "Tin Soldier",
+      "year": 2025,
+      "first_stage_rank": 56,
+      "score": -12.563939094543457,
+      "best_passage": null
+    },
+    {
+      "rank": 57,
+      "movie_id": 1226578,
+      "title": "Longlegs",
+      "year": 2024,
+      "first_stage_rank": 57,
+      "score": -13.563939094543457,
+      "best_passage": null
+    },
+    {
+      "rank": 58,
+      "movie_id": 823625,
+      "title": "Blacklight",
+      "year": 2022,
+      "first_stage_rank": 58,
+      "score": -14.563939094543457,
+      "best_passage": null
+    },
+    {
+      "rank": 59,
+      "movie_id": 76640,
+      "title": "The Last Stand",
+      "year": 2013,
+      "first_stage_rank": 59,
+      "score": -15.563939094543457,
+      "best_passage": null
+    },
+    {
+      "rank": 60,
+      "movie_id": 663,
+      "title": "Saw IV",
+      "year": 2007,
+      "first_stage_rank": 60,
+      "score": -16.563939094543457,
+      "best_passage": null
+    },
+    {
+      "rank": 61,
+      "movie_id": 499932,
+      "title": "The Devil All the Time",
+      "year": 2020,
+      "first_stage_rank": 61,
+      "score": -17.563939094543457,
+      "best_passage": null
+    },
+    {
+      "rank": 62,
+      "movie_id": 169,
+      "title": "Predator 2",
+      "year": 1990,
+      "first_stage_rank": 62,
+      "score": -18.563939094543457,
+      "best_passage": null
+    },
+    {
+      "rank": 63,
+      "movie_id": 2322,
+      "title": "Sneakers",
+      "year": 1992,
+      "first_stage_rank": 63,
+      "score": -19.563939094543457,
+      "best_passage": null
+    },
+    {
+      "rank": 64,
+      "movie_id": 1949,
+      "title": "Zodiac",
+      "year": 2007,
+      "first_stage_rank": 64,
+      "score": -20.563939094543457,
+      "best_passage": null
+    },
+    {
+      "rank": 65,
+      "movie_id": 28560,
+      "title": "Naked Alibi",
+      "year": 1954,
+      "first_stage_rank": 65,
+      "score": -21.563939094543457,
+      "best_passage": null
+    },
+    {
+      "rank": 66,
+      "movie_id": 1113120,
+      "title": "Sons",
+      "year": 2024,
+      "first_stage_rank": 66,
+      "score": -22.563939094543457,
+      "best_passage": null
+    },
+    {
+      "rank": 67,
+      "movie_id": 19959,
+      "title": "Surrogates",
+      "year": 2009,
+      "first_stage_rank": 67,
+      "score": -23.563939094543457,
+      "best_passage": null
+    },
+    {
+      "rank": 68,
+      "movie_id": 146216,
+      "title": "RED 2",
+      "year": 2013,
+      "first_stage_rank": 68,
+      "score": -24.563939094543457,
+      "best_passage": null
+    },
+    {
+      "rank": 69,
+      "movie_id": 769,
+      "title": "GoodFellas",
+      "year": 1990,
+      "first_stage_rank": 69,
+      "score": -25.563939094543457,
+      "best_passage": null
+    },
+    {
+      "rank": 70,
+      "movie_id": 169917,
+      "title": "A Walk Among the Tombstones",
+      "year": 2014,
+      "first_stage_rank": 70,
+      "score": -26.563939094543457,
+      "best_passage": null
+    },
+    {
+      "rank": 71,
+      "movie_id": 10431,
+      "title": "War",
+      "year": 2007,
+      "first_stage_rank": 71,
+      "score": -27.563939094543457,
+      "best_passage": null
+    },
+    {
+      "rank": 72,
+      "movie_id": 75780,
+      "title": "Jack Reacher",
+      "year": 2012,
+      "first_stage_rank": 72,
+      "score": -28.563939094543457,
+      "best_passage": null
+    },
+    {
+      "rank": 73,
+      "movie_id": 91586,
+      "title": "Insidious: Chapter 2",
+      "year": 2013,
+      "first_stage_rank": 73,
+      "score": -29.563939094543457,
+      "best_passage": null
+    },
+    {
+      "rank": 74,
+      "movie_id": 34314,
+      "title": "Turbulence",
+      "year": 1997,
+      "first_stage_rank": 74,
+      "score": -30.563939094543457,
+      "best_passage": null
+    },
+    {
+      "rank": 75,
+      "movie_id": 495764,
+      "title": "Birds of Prey (and the Fantabulous Emancipation of One Harley Quinn)",
+      "year": 2020,
+      "first_stage_rank": 75,
+      "score": -31.563939094543457,
+      "best_passage": null
+    },
+    {
+      "rank": 76,
+      "movie_id": 7220,
+      "title": "The Punisher",
+      "year": 2004,
+      "first_stage_rank": 76,
+      "score": -32.56393909454346,
+      "best_passage": null
+    },
+    {
+      "rank": 77,
+      "movie_id": 1089,
+      "title": "Point Break",
+      "year": 1991,
+      "first_stage_rank": 77,
+      "score": -33.56393909454346,
+      "best_passage": null
+    },
+    {
+      "rank": 78,
+      "movie_id": 646593,
+      "title": "Wander",
+      "year": 2020,
+      "first_stage_rank": 78,
+      "score": -34.56393909454346,
+      "best_passage": null
+    },
+    {
+      "rank": 79,
+      "movie_id": 1032823,
+      "title": "Trap",
+      "year": 2024,
+      "first_stage_rank": 79,
+      "score": -35.56393909454346,
+      "best_passage": null
+    },
+    {
+      "rank": 80,
+      "movie_id": 820,
+      "title": "JFK",
+      "year": 1991,
+      "first_stage_rank": 80,
+      "score": -36.56393909454346,
+      "best_passage": null
+    },
+    {
+      "rank": 81,
+      "movie_id": 417644,
+      "title": "CHiPs",
+      "year": 2017,
+      "first_stage_rank": 81,
+      "score": -37.56393909454346,
+      "best_passage": null
+    },
+    {
+      "rank": 82,
+      "movie_id": 605886,
+      "title": "To Catch a Killer",
+      "year": 2023,
+      "first_stage_rank": 82,
+      "score": -38.56393909454346,
+      "best_passage": null
+    },
+    {
+      "rank": 83,
+      "movie_id": 809970,
+      "title": "Operation Hyacinth",
+      "year": 2021,
+      "first_stage_rank": 83,
+      "score": -39.56393909454346,
+      "best_passage": null
+    },
+    {
+      "rank": 84,
+      "movie_id": 9798,
+      "title": "Enemy of the State",
+      "year": 1998,
+      "first_stage_rank": 84,
+      "score": -40.56393909454346,
+      "best_passage": null
+    },
+    {
+      "rank": 85,
+      "movie_id": 801937,
+      "title": "Silent Night, Deadly Night",
+      "year": 2025,
+      "first_stage_rank": 85,
+      "score": -41.56393909454346,
+      "best_passage": null
+    },
+    {
+      "rank": 86,
+      "movie_id": 9386,
+      "title": "In the Line of Fire",
+      "year": 1993,
+      "first_stage_rank": 86,
+      "score": -42.56393909454346,
+      "best_passage": null
+    },
+    {
+      "rank": 87,
+      "movie_id": 8374,
+      "title": "The Boondock Saints",
+      "year": 1999,
+      "first_stage_rank": 87,
+      "score": -43.56393909454346,
+      "best_passage": null
+    },
+    {
+      "rank": 88,
+      "movie_id": 7516,
+      "title": "Smokin' Aces",
+      "year": 2006,
+      "first_stage_rank": 88,
+      "score": -44.56393909454346,
+      "best_passage": null
+    },
+    {
+      "rank": 89,
+      "movie_id": 619297,
+      "title": "Sweet Girl",
+      "year": 2021,
+      "first_stage_rank": 89,
+      "score": -45.56393909454346,
+      "best_passage": null
+    },
+    {
+      "rank": 90,
+      "movie_id": 412988,
+      "title": "The Happytime Murders",
+      "year": 2018,
+      "first_stage_rank": 90,
+      "score": -46.56393909454346,
+      "best_passage": null
+    },
+    {
+      "rank": 91,
+      "movie_id": 89535,
+      "title": "Night Visitor",
+      "year": 1989,
+      "first_stage_rank": 91,
+      "score": -47.56393909454346,
+      "best_passage": null
+    },
+    {
+      "rank": 92,
+      "movie_id": 82507,
+      "title": "Sinister",
+      "year": 2012,
+      "first_stage_rank": 92,
+      "score": -48.56393909454346,
+      "best_passage": null
+    },
+    {
+      "rank": 93,
+      "movie_id": 12101,
+      "title": "Soylent Green",
+      "year": 1973,
+      "first_stage_rank": 93,
+      "score": -49.56393909454346,
+      "best_passage": null
+    },
+    {
+      "rank": 94,
+      "movie_id": 392499,
+      "title": "Fallout",
+      "year": 2008,
+      "first_stage_rank": 94,
+      "score": -50.56393909454346,
+      "best_passage": null
+    },
+    {
+      "rank": 95,
+      "movie_id": 58233,
+      "title": "Johnny English Reborn",
+      "year": 2011,
+      "first_stage_rank": 95,
+      "score": -51.56393909454346,
+      "best_passage": null
+    },
+    {
+      "rank": 96,
+      "movie_id": 458594,
+      "title": "Peppermint",
+      "year": 2018,
+      "first_stage_rank": 96,
+      "score": -52.56393909454346,
+      "best_passage": null
+    },
+    {
+      "rank": 97,
+      "movie_id": 25376,
+      "title": "The Secret in Their Eyes",
+      "year": 2009,
+      "first_stage_rank": 97,
+      "score": -53.56393909454346,
+      "best_passage": null
+    },
+    {
+      "rank": 98,
+      "movie_id": 866398,
+      "title": "The Beekeeper",
+      "year": 2024,
+      "first_stage_rank": 98,
+      "score": -54.56393909454346,
+      "best_passage": null
+    },
+    {
+      "rank": 99,
+      "movie_id": 399035,
+      "title": "The Commuter",
+      "year": 2018,
+      "first_stage_rank": 99,
+      "score": -55.56393909454346,
+      "best_passage": null
+    },
+    {
+      "rank": 100,
+      "movie_id": 166271,
+      "title": "Haunter",
+      "year": 2013,
+      "first_stage_rank": 100,
+      "score": -56.56393909454346,
+      "best_passage": null
+    }
+  ]
+}
