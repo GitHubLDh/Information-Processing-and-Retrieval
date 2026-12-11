@@ -254,6 +254,10 @@ def clean_text(text: str) -> str:
     return text
 
 
+def term_regex(term: str) -> re.Pattern:
+    return re.compile(rf"\b{re.escape(term.lower())}(?:s|es|ly|ness|er|est)?\b")
+
+
 def context_windows(text: str, terms: list[str], width: int = 260, limit: int = 4) -> list[str]:
     """Return short windows around the first occurrences of any term."""
     text = clean_text(text)
@@ -264,7 +268,7 @@ def context_windows(text: str, terms: list[str], width: int = 260, limit: int = 
     for term in terms:
         if not term:
             continue
-        for match in re.finditer(re.escape(term.lower()), lower):
+        for match in term_regex(term).finditer(lower):
             start = max(0, match.start() - width // 2)
             end = min(len(text), match.end() + width // 2)
             if any(start < seen_end and end > seen_start for seen_start, seen_end in seen_spans):
@@ -283,7 +287,16 @@ def context_windows(text: str, terms: list[str], width: int = 260, limit: int = 
 
 def matched_terms(text: str, terms: list[str]) -> list[str]:
     lower = (text or "").lower()
-    return [term for term in terms if term.lower() in lower]
+    return [term for term in terms if term_regex(term).search(lower)]
+
+
+def highlight(text: str, terms: list[str], start: str = "**", end: str = "**") -> str:
+    """Wrap every whole-word occurrence of any term in ``start``/``end`` markers."""
+    patterns = [term_regex(term).pattern for term in terms if term]
+    if not patterns:
+        return text
+    combined = re.compile("|".join(f"(?:{p})" for p in patterns), re.IGNORECASE)
+    return combined.sub(lambda m: f"{start}{m.group(0)}{end}", text)
 
 
 def review_evidence(record: dict, terms: list[str], limit: int = 3) -> list[str]:

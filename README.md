@@ -54,17 +54,20 @@ scripts/
   wiki_parse.py           extracts plots -> data/interim/wikipedia_plot.csv
   build_collection.py     joins interim files -> data/final/collection.jsonl + Solr upload file
   solr_client.py          runs Setup A or B query files and writes JSON and TREC runs
-  trec_eval_run.py        official trec_eval metrics for arbitrary saved runs
+  trec_eval_run.py        THE shared evaluation script: trec_eval metrics for any saved runs (see eval/README.md)
+  quick_metrics.py        plain-Python fallback for trec_eval_run.py when trec_eval is not installed
   build_p1_pool.py        builds the unjudged P1 candidate pool from saved runs
   demo_queries.py         prints a side-by-side A/B demo against the running index
   verify_index.py         checks the indexed collection against the source documents
   fuse.py                 merges two or more TREC runs with RRF or weighted score fusion
+  cross_encoder_rerank.py re-ranks Setup B's top-X with a MiniLM cross-encoder over plot/review passages
 
 eval/
   README.md         evaluation workflow and directory layout
   pool.py           unions A/B top-20 runs into the pooled judgment set
   judge.py          interactive relevance-judging helper
-  metrics.py        computes P@k, MAP, nDCG, recall, PR curves, and tables
+  pool_m3.py        pools any number of runs (headline systems to depth 20) for judging
+  metrics.py        Setup A vs B report: P@k, MAP, nDCG, recall, PR curves, and LaTeX tables
   data/
     pool.csv        pooled candidate set
     qrels.csv       cumulative manual grades (including earlier pools)

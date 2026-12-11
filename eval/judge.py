@@ -17,6 +17,10 @@ from __future__ import annotations
 
 import argparse
 import csv
+import os
+import shutil
+import sys
+import textwrap
 from pathlib import Path
 
 try:
@@ -27,7 +31,8 @@ except ImportError:
 
 HELP = """
 Grades: 2 = highly relevant | 1 = partially relevant | 0 = not relevant
-Commands: s = skip | p = previous | q = save and quit | ? = help
+Commands: r = read every review in full | l = read the full plot
+          s = skip | p = previous | q = save and quit | ? = help
 Press Enter after a grade to keep an existing judgment when reviewing.
 """.strip()
 
@@ -67,6 +72,49 @@ def save_qrels(path: Path, pool_rows: list[dict], qrels: dict[tuple[str, str], d
                 writer.writerow(row)
 
 
+def marks() -> tuple[str, str]:
+    """Bold yellow in a terminal, **asterisks** when piped to a file."""
+    if sys.stdout.isatty() and not os.environ.get("NO_COLOR"):
+        if os.name == "nt":
+            os.system("")  # switches the Windows console into ANSI mode
+        return "\033[1;33m", "\033[0m"
+    return "**", "**"
+
+
+def wrapped(text: str, indent: str = "    ") -> str:
+    width = min(shutil.get_terminal_size((100, 20)).columns, 110)
+    return textwrap.fill(common.clean_text(text), width=width,
+                         initial_indent=indent, subsequent_indent=indent)
+
+
+def show_reviews(qid: str, record: dict) -> None:
+    """Print every review in full, with the need's terms highlighted."""
+    terms = common.INFORMATION_NEEDS[qid]["review_terms"]
+    start, end = marks()
+    reviews = record.get("reviews") or []
+    if not reviews:
+        print("\nThis film has no reviews.")
+        return
+    for number, review in enumerate(reviews, 1):
+        rating = review.get("rating")
+        print(f"\n[{number}/{len(reviews)}] {review.get('author') or 'unknown'}"
+              + (f", rating {rating}" if rating else ""))
+        # Wrap first so the markers are never counted as part of the line width.
+        print(common.highlight(wrapped(review.get("text") or ""), terms, start, end))
+
+
+def show_plot(qid: str, record: dict) -> None:
+    """Print the full plot, with the need's plot terms highlighted."""
+    terms = common.INFORMATION_NEEDS[qid]["plot_terms"]
+    start, end = marks()
+    plot = record.get("plot") or ""
+    if not plot:
+        print("\nThis film has no plot.")
+        return
+    print("\nPlot:")
+    print(common.highlight(wrapped(plot), terms, start, end))
+
+
 def show_candidate(qid: str, row: dict, collection: dict[str, dict]) -> None:
     need = common.INFORMATION_NEEDS[qid]
     record = collection.get(str(row["docid"]), {})
@@ -93,6 +141,11 @@ def show_candidate(qid: str, row: dict, collection: dict[str, dict]) -> None:
             print(f"  - {snippet}")
     if not evidence["plot_windows"] and not evidence["review_windows"]:
         print("\nNo query-term evidence found in the plot or reviews.")
+    reviews = record.get("reviews") or []
+    review_words = sum(len((r.get("text") or "").split()) for r in reviews)
+    plot_words = len((record.get("plot") or "").split())
+    print(f"\n{len(reviews)} review(s), {review_words} words (r to read) | "
+          f"plot {plot_words} words (l to read)")
 
 
 def main() -> None:
@@ -136,10 +189,17 @@ def main() -> None:
             if current:
                 print(f"\nCurrent judgment: {current} (judge: {existing.get('judge') or 'n/a'})")
             print(f"\nCandidate {index + 1}/{len(rows)}")
-            answer = input("Grade (0/1/2, s=skip, p=previous, q=quit, ?=help): ").strip().lower()
+            answer = input(
+                "Grade (0/1/2, r=reviews, l=plot, s=skip, p=previous, q=quit, ?=help): "
+            ).strip().lower()
 
             if answer == "?":
                 print(HELP)
+                continue
+            if answer in {"r", "l"}:
+                record = collection.get(str(row["docid"]), {})
+                (show_reviews if answer == "r" else show_plot)(qid, record)
+                print(f"\n{row['title']} — {qid}: {need['need']}")
                 continue
             if answer == "q":
                 save_qrels(args.qrels, pool_rows, qrels)
