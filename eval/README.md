@@ -86,7 +86,7 @@ preliminary sheet locally. Manual grading superseded those seed grades.
 Every system is scored with one script, `scripts/trec_eval_run.py`, so all
 numbers in the report are comparable. With no arguments it scores the headline
 systems pooled to depth 20 in `eval/pool_m3.py`: A, B, M3_DEEP, semantic,
-hybrid_rrf, CE_B20, CE_B50 and CE_B100.
+hybrid_rrf, CE_B20, CE_B50, CE_B100 and HyDE.
 
 ```bash
 python3 scripts/trec_eval_run.py
