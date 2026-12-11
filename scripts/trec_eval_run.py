@@ -16,8 +16,8 @@ Every system in the project is evaluated the same way:
                 MRR@10; means are unweighted over the five needs
 
 With no run arguments it scores the headline systems: those pooled and judged
-to depth 20 in eval/pool_m3.py (A, B, M3_DEEP, semantic, hybrid_rrf and the
-cross-encoder runs CE_B20/CE_B50/CE_B100). A run can be given by name
+to depth 20 in eval/pool_m3.py (A, B, M3_DEEP, semantic, hybrid_rrf, the
+cross-encoder runs CE_B20/CE_B50/CE_B100 and HyDE). A run can be given by name
 (``CE_B20``) or by path (``runs/CE_B20.run``).
 
 Usage:

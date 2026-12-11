@@ -37,7 +37,7 @@ import common  # noqa: E402
 
 # Pooled to depth 20: these are the systems reported with Recall@20.
 MAIN = ["A", "B", "M3_DEEP", "semantic", "hybrid_rrf",
-        "CE_B20", "CE_B50", "CE_B100"]
+        "CE_B20", "CE_B50", "CE_B100", "hyde"]
 # Pooled to depth 10: ablation arms, only ever reported at rank 10.
 ABLATION = [
     "semantic_avg", "semantic_sum",
