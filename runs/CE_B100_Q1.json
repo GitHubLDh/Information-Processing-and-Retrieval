@@ -1,0 +1,917 @@
+{
+  "system": "cross_encoder_rerank",
+  "run_id": "CE_B100",
+  "qid": "Q1",
+  "need": "I want a comedy whose reviewers praise the subtle humor for its clever writing, witty dialogue or intellectually sharp jokes.",
+  "source": "reviews",
+  "model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+  "rerank_depth": 100,
+  "passage_words": 150,
+  "passage_overlap": 30,
+  "first_stage": "setup_b",
+  "first_stage_ms": 58.56,
+  "rerank_ms": 25242.834,
+  "pairs_scored": 1188,
+  "results": [
+    {
+      "rank": 1,
+      "movie_id": 43074,
+      "title": "Ghostbusters",
+      "year": 2016,
+      "first_stage_rank": 28,
+      "score": -0.01587022840976715,
+      "best_passage": "available material and creates a very fun and memorable character. The comedy of the 2016 version, while equally effective, is completely different from the dry humor of the original. The absence of Dan Aykroyd's and Harold Ramis's ludicrously funny lines delivered with a straight face, and the deadpan humor of Bill Murray has been switched out with a more over-the-top and in-your-face style of humor. It's not as subtle. Ghostbusters (1984) made me chuckle; Ghostbusters (2016) made me laugh out loud. While a lot of the original's comedy came from the ghosts themselves, i.e. that they're funny instead of legitimately scary, the new version reverses that. There is some very creepy imagery involving things like old timey parade balloons, ghosts pushing against mirrors, and other things that seemed inspired by American Horror Story. Plus, there were some good jump scares, boo moments, that actually caught me off guard. Much like"
+    },
+    {
+      "rank": 2,
+      "movie_id": 37735,
+      "title": "Easy A",
+      "year": 2010,
+      "first_stage_rank": 72,
+      "score": -0.31913089752197266,
+      "best_passage": "behaviour' and the dialogue between the two provides some of the funniest moments throughout the film. Here's a small foretaste; Marianne: \"There's a higher power that will judge you for your indecency.\" Olive: \"Tom Cruise?\" Overall, this is mostly a 'chuckle' comedy rather than a 'rolling over the floor laughing' comedy, though it has some really good LOL moments. And the 'chuckles' are widespread. I would definitely recommend watching Easy A if you're in the mood for a witty, intelligent comedy about a smart, sassy girl who takes control of her own life and everybody who thinks they have a right to think badly about her. (September 2011)"
+    },
+    {
+      "rank": 3,
+      "movie_id": 268531,
+      "title": "Captain Underpants: The First Epic Movie",
+      "year": 2017,
+      "first_stage_rank": 36,
+      "score": -0.7932640314102173,
+      "best_passage": "to watch. Every scene pops with color and silly details that keep you laughing and engaged. And the humor? Oh my goodness, the humor! This movie is packed with jokes that hit on so many levels. There's slapstick, there's wordplay, there's visual gags – it's a non-stop laugh riot. I was literally crying with laughter at some points. And it’s not just silly jokes; it’s clever and smart humor that kids and adults will both appreciate. The story itself is surprisingly engaging. It’s about friendship, creativity, and the power of imagination. George and Harold’s love for their comics really shines through, and you can’t help but root for them. Even when things get totally bonkers, the movie never loses sight of the importance of being true to yourself and sticking together with your friends. The characters are all fantastic. From the teachers to the villains, everyone is memorable and hilarious."
+    },
+    {
+      "rank": 4,
+      "movie_id": 10189,
+      "title": "Pineapple Express",
+      "year": 2008,
+      "first_stage_rank": 42,
+      "score": -0.795986533164978,
+      "best_passage": "When it comes to comedy, I'm like a patchwork. My favourite kind is the one I grew up with which is the Looney Tunes cartoons. I can watch them over and over again, and I will always laugh. I also love dark British humour, slapstick, and wait for it.... American. American humour (especially these days) gets derided, most often due to it being \"dumbed down\" so the collegiate set can understand it, often using toilet humour as its best punchline. I somewhat disagree, I say that the humour people use between themselves is what drives movies made by Judd Apatow & co. Take Pineapple Express for example, this movie seems on some level to be fairly realistic. I use that term very loosely, because of course many things that happen in this film, could, and should never happen. Anyhow, the comedy, the dialogue, the fight sequences, and other interactions between"
+    },
+    {
+      "rank": 5,
+      "movie_id": 34016,
+      "title": "She's Out of My League",
+      "year": 2010,
+      "first_stage_rank": 58,
+      "score": -1.1346184015274048,
+      "best_passage": "I enjoyed She’s Out of My League; let me get that out there at the outset. It is witty, mostly intelligent, and downright hilarious in places. Mind you, there were a few places that made me shake my head. There was some old fashioned gross-out humor, the sort I thought stopped being used in romantic comedies years ago. I particularly didn’t like the semen stain interlude, though I admit that Kirk’s friend’s advice later on how to explain it to Molly nearly saved it completely for me. I also thought that having every male within twenty yards of Molly being paralyzed and struck dumb by her beauty was a bit overdone, but I am willing to overlook small issues if the movie is intelligent enough otherwise. I liked most of the characters, especially Marnie, who says the stuff everybody wants to say. Even Cam is made into a nice guy"
+    },
+    {
+      "rank": 6,
+      "movie_id": 535581,
+      "title": "The Dead Don't Die",
+      "year": 2019,
+      "first_stage_rank": 49,
+      "score": -1.4412921667099,
+      "best_passage": "engaged with the narrative on an intellectual level than an emotional level. For all its positives, however, the film does have some problems. For one thing, the last ten minutes or so will irritate a lot of people, as Jarmusch abandons all semblance of narrative, and gives us a scene over which Hermit Bob delivers a dire assessment of who we are as a species. It's very preachy, it's very didactic, and it will rub some people up the wrong way. Another issue is the humour, which is best described as Jarmuschian – all awkward stilted dialogue, deadpan one-liners, people repeating things other people have said, and subtle winking at the audience. It definitely isn't the kind of broad stroke humour one finds in zombie comedies such as Edgar Wright's Shaun of the Dead (2004) or Ruben Fleischer's Zombieland (2009). Some of the political themes are also underexplored. For example,"
+    },
+    {
+      "rank": 7,
+      "movie_id": 137,
+      "title": "Groundhog Day",
+      "year": 1993,
+      "first_stage_rank": 1,
+      "score": -1.4518786668777466,
+      "best_passage": "counterpart, bringing warmth and sincerity to the screen, while the supporting cast adds to the charm without feeling like background noise. The script is sharp, filled with witty dialogue and comedic moments that don’t rely on cheap gags. It’s a rare comedy that manages to be both entertaining and meaningful without losing its fun. The directing by Harold Ramis is excellent, keeping the repetition from feeling repetitive. Each cycle through the day is presented with enough variation and energy to keep the audience engaged. Cinematography isn’t flashy, but it does what it needs to, capturing the small-town setting with just the right balance of warmth and dreariness, depending on the mood of the scene. The framing and editing make the time loop feel seamless rather than repetitive, which is key for a movie like this. The score complements the film well, though it’s not the kind of soundtrack you’d find"
+    },
+    {
+      "rank": 8,
+      "movie_id": 5072,
+      "title": "Severance",
+      "year": 2006,
+      "first_stage_rank": 60,
+      "score": -1.6545568704605103,
+      "best_passage": "so bad they don't need a mention here. Severance, happily, is as sharp with its humour as one of the knives used in the piece itself, perfectly tuned into the modern world and the bizarreness of it all. What started out as a working script called \"P45\", where Christopher Smith's film was to be about these \"yuppie\" types literally team building for a weekend where if they didn't pass the tests they lost their jobs, escalated to a slasher with a wry satirical edge. The characters, as the makers point out on the DVD, are the perfect blend of the archetypal office workers. Each of them can readily be found in any Brirtish office on any given day. The ineffective leader who's wormed his way into the position, the jocular wide boy, the creep, the babe attracting all the sexual attention and on it goes. Each character rich with British"
+    },
+    {
+      "rank": 9,
+      "movie_id": 1029955,
+      "title": "Kinds of Kindness",
+      "year": 2024,
+      "first_stage_rank": 35,
+      "score": -1.7288546562194824,
+      "best_passage": "Dafoe takes the acting plaudits for me, his ownership of his roles is unnervingly creepy at times. Stone, though, seems to be resurrecting her \"Pretty Little Things\" (2023) style of characteristic (lots of racing around taking short steps) and Plemons is adequate enough, but somewhat just a little too anodyne with roles that ought to have taken us more by the scruff of the neck. It also didn't really resonate with me as a comedy either. I could see where the humourous elements were supposed to be but I prefer my humour more subtle - these punches just didn't land well enough. It's a long old watch, and though at times I did enjoy it, I doubt I'd bother again."
+    },
+    {
+      "rank": 10,
+      "movie_id": 844185,
+      "title": "Unfrosted",
+      "year": 2024,
+      "first_stage_rank": 22,
+      "score": -1.891426682472229,
+      "best_passage": "At all points of this show are jokes. There is something wrong with the jokes. They simmer as a smile under the surface. A Jerry Seinfeld smirk at a recognizably funny concept. I like the universe they built. It's fun. Hugh Grant is fun. Fatties are fun. Jerry is the funniest man in the history of funnymen. It is a clever joke to worship the pop tart. It is a clever call out to the Nike movies. To lionize Kellogg and Post is a clever joke. Though all their criticisms are cutting at the content of the food ruining America. Everyone knows sugar is bad...they also show torture in war flicks. The other criticisms are general. Nepo-babies or cuts on corporate culture. It is such a fucking advertisement. Not a clever joke. When making a war film, to use the military's gear you have to clear their representation in your"
+    },
+    {
+      "rank": 11,
+      "movie_id": 2639,
+      "title": "Deconstructing Harry",
+      "year": 1997,
+      "first_stage_rank": 31,
+      "score": -1.9439640045166016,
+      "best_passage": "of this story of a flawed individual that using a series of statically directed sit-com style scenarios takes us thorough twenty-four hours in the manic life of the shallow and unlikeable individual. I have never really been a fan of Woody Allen and this did nothing to change that. Granted his writing is quick fired and his observations potent at times, but his sense of humour is just too crass for me. There's nothing at all subtle about it, no cleverness - and the opening scenes of this set a scene for what I thought became increasingly puerile and predictable. A sort of slickly-delivered linguistic slapstick. Vulgar can be fun, but not when it's got some pseudo-intellectual underpinning about cause and effect of an human behaviour that becomes more and more contrived to fit the narrative the auteur wants to deliver. Are the jump cuts just there to divert our"
+    },
+    {
+      "rank": 12,
+      "movie_id": 8467,
+      "title": "Dumb and Dumber",
+      "year": 1994,
+      "first_stage_rank": 51,
+      "score": -2.2971584796905518,
+      "best_passage": "Very funny. Not just silly. I often cite this film as my favourite all time film. It took me time to watch it for the first time as it looked like a number of other films which are silly and claim to be hilarious but usually miss the point. This film nails it. The comedy is constant and is cleverly done with situations fitting nicely into the storyline which acts as the perfect vehicle for the perfect delivery of an amazing script. The Carrelly brothers other films are good too but usually have something uncomfortable in. Dumb and Dumber is their masterpiece. I can imagine them finishing it, then going over the script asking, \"what else can we add to this joke to make it funnier?\" A very difficult film to beat in comedy. I'm going to watch it again now."
+    },
+    {
+      "rank": 13,
+      "movie_id": 639,
+      "title": "When Harry Met Sally...",
+      "year": 1989,
+      "first_stage_rank": 33,
+      "score": -2.390925645828247,
+      "best_passage": "to reset the episodic nature of the comedy and introduce new partners for us to appreciate, like and loathe as the punchline to the story becomes as obvious as the sun in the sky. The writing is witty and pithy at times, yes, but there's just way too much of it and even though there's a semblance of chemistry between Ryan and Crystal on screen, I just found the whole thing just a bit too obvious. It's not a bad watch, and I know I'm very much in the minority of opinion here, but this is really only a standard vehicle for two averagely talented stars, one of whom can \"yes, yes, yes...\" with the best of them."
+    },
+    {
+      "rank": 14,
+      "movie_id": 346698,
+      "title": "Barbie",
+      "year": 2023,
+      "first_stage_rank": 3,
+      "score": -2.4159955978393555,
+      "best_passage": "is either stupefyingly juvenile or sounds more like “writing” than anything anyone would actually say (even for a fictional fantasy character), with attempts at humor that often fall woefully flat. And, to be honest, for all intents and purposes, the project comes across like a two-hour commercial for Mattel (even if the company manages to find ways to poke fun at itself). To its credit, “Barbie” does have a few strengths going for it, such as its superb production design, some genuinely clever humor (especially its opening pre-titles sequence and occasional asides), and fine performances by Margot Robbie and Ryan Gosling (who manage to make this material look better than it actually is), as well as a heartwarming appearance by Rhea Perlman. Beyond that, though, this is handily the most overrated, overhyped release of the summer movie season, one that I’ll easily forget before year’s end – and one that"
+    },
+    {
+      "rank": 15,
+      "movie_id": 269149,
+      "title": "Zootopia",
+      "year": 2016,
+      "first_stage_rank": 34,
+      "score": -2.495570182800293,
+      "best_passage": "Rewatched in preparation for ZOOTOPIA 2. Rating: A+ Returning to ZOOTOPIA years later confirmed it as one of my absolute favorite Disney animated movies, compelling me to upgrade my rating from an 'A' to a rare 'A+' for the first time ever. It's easily one of the most cleverly hilarious kids' films I've ever seen, filled with brilliant animal-related humor that had me cracking up alone at home — something I rarely do on a rewatch. The legendary DMV sloth scene remains one of the funniest moments in the history of cinema, perfectly pacing its comedy to agonizingly uproarious effect. Beyond the laughs, directors Byron Howard and Rich Moore construct a genuinely mysterious narrative, blending a buddy-cop thriller with stylish neo-noir choices that keep the runtime flying by. Beneath the fun exterior and Shakira's unforgettable anthem lies a beautiful story about believing in our dreams and acknowledging failure as a"
+    },
+    {
+      "rank": 16,
+      "movie_id": 493529,
+      "title": "Dungeons & Dragons: Honor Among Thieves",
+      "year": 2023,
+      "first_stage_rank": 6,
+      "score": -2.5914926528930664,
+      "best_passage": "Dungeons & Dragons: Honor Among Thieves is a great movie that strikes a perfect balance between high fantasy and comedy. The screenplay for the movie was pretty average in terms of the overall plot, but the individual story beats and set pieces really carried the movie forward. What makes the screenplay stand out is the creativity behind each character, giving them interesting scenes and moments to shine. The dialogue was sharp and witty, filled with great laughs throughout. However, some of the comedy was very generic, with jokes and physical comedy that have been done a dozen times over. The performances in the film were very solid, with Chris Pine stealing the show as the lead. Pine was extremely witty and charismatic, with excellent comedic timing. Michelle Rodriguez, while playing a pretty flat character, had incredible action scenes. Rege-Jean Page was a standout in every scene he was in, with"
+    },
+    {
+      "rank": 17,
+      "movie_id": 974635,
+      "title": "Hit Man",
+      "year": 2024,
+      "first_stage_rank": 89,
+      "score": -2.6394453048706055,
+      "best_passage": "FULL SPOILER-FREE REVIEW @ https://fandomwire.com/hit-man-venice-film-festival-review-one-of-the-years-greatest-comedies/ \"Hit Man leaves everyone floored with one of the best comedies of the year in a magical case of cinema in which direction, screenplay, and cast combine so well with each other that, in the end, it's impossible not to applaud. Richard Linklater and Glen Powell deliver an insanely hilarious, genuinely entertaining script elevated by the filmmaker's flawless technical execution and career-best performances from Powell and Adria Arjona. A light, non-stop narrative filled with memorable, thought-provoking, sharp dialogue, exploring notions of identity and personality through the question: \"can we really change who we are?\" One of the most sensationally enjoyable theater experiences in recent years.\" Rating: A-"
+    },
+    {
+      "rank": 18,
+      "movie_id": 620725,
+      "title": "Jexi",
+      "year": 2019,
+      "first_stage_rank": 98,
+      "score": -2.6429505348205566,
+      "best_passage": "Okay, this movie is not very subtle and does not have a lot of depth to it, but I enjoyed it. It is a broad satire of modern life: of social media and people who are so reliant on and staring at their smart phones. We have all seen these people - heck - at least some of the time we all ARE these people! Well, they are on full display here in a satirical way. We might find that some of the humor hits a tad too close to home, but we should be able to laugh at ourselves in these stressful times.. There are a few cringe-worthy moments where I was thinking, okay I got it already, and I could have used fewer dropping of the dreaded f-bomb. Do we have to use it in every other sentence? After all, when the writing gets a bit serious or"
+    },
+    {
+      "rank": 19,
+      "movie_id": 813,
+      "title": "Airplane!",
+      "year": 1980,
+      "first_stage_rank": 39,
+      "score": -2.6666431427001953,
+      "best_passage": "An American Comedy Classic - Everything about this film screams 'American Cinema Comedy'. A lot of the humor is a precursor to modern american humor, including the terribly cheesy pulp humor. This film is an homage to the comedies that came before it, but is innovative in its combination of wordplay and referential humor. I see vestiges of this film in everything from 'The Hangover' to 'The Office'. If at any point you are watching this and find yourself saying 'This is really stupid', just remember: Relax. It's supposed to be stupid."
+    },
+    {
+      "rank": 20,
+      "movie_id": 762,
+      "title": "Monty Python and the Holy Grail",
+      "year": 1975,
+      "first_stage_rank": 15,
+      "score": -2.6811158657073975,
+      "best_passage": "Taunter. Terry Jones brings wide-eyed innocence, Michael Palin weaselly charm, and Eric Idle provides the musical interludes (with the glorious \"Brave Sir Robin\") and sardonic wit. And Terry Gilliam’s visual flair as co-director gives the film its uniquely grubby, medieval texture. ### The Verdict: A Comedic Holy Grail 10 out of 10 - Not a Single Frame Wasted *Monty Python and the Holy Grail* is more than a movie; it is a rite of passage. It is a film that rewards endless rewatches, each viewing revealing a new layer of genius in a throwaway line or a background sight gag. It is intellectually sharp yet childishly silly, historically set yet timeless in its humour. It is the benchmark against which all other comedies are measured, and decades later, it remains undefeated. It is a film that teaches us the air-speed velocity of an unladen swallow, the proper way to repress"
+    },
+    {
+      "rank": 21,
+      "movie_id": 293660,
+      "title": "Deadpool",
+      "year": 2016,
+      "first_stage_rank": 75,
+      "score": -2.6901910305023193,
+      "best_passage": "other scene, the writers managed to add comedy everywhere in a very good way that'll surprisingly make you want to watch it again, and again. Thank you for taking the time read my review and if you're asking yourself if you should watch this movie, it's a definite Yes."
+    },
+    {
+      "rank": 22,
+      "movie_id": 583,
+      "title": "Life of Brian",
+      "year": 1979,
+      "first_stage_rank": 12,
+      "score": -2.736403226852417,
+      "best_passage": "central thesis: that institutions often miss the point entirely. ### The Verdict: A Comedy for the Ages 10 out of 10 - A Sacred Text of Satire *Life of Brian* is more than a comedy; it is a work of profound philosophical and social insight disguised as a series of jokes about Judean street vendors and ex-lepers. It is braver, smarter, and more cohesive than even its legendary predecessor. The attempts to ban it did not stifle its voice; they amplified it for eternity, cementing its status as a vital testament to free speech and the power of laughter to challenge power. It is a film that dares to ask the big questions: \"What have the Romans ever done for us?\" and, more importantly, reminds us that we are all individuals, and that life is actually quite ridiculous, so you might as well always look on the bright side of it. A flawless, fearless, and forever-relevant masterpiece."
+    },
+    {
+      "rank": 23,
+      "movie_id": 5236,
+      "title": "Kiss Kiss Bang Bang",
+      "year": 2005,
+      "first_stage_rank": 2,
+      "score": -2.7449591159820557,
+      "best_passage": "Kiss Kiss Bang Bang’s excellent acting, script, and writing are held back by its annoying and avoidable language and nudity. Kiss Kiss Bang Bang is a clever and unique mystery movie with brilliant writing, dialogue, and acting weighed down by unnecessary and excessive language and nudity. Seriously, I would love this movie if you cut out all the f-bombs and nakedness. Robert Downey Jr. basically auditions for Iron Man with his manic and witty performance, and his unlikely friendship with Val Kilmer’s character is highly entertaining and hilarious. Characters break the fourth wall several times throughout, keeping the movie comical and fresh. I really wanted to like this movie more, but the crass language and needless nudity hold Kiss Kiss Bang Bang back from being a holiday regular."
+    },
+    {
+      "rank": 24,
+      "movie_id": 522627,
+      "title": "The Gentlemen",
+      "year": 2020,
+      "first_stage_rank": 5,
+      "score": -2.7794508934020996,
+      "best_passage": "private investigator injects dark humor into the film, keeping audiences entertained with his distinctive British accent. Ritchie's sharp dialogue is filled with memorable one-liners and intricate plot twists that keep viewers engaged. The film's non-linear storytelling enhances character development and plot progression, showcasing Ritchie's signature style—stylish visuals paired with an energetic soundtrack. The Gentlemen explores themes of power, loyalty, and moral complexities within the drug trade, raising questions about ambition and the lengths one will go to protect their empire. Its glamorous yet gritty portrayal of the criminal underworld offers a nuanced perspective on its characters. In conclusion, The Gentlemen is a must-watch for crime drama fans who appreciate sharp writing and dynamic performances. Its blend of humor, action, and intrigue makes it an entertaining ride that leaves a lasting impression. Initially, I approached this film with low expectations, thinking it would be another cliché story of revenge. However, as"
+    },
+    {
+      "rank": 25,
+      "movie_id": 90,
+      "title": "Beverly Hills Cop",
+      "year": 1984,
+      "first_stage_rank": 79,
+      "score": -2.8492839336395264,
+      "best_passage": "to be exactly that here. The writing provides him with quick-fire dialogue and the two foils work well in being the butt of the gags and, as the relationships develop along fairly predictable lines, the whole thing marries the comedic, the slapstick and some pyrotechnics with just enough sophistication to keep it from being cringeworthy. Of course there's no doubt that the guys will get their man - a rather hammy Steven Berkoff, but the manner in which this is all pursued is funny and entertaining. Keep an eye to for the disdainful Stephen Elliott as \"Chief Hubbard\" whose disbelief in just what's going on under his nose raises a smile, as does Bronson Pinchot's \"Serge\". It's got quite a memorable soundtrack - even if I hated \"Axel F\", and is good fun!"
+    },
+    {
+      "rank": 26,
+      "movie_id": 999582,
+      "title": "Babes",
+      "year": 2024,
+      "first_stage_rank": 82,
+      "score": -2.8580684661865234,
+      "best_passage": "I wish Hollywood would give us more movies like “Babes,” a female-driven comedy that doesn’t hold back. Directed by Pamela Adlon and co-written by Ilana Glazer and Josh Rabinowitz, this outrageous look at pregnancy, motherhood, and female friendship is absolutely hilarious. The humor here is raw, crass, and completely unapologetic, which makes it hard not to laugh at the absurdity of it all, even when the subject matter gets pretty uncomfortable. Childhood best friends Eden (Glazer) and Dawn (Michelle Buteau) are navigating very different stages in life. Eden is single and really wants to have a baby, and she decides to go it alone after a one-night stand leaves her pregnant. Meanwhile, Dawn is juggling motherhood, work, and the exhaustion that comes with it. Their bond is tested when Eden’s decision to pursue pregnancy on her own shakes up their friendship in unexpected ways. This isn’t a film where you"
+    },
+    {
+      "rank": 27,
+      "movie_id": 284053,
+      "title": "Thor: Ragnarok",
+      "year": 2017,
+      "first_stage_rank": 55,
+      "score": -2.9040603637695312,
+      "best_passage": "I know not a lot of people found the humor to be funny but my family and I actually loved it!"
+    },
+    {
+      "rank": 28,
+      "movie_id": 706693,
+      "title": "Timestalker",
+      "year": 2024,
+      "first_stage_rank": 13,
+      "score": -3.028320789337158,
+      "best_passage": "of hybrid of Peter Greenaway meets Terry Gilliam this, with shades of \"Monty Python\" as the humour has a slapstick goriness to it that starts off quite funny but all too quickly runs out of steam. Indeed, this really is the problem with this, It's more of a short story that's been drawn out to fill ninety minutes. Once the point has been made and the joke established, it seems content just to shift the timeline and then tell us a similar story all over again. I did like the premiss, and there's no doubt that Lowe does have some good comedy timing at the start as her hate-hate rapport with her rakish husband is demonstrated, but Bernard was always more about his smile than his skill and sadly the whole thing just faded away. Zach Wyatt is quite entertaining as the dubious tarot reader but in the end it's too close to a rather weak farce for me."
+    },
+    {
+      "rank": 29,
+      "movie_id": 565310,
+      "title": "The Farewell",
+      "year": 2019,
+      "first_stage_rank": 50,
+      "score": -3.0452404022216797,
+      "best_passage": "This movie is described as a comedy-drama and it is. But I didn’t have many laugh out loud moments. The humor is situational mainly: the writers work up to those moments that make you smile, either because you remember a similar moment in your life, or else because you can’t imagine a similar moment. As happens so often, the story is based on real events. I saw where one review title said it is heartbreaking, but I didn’t see that at all. The movie is fairly uplifting in that it shows the strengths of a family that values all of its members, particularly the very old, whose wisdom and experience aren’t as well received in many American families. When I think about it, nothing definitive seems to happen in the film: no crisis, no climax of action, but this lack of great drama didn’t detract from enjoying the movie. It"
+    },
+    {
+      "rank": 30,
+      "movie_id": 350,
+      "title": "The Devil Wears Prada",
+      "year": 2006,
+      "first_stage_rank": 10,
+      "score": -3.0862951278686523,
+      "best_passage": "\"The Devil Wears Prada\" is a smart, stylish film that blends humor with a touch of drama, set against the backdrop of the high-pressure fashion industry. Meryl Streep is magnetic as the commanding Miranda Priestly, delivering a performance that's both intimidating and captivating, while Anne Hathaway shines as the relatable protagonist navigating the chaos of her new role. The movie’s greatest strength lies in its ability to make you reflect on the sacrifices we make in pursuit of success and whether they're truly worth it. The pacing is well-done, keeping you invested without dragging, and the supporting cast, especially Emily Blunt, adds layers of wit and charm. What stands out is the film's subtle commentary on personal growth, ambition, and staying true to what really matters, all wrapped in sharp dialogue and stunning visuals. It never feels preachy but leaves you thinking about how much of yourself you’re willing to"
+    },
+    {
+      "rank": 31,
+      "movie_id": 546554,
+      "title": "Knives Out",
+      "year": 2019,
+      "first_stage_rank": 9,
+      "score": -3.092438220977783,
+      "best_passage": "“This case is like a donut with a hole in the middle of a donut hole. Actually, it's a donut within a donut's hole.” ‘Knives Out’ subverted my expectations...in a good way. A smartly written whodunit movie that manages to be both humorous and classy. The kind of murder mystery that never fails to entertain. Pleasing both cinephiles and mainstream audiences. Perfectly balance, as all things should be. It basically pulls a Hitchcock on us. Rian Johnson is a great director, but at times has silly ideas. On the other hand, when given the right material I think he’s a great director and writer. He’s also a clever man, but never came off as annoying. The dialogue was so sharply written that I could tell the cast loved every minute of soaking up and delivering these lines. The cinematography was nothing short but beautiful and will often linger in rooms"
+    },
+    {
+      "rank": 32,
+      "movie_id": 746036,
+      "title": "The Fall Guy",
+      "year": 2024,
+      "first_stage_rank": 29,
+      "score": -3.094109058380127,
+      "best_passage": "This is way more romcom than action. It's so full of weakness; Awful 4th wall humor and hyper-clever relationship dialogue. I hate this movie. But may enjoy ignoring it with a partner."
+    },
+    {
+      "rank": 33,
+      "movie_id": 593643,
+      "title": "The Menu",
+      "year": 2022,
+      "first_stage_rank": 8,
+      "score": -3.1319055557250977,
+      "best_passage": "MORE SPOILER-FREE MINI-REVIEWS @ https://www.msbreviews.com/movie-reviews/other-films-watched-lff-2022 \"The Menu is one of the biggest personal disappointments of the year. Mark Mylod's film boasts inspired performances by the entire cast - Ralph Fiennes and Nicholas Hoult stand out - and some clever satirical moments, but pretty much nothing else works. Humor falls completely flat - except for the sequences à la Masterchef Australia. Screenplay follows surprisingly generic paths, being a mystery without any minimally impactful shock. Characters lack depth, and the anti-elite message is too evident and insignificant. It should still get an overall positive reception.\" Rating: C-"
+    },
+    {
+      "rank": 34,
+      "movie_id": 680,
+      "title": "Pulp Fiction",
+      "year": 1994,
+      "first_stage_rank": 44,
+      "score": -3.261950969696045,
+      "best_passage": "form Jackson who really does deliver his biblical verses with a puritanical - an lethal - zeal; Willis is as good here as he ever was and you cannot but feel sorry for poor old \"Pumpkin\" (Tim Roth) and his pal \"Honey Bunny\" (Amanda Plummer) whose habit of committing petty robberies when they realise that nobody ever thinks to hit a restaurant, all goes awry. The dialogue is cleverly targeted, with wit and pith but also used sparingly when the first rate soundtrack is allowed to let everyone come up for air. Tarantino himself features towards the end as just about everybody gets their just desserts. This is a classy and sharp piece of enigmatic and enjoyable cinema held together well by a creative and visionary director who appreciates how to get the best of a cast that know how to entertain!"
+    },
+    {
+      "rank": 35,
+      "movie_id": 153518,
+      "title": "The Angry Birds Movie",
+      "year": 2016,
+      "first_stage_rank": 54,
+      "score": -3.319777488708496,
+      "best_passage": "I had no expectations and was still disappointed. Not sure what I was expecting from a movie based on a game that consists solely of slingshotting birds at pigs. Unfortunately, the humor was more annoying complaints than clever quips, but it had its moments."
+    },
+    {
+      "rank": 36,
+      "movie_id": 263109,
+      "title": "Shaun the Sheep Movie",
+      "year": 2015,
+      "first_stage_rank": 90,
+      "score": -3.3359227180480957,
+      "best_passage": "Right from the poor rooster trying to stay in shot at the start, this comedy adventure is riddled with subtle and detailed humour to complement the entertaining story that sees the eponymous sheep decide he needs a day off from the farm. He and his flock-mates go a-frolicking in the field and that's when disaster strikes. The farmer's caravan becomes unstuck and is soon a lethal missile travelling at great speed towards the big city - and there's nothing \"Shaun\" can do about it! Desperate, he concludes that he must board a bus and follow it. He sneaks aboard and makes it to the bus station, only to find the animal/pest control fella \"Trumper\" on alert! He might just be able to avoid him by himself, but when the next bus arrives replete with all his pals, it now becomes just as imperative that they avoid capture as it does"
+    },
+    {
+      "rank": 37,
+      "movie_id": 19382,
+      "title": "Biloxi Blues",
+      "year": 1988,
+      "first_stage_rank": 23,
+      "score": -3.344252824783325,
+      "best_passage": "would have consisted of annoying stereotypes, but Simon and Nichols, courtesy of the writing and the garnering of acting performances, ensure this isn't the case. The audience isn't short changed with these characterisations because they are stripped down to being survivors by way of humour and naive honour. Thus it never feels false. \"I wasn't in on that Pearl Harbour thing\" One of America's most celebrated film critics said Biloxi Blues contains limp dialogue! That's something which I certainly can't begin to comprehend. For the film is an advertisement for witty retorts, where often responses are used as a survivalist tool, to de-heat a flare up or to hide nervousness. In this respect Biloxi Blues pays big on revisits, each time another little one-line gem registers where previously it had been missed, maybe because we are too focused on the airy sound track first time around? Or most likely because"
+    },
+    {
+      "rank": 38,
+      "movie_id": 766,
+      "title": "Army of Darkness",
+      "year": 1992,
+      "first_stage_rank": 56,
+      "score": -3.409291982650757,
+      "best_passage": "The performances and writing absolutely save the film. Bruce Campbell is the best he's ever been, with incredible line delivery that had be legitimately laughing out loud. The quick witty dialogue between characters was hilarious. Overall, Army of Darkness is by no means a bad movie, but it does take a step a little too far from the source material, which just didn't resonate with me as much. Score: 67% 👍 Verdict: Good"
+    },
+    {
+      "rank": 39,
+      "movie_id": 5680,
+      "title": "Elvira: Mistress of the Dark",
+      "year": 1988,
+      "first_stage_rank": 53,
+      "score": -3.596855640411377,
+      "best_passage": "Elvira: Mistress of the Dark is a hilariously campy comedy that doesn’t take itself seriously, and that’s what makes it so much fun. Cassandra Peterson shines as Elvira, delivering sharp one-liners and an unapologetically bold performance that carries the film. The story of Elvira shaking up a small conservative town is filled with outrageous humor, cheesy effects, and a good-hearted message about staying true to yourself. It’s silly, self-aware, and endlessly entertaining. Perfect for anyone looking for a lighthearted, laugh-out-loud good time."
+    },
+    {
+      "rank": 40,
+      "movie_id": 649609,
+      "title": "Renfield",
+      "year": 2023,
+      "first_stage_rank": 21,
+      "score": -3.6458957195281982,
+      "best_passage": "Its been a while since I've seen Nicolas Cage in a role, I feel, does him justice. Renfield gives Cage the opportunity to shine. His comedic take on Dracula combined with the \"very English\" performance, handed in by Nicholas Hoult, makes this film work, in spite of itself. The comedic premise behind Renfield is highly original, I'd even say, quite clever. Whats not so intelligent, however, is the handling. The potential for comedic flair and fun is drowned, in good measure, by the over the top, often rather grotesquely visceral, blood soaked, violence. Violence that's on the cusp, of the proverbial, splatter flick. In summary, a moderately watchable film that leaves the compelling feeling, it could have amounted to more, with subtler, less violent, treatment."
+    },
+    {
+      "rank": 41,
+      "movie_id": 11282,
+      "title": "Harold & Kumar Go to White Castle",
+      "year": 2004,
+      "first_stage_rank": 25,
+      "score": -3.6581196784973145,
+      "best_passage": "Decent watch, could watch again, and can recommend. I'm not a fan of drug humor, \"because he's HIGH\" isn't a good enough joke to me, but this felt like a spiritual successor to \"Dumb and Dumber\" (another movie that is funny, but I'm not a huge fan of). John Cho and Kal Penn work amazingly together, so much so that I'm honestly surprised there isn't a web series of \"Harold and Kumar\" skits (and if there are, then happy day) trying to wring blood from stone. The story has a great structure: a clear antagonist, clear love interest, a goal, plenty of adversity, and lots of quality character interaction. The problem with the content is that it's a series of ever increasing ridiculous events. The continuity suffers a bit, but its done so well that it feels seemless in the moment. The comedy writing is good enough that it holds"
+    },
+    {
+      "rank": 42,
+      "movie_id": 297222,
+      "title": "PK",
+      "year": 2014,
+      "first_stage_rank": 85,
+      "score": -3.704658031463623,
+      "best_passage": "it or find it quirky, Aamir Khan's commitment is undeniable. His wide-eyed, childlike physicality, tilted-head posture, and literal interpretation of human customs create a character that is both hilarious and deeply empathetic. He is the perfect vessel for the film's message. Heart and Humor: True to Hirani's form (*3 Idiots*, *Munna Bhai*), the film is consistently entertaining. The first half is packed with clever situational comedy, while the second half builds to a genuinely emotional and powerful climax. The romance between Anushka Sharma's Jaggu and Sushant Singh Rajput's Sarfaraz provides a sweet, human counterpoint to PK's cosmic confusion. ### Weaknesses: A Sledgehammer Where a Scalpel Might Do Oversimplification: The film's biggest criticism is its broad-stroke approach. It lumps all religious exploitation into one convenient villain (a brilliantly cast Saurabh Shukla as a fraudulent guru) and presents its solutions as almost too straightforward. The nuances of faith, culture, and personal spirituality"
+    },
+    {
+      "rank": 43,
+      "movie_id": 37136,
+      "title": "The Naked Gun: From the Files of Police Squad!",
+      "year": 1988,
+      "first_stage_rank": 70,
+      "score": -3.7415499687194824,
+      "best_passage": "Another interesting comedy with Leslie Nielsen. This film is one of those comedies that established the humor of Leslie Nielsen, an actor who would become one of the most relevant in North American comedy in the 80s and 90s. His comic vein may not be to everyone's liking, with the quick succession of jokes and the very recurrent choice of nonsense or “slapstick” humor. However, we have to accept the fact that the film works and achieves the intended effect: to entertain us. The script is overall very weak and focuses on the threat to the life of Queen Elizabeth II of the United Kingdom, who is traveling to the USA on an official visit. It was strange to see the queen go to a baseball match, which the real monarch would never have done because it is not an activity that serves the interests of international diplomacy. It's nonsense"
+    },
+    {
+      "rank": 44,
+      "movie_id": 7512,
+      "title": "Idiocracy",
+      "year": 2006,
+      "first_stage_rank": 59,
+      "score": -3.773026466369629,
+      "best_passage": "were some funny moments that I found to draw parallels to the modern days. The poisoning of crops by Brawndo reminds me of multiple corporate scandals where baby formula or water was replaced with some corporate concoction that ultimately made life worse for consumers. I think these moments poke fun at the situation in a digestible way. That said, I think these insights were overshadowed by the stupidity of the humor which seems to be making fun of the stupefaction of society while relying on the same type of humor for cheap laughs. Aside from the introduction and quotable phrases (\"It's what the plants crave!\"), I ultimately think the sophomoric humor strongly overpowers and sort of intrigue or commentary that the movie tries to offer."
+    },
+    {
+      "rank": 45,
+      "movie_id": 592834,
+      "title": "My Spy",
+      "year": 2020,
+      "first_stage_rank": 65,
+      "score": -3.814594030380249,
+      "best_passage": "To me, this is an old fashioned comedy action movie. Think Schwarzenegger teamed up with children. The dialogue is witty and the film is fit for the entire family to watch together. I wouldn’t claim it is groundbreaking or an instant classic, but it was entertaining. I really liked Kristen Schawlow as Bobbi, the inexperienced sidekick. It is not a glamorous role but in a way, she balances out the lack of cuteness of the child star, who is depicted as mature in the art of spying. She steals a few scenes along the way. I was bemused to see a couple of reviews that said it is a good movie, but then rated it 5 out of 10, which makes it seem like the innocence and the playfulness of the genre is ramping the rating down. Or perhaps I am just an easy grader. In any case, I am"
+    },
+    {
+      "rank": 46,
+      "movie_id": 391713,
+      "title": "Lady Bird",
+      "year": 2017,
+      "first_stage_rank": 100,
+      "score": -3.9489364624023438,
+      "best_passage": "an authentic voice, taking great care with her story (a story told with the hindsight of being a grown up). She brings a confident wisdom, an earnest insight, and a fresh voice through a witty and bright script that mirrors her true-to-life, free spirited personality. It’s as if the film exists within its own glowing aura. With Gerwig at the helm, the film has a particular hipster quirkiness written all over it, yet its sunny disposition and sharp humor is abundant with sincerity and avoids falling into the trap of being overly cynical or jaded. The film is so observant that I could totally and wholly relate to our adolescent heroine through a realism that instantly transported me to the past. While I grew up in a different decade, some of the situations seemed like actual pages ripped out of my own high school experience. There are plenty of moments"
+    },
+    {
+      "rank": 47,
+      "movie_id": 1299655,
+      "title": "Blue Moon",
+      "year": 2025,
+      "first_stage_rank": 63,
+      "score": -3.9660425186157227,
+      "best_passage": "unfeeling and ungrateful character as we all see the obvious despair on the face of an Hart who is struggling to deal with his isolation and his lack of relevance. How the mighty are falling. The dialogue is sharp and witty and the whole production shines quite a light on what it is to become yesterday’s man. There are allusions to his sexuality, but these are wrapped in a more sexually confused depiction of a man who felt that he could find beauty in man or woman, and again that ambiguity is well crafted by an Hawke who manages to combine our feelings of sympathy for his character with those of irritation. In many ways this looks like a cinema presentation of a theatrical enterprise, and is delivered in segments that could easily have been lifted directly from the stage, but in this case that structured form of scene-based storytelling"
+    },
+    {
+      "rank": 48,
+      "movie_id": 436969,
+      "title": "The Suicide Squad",
+      "year": 2021,
+      "first_stage_rank": 38,
+      "score": -3.9995028972625732,
+      "best_passage": "I certainly could have tolerated a LOT more comedic lines. But what the hell, it's just good, dumb, fun anyway."
+    },
+    {
+      "rank": 49,
+      "movie_id": 515001,
+      "title": "Jojo Rabbit",
+      "year": 2019,
+      "first_stage_rank": 47,
+      "score": -4.088555335998535,
+      "best_passage": "\"Your mother took me in. She's kind. She treats me like a person.\" Taika Waititi is on a roll recently and rightfully so, because he's got a great comedic vision. 'Jojo Rabbit' is a World War II satire that's both hilarious and surprisingly tragic. Joy, terror, love, hate all in one movie. Waititi knows how far to take a joke and how humor can put on light on ugly issues. While absurd looking on the surface, but on a deeper look it's something unique. Newcomers Roman Griffin Davis and Thomasin McKenzie take center stage upon the big cast. Their comedic timing, emotional range and overall performances are nothing short than impressive. Also Archie Yates is like the adorable child version of Nick Frost. Speaking of big name stars. Scarlett Johansson is having a fantastic year and she once again delivers a wonderful performance. Sam Rockwell is amazing in pretty much"
+    },
+    {
+      "rank": 50,
+      "movie_id": 748783,
+      "title": "The Garfield Movie",
+      "year": 2024,
+      "first_stage_rank": 11,
+      "score": -4.106856346130371,
+      "best_passage": "FULL SPOILER-FREE REVIEW @ https://movieswetextedabout.com/the-garfield-movie-review-simple-light-hearted-fun-for-the-whole-family/ \"The Garfield Movie may not be an animated masterwork or a film that provokes deep reflections, but it effectively fulfills its purpose of entertaining with a story that’s generic yet packed with fun moments. Boasting the classic sarcastic humor of the titular cat, a light plot, and well-executed action set pieces, it’s an ideal choice for families seeking an enjoyable experience with plenty of laughs. It serves as a reminder that sometimes a film can be appreciated just for what it always wanted to be – a simple, unpretentious form of entertainment, perfect for a session alongside the little ones.\" Rating: B"
+    },
+    {
+      "rank": 51,
+      "movie_id": 37137,
+      "title": "The Naked Gun 2½: The Smell of Fear",
+      "year": 1991,
+      "first_stage_rank": 19,
+      "score": -4.114253044128418,
+      "best_passage": "A sequel that closely follows the initial film, although it may not be as strong. After a predictable success with the first film, the sequel was already predictable and the public flocked to see a new dose of madness, with Leslie Nielsen in great form. When watching this film forty years after its commercial debut, it is not difficult to recognize some merit: the film has aged very well and continues to be entertaining today. I recognize that the style of humor in this film will not be to everyone's liking, as it is solidly based on “slapstick” and double meanings with a strong sexual connotation, however it is frankly more elegant and intelligent than many modern comedies of our day. The dialogues are quite idiotic, to be nice, but that also has its joke. Leslie Nielsen is the big star, and much of the film's quality is based on"
+    },
+    {
+      "rank": 52,
+      "movie_id": 402900,
+      "title": "Ocean's Eight",
+      "year": 2018,
+      "first_stage_rank": 71,
+      "score": -4.258703231811523,
+      "best_passage": "or two of them looked really prepared to be combative about forcing the public to love it. Meanwhile, this is a heist film, you are supposed to have comedy or action and in many cases both...and at least they tried for comedy in jokes that didn't entirely land. In fact, for the most part, the attempts at humor left you with a \"meh\" feeling at best. You can see where its supposed to be a laugh but it doesn't even really turn a cheek in the right direction. And then the action was all under cooked. So you're left with a story about a woman that is going to double cross the Oceans team, has the opportunity to do it, but then doesn't at the last minute for...reasons that are never really explained."
+    },
+    {
+      "rank": 53,
+      "movie_id": 9493,
+      "title": "Twins",
+      "year": 1988,
+      "first_stage_rank": 43,
+      "score": -4.300393104553223,
+      "best_passage": "Fun and all around enjoyable comedy that doesn't devolve into cheap humor (i.e. constant jokes about their height for instance) and instead two opposites working well off of one another. Schwarzenegger is great as sweet innocent and naïve while Devito as a schemer and crook still was likeable. 3.75/5 I think I had seen this sometime back in the 90s but didn't remember much of it."
+    },
+    {
+      "rank": 54,
+      "movie_id": 1035259,
+      "title": "The Naked Gun",
+      "year": 2025,
+      "first_stage_rank": 87,
+      "score": -4.41724967956543,
+      "best_passage": "a pit of painfully unfunny slapstick and stale parody. What starts off as a decent spoof with real comedic potential quickly devolves into a slog of cheap, juvenile humor that never lands. The story is serviceable and the tone mimics the original ridiculousness of the original films, but the second half is so lacking in wit or timing that it feels like a completely different (and far worse) movie. It’s frustrating, because this could have worked. Neeson is great, and there are flashes of brilliance in the form of creative sight gags and one-liners, but they’re buried in a script that runs out of steam far too early. Instead of revitalizing the beloved franchise, “The Naked Gun” limps to the finish line with the kind of sophomore-level comedy that makes you cringe more than laugh. By: Louisa Moore / SCREEN ZEALOTS"
+    },
+    {
+      "rank": 55,
+      "movie_id": 419479,
+      "title": "The Babysitter",
+      "year": 2017,
+      "first_stage_rank": 7,
+      "score": -4.440626621246338,
+      "best_passage": "The Babysitter is a fun, bloody, and stylish horror-comedy that kicks off with a great setup. The camera work in the opening scenes is clever, subtly switching perspectives to bring us closer to Cole’s world, which adds a nice touch to the storytelling. The character buildup for Cole is solid and gives the movie a strong foundation. However, I felt the decision to focus almost entirely on Cole and not dive deeper into Bee’s character was a missed opportunity. For a movie named after her, Bee deserved more backstory or emotional depth to balance out the story. The pacing picks up nicely in the second act, delivering a mix of absurd deaths, fast-paced action, and quirky humor that feels both chaotic and entertaining. The climax does its job in tying up Cole’s arc, but it’s hard to ignore the plot holes that pop up along the way. Still, the ending"
+    },
+    {
+      "rank": 56,
+      "movie_id": 256591,
+      "title": "Focus",
+      "year": 2015,
+      "first_stage_rank": 68,
+      "score": -4.449856758117676,
+      "best_passage": "The romantic comedy is not bad. One can understand and believe the attraction between the two characters. Will Smith's character is hunky, clever, confident, successful and wealthy. Margot Robbie's character is gorgeous, sexy, vulnerable, clever and charming. But the major plot points in this boy finds girl, boy loses girl, boy wins girl back subplot seem contrived, while the intriguing aspect of their relationship (How can two con artists with a history of deceiving one another learn to trust one another?) isn't explored in a satisfactory manner. Instead we get a breakup for reasons that are never explained, a repeated gag involving a wallet, and a massive coincidence that leads the audience to believe one of them has a hidden agenda involving the other. The relationship between them works best when they are conning one another, but it needs resolution. Technically, the film is beautifully done. Cinematography, locations, wardrobe, make-up,"
+    },
+    {
+      "rank": 57,
+      "movie_id": 496243,
+      "title": "Parasite",
+      "year": 2019,
+      "first_stage_rank": 81,
+      "score": -4.476812362670898,
+      "best_passage": "poor working class family and the wealthy privileged family. The differences are ones that get commonly pointed out with the well-to-do having what usually gets termed as first-world-problems, while the poor family is literally trying to survive and save meager possessions in a flood. It doesn’t shy away or try to be subtle about it, but interestingly enough, we don’t feel beaten over the head with it either, which is a major change from the ham-fisted approach taken by most filmmakers. Couching this in a comedy is a good approach, as well, as the audience’s guard is let down and we become more receptive to the ideas. However, I do say it’s MOSTLY a comedy. The third act takes a dark, dark turn, and the contrast, not to mention general disdain and even indifference, between the classes becomes much more severe. This gets into some hard territory, and characters that"
+    },
+    {
+      "rank": 58,
+      "movie_id": 287947,
+      "title": "Shazam!",
+      "year": 2019,
+      "first_stage_rank": 86,
+      "score": -4.482913970947266,
+      "best_passage": "a man’s body. The biggest issue with the film is that there is mostly a lot of humor aimed at a much younger audience and large gaps with minimal action which made sitting through numerous childish antics a bit tedious at times. Despite this; the film was entertaining and one of the better adaptions of a comic. The door is wide open for future adventures and I look forward to seeing what they come up with next. 3.5 stars out of 5"
+    },
+    {
+      "rank": 59,
+      "movie_id": 533535,
+      "title": "Deadpool & Wolverine",
+      "year": 2024,
+      "first_stage_rank": 4,
+      "score": -4.561546802520752,
+      "best_passage": "Deadpool and Wolverine is a movie that I truly believe the Marvel Cinematic Universe (MCU) has needed for a while. After years of lackluster installments, this film is a breath of fresh air. Ryan Reynolds, Hugh Jackman, and director Shawn Levy approached this project with care and a deep understanding of what fans want. The film feels like it was crafted by fans for fans, particularly those who have been frustrated by the recent phases of the MCU. Reynolds and Levy brought on a team of writers with a strong background in comedy and storytelling. This decision pays off, as the film’s humor and narrative are both sharp and engaging. For example, the meta vibe of Deadpool, familiar from the previous two films, is ramped up significantly. The movie spares no one, making jokes about everything from Hugh Jackman’s recent divorce to Ryan Reynolds' career. However, it’s the MCU that"
+    },
+    {
+      "rank": 60,
+      "movie_id": 3034,
+      "title": "Young Frankenstein",
+      "year": 1974,
+      "first_stage_rank": 61,
+      "score": -4.668053150177002,
+      "best_passage": "the over-the-top antics of the star - who just seems to play each role he takes on in the same, super-hammy, fashion with big eyes and loud, grand gestures that I find most unfunny. Coupled with Brooks, they are, however, on cracking writing form and as parodies go this sets up the whole genre - sometimes overtly and sometimes subtly, but regardless - when you listen to the dialogue you can't help but laugh. For me, it could have done with a less annoying star - but the writing has stood the test of time well and is still very much worth a watch."
+    },
+    {
+      "rank": 61,
+      "movie_id": 46838,
+      "title": "Tucker and Dale vs. Evil",
+      "year": 2010,
+      "first_stage_rank": 76,
+      "score": -4.735321044921875,
+      "best_passage": "Overall : a self-aware satire that takes joy in ridiculing overused horror movie tropes in hilarious and, at times, heartwarming ways. Tucker and Dale vs. Evil is a delightful satire of stereotypical teens trying to survive an attacker in the woods horror movies. I laughed nonstop from start to finish. This dark comedy hilariously mocks horror trope after horror trope producing a wonderfully funny film that horror and cinema fans will most appreciate. Still, anyone who has ever seen a slasher movie would also find it entertaining and amusing. Even with its dumb fun, Tucker and Dale somehow finds a way to make you care for the main characters and root for their survival. This movie is a hidden gem for any movie fan."
+    },
+    {
+      "rank": 62,
+      "movie_id": 11665,
+      "title": "Get Smart",
+      "year": 2008,
+      "first_stage_rank": 45,
+      "score": -4.865698337554932,
+      "best_passage": "Get Smart unleashes Steve Carrell's comedic brilliance and makes it one of the most entertaining and hilarious spy films of all time. Get Smart is hilarious. Just good clean, hilarious fun. Steve Carrell is in his sweet spot with all kinds of physical comedy and side-splitting sarcasm. This movie feels every bit like a spy comedy starring Michael Scott from the Office, except this time with a much bigger budget than Threat Level Midnight. I don't know how the cast could keep a straight face with Steve Carrell's performance as outrageous and entertaining as it was. Anne Hathaway was an excellent partner reacting to Carrell's nonsense with many of her own clever moments. Having watched re-runs of the original TV show with my grandparents growing up, it was easy to see how the movie honored the show's spirit while increasing the budget, effects, and laughs. Director Peter Segal has a"
+    },
+    {
+      "rank": 63,
+      "movie_id": 153,
+      "title": "Lost in Translation",
+      "year": 2003,
+      "first_stage_rank": 32,
+      "score": -4.87523078918457,
+      "best_passage": "The first time I watched Lost in Translation, many years ago, I really liked it. I am partial to quiet movies, which feature a good ensemble cast, wit and good dialogue. Often, as with this movie, the story is told simply from start to finish without complex bounces back and forth with flashbacks, or made complicated with multiple perspectives. And in fact, I bought a used copy of Lost in Translation on DVD. After all this time I finally watched it again recently. I still like the movie. I love watching Bill Murray and he gives a fine restrained performance of an actor past his prime and riding on name recognition. Scarlett Johansson does great also. They are witty and display a subtle sense of humor. Still, I did not like it as much as I remember from before; something seemed lacking. Then I watched the Behind the Scenes extra"
+    },
+    {
+      "rank": 64,
+      "movie_id": 587792,
+      "title": "Palm Springs",
+      "year": 2020,
+      "first_stage_rank": 18,
+      "score": -4.919935703277588,
+      "best_passage": "remain lighthearted. An all-too-brief supporting turn from J.K. Simmons adds a bizarre but unexpectedly touching side plot, lending a lot of heart to the story. As is the case with many films that premiere at Sundance, “Palm Springs” doesn’t come close to living up to the initial film festival audience reaction. The dark comedy is entertaining, but it’s not as funny as it could be, and it’s not as clever as it wishes it was."
+    },
+    {
+      "rank": 65,
+      "movie_id": 522931,
+      "title": "Hitman's Wife's Bodyguard",
+      "year": 2021,
+      "first_stage_rank": 17,
+      "score": -4.960026264190674,
+      "best_passage": "As a sequel of an action comedy, this is a predictable action comedy. It fills two hours with all the expected elements, in multiple instances and variations. Wit replaced by \"strong language\", plot replaced by clichés, suspense replaced by action sequences (with CGI to reduce costs and make things safer). A couple of nods to completely different franchises, solid pacing; no arc of suspense despite an continent is to be eradicated. The story lacks any sense, the characters any depth - but it has lots and lots of humour. Pity it's not my type of humour; but hey, other people will be shaking with laughter and will be highly entertained. Watch at your own risk and discretion: check any two minutes at random, decide - the entire movie is like that sample."
+    },
+    {
+      "rank": 66,
+      "movie_id": 1234731,
+      "title": "Anaconda",
+      "year": 2025,
+      "first_stage_rank": 57,
+      "score": -4.96763277053833,
+      "best_passage": "who delivers a hilariously eccentric performance that perfectly captures the film's comedic aspirations. It's a journey that feels like a heartfelt tribute to the struggle of creation, even when the actual \"creation\" is a B-movie disaster. Despite these highs, the film frequently trips over its own tonal inconsistencies, struggling to bridge the gap between sharp Hollywood satire and a genuine horror-thriller. This imbalance is most apparent in the lackluster VFX; the titular snake often feels weightless and digital, lacking the physical menace that made the original's animatronics so memorable. My biggest disappointment, however, lies in how the script handles its supporting cast. As someone who has championed Daniela Melchior from the start, seeing her relegated to such an underdeveloped, shallow role was frustrating — she, just like Thandiwe Newton, deserves much more than being mere background noise to the lead duo's antics. Coupled with a redundant subplot involving illegal miners"
+    },
+    {
+      "rank": 67,
+      "movie_id": 674324,
+      "title": "The Banshees of Inisherin",
+      "year": 2022,
+      "first_stage_rank": 66,
+      "score": -5.004367828369141,
+      "best_passage": "for poteen and who provides much of the humour in this entertaining and quirky observational drama. The photography of this Irish island community is glorious and the sense of community - warts and all - is well captured by Martin McDonagh's pithy writing and simple direction. The two stars are on as good a form as I have ever seen them, with Gleeson using his sparing dialogue to full effect and Farrell conveying the evolving sensations of bemusement to anger convincingly too. It's a curious film, this, but I'd highly recommend it."
+    },
+    {
+      "rank": 68,
+      "movie_id": 459992,
+      "title": "Long Shot",
+      "year": 2019,
+      "first_stage_rank": 41,
+      "score": -5.060441970825195,
+      "best_passage": "If you enjoy reading my Spoiler-Free reviews, please follow my blog :) Who would have thought that the first (positive) surprise of the year would be a movie starring Seth Rogen in a romantic-comedy?! This genre has been having trouble for the past few years (only a handful of films are worthy of high praise), but Long Shot's amazing cast called my attention at the beginning of 2019 when I was organizing my watchlist of the year. I genuinely love Rogen type of humor, and Charlize Theron is one of the best actresses of the 21st century. Add three more terrific actors like Bob Odenkirk (President Chambers), O'Shea Jackson Jr. (Lance), and an unrecognizable Andy Serkis (Parker Wembley), and you have yourself a clear path to success. So, what's the missing key ingredient? A well-written and compelling story, which is the number one problem with rom-coms of today. Most of"
+    },
+    {
+      "rank": 69,
+      "movie_id": 816,
+      "title": "Austin Powers: International Man of Mystery",
+      "year": 1997,
+      "first_stage_rank": 20,
+      "score": -5.12898063659668,
+      "best_passage": "I know this is a very popular movie. It's just a little to weird of a comedy for my liking."
+    },
+    {
+      "rank": 70,
+      "movie_id": 2292,
+      "title": "Clerks",
+      "year": 1994,
+      "first_stage_rank": 30,
+      "score": -5.134347915649414,
+      "best_passage": "a very rude nature, sometimes also on the inelegant manners of the characters. There are a lot of allusions to pop culture throughout the movie as well, and I didn't always get that. It's not the kind of humor I really enjoy, though the film has its moments. Perhaps this style of humor works better with young people and teenagers than with someone more adult... The cast features a number of actors that I don't really know. Brian O'Halloran and Jeff Anderson had their most relevant work in this film, from what I've seen. The film is quite restrained in terms of costumes and scenery, and I believe that real stores were used for the production. What can be considered a weakness, the low budget, was to some extent an advantage, taking into account the type of film they preferred to make here. The cinematography is very good and well used, and is perhaps the film's most artistic feature."
+    },
+    {
+      "rank": 71,
+      "movie_id": 9273,
+      "title": "Ace Ventura: When Nature Calls",
+      "year": 1995,
+      "first_stage_rank": 91,
+      "score": -5.229539394378662,
+      "best_passage": "Uninteresting, the film is only not worse thanks to Jim Carrey. Personally, I liked the first movie. Jim Carrey is a force of nature and almost always manages to surprise us with his crazy things. Unfortunately, this film is inferior, much inferior, and in good part due to the poor level of comedy, which abuses sexual and scatological humor to make jokes, increasingly predictable and unfunny. I really think that the film's problem is in the script, a piece of garbage that shouldn't have been used for anything other than a good bonfire. Another problem is the departure of Tom Shadyac and the replacement by Steve Oedekerk, a director who is incapable of having the same creativity and comic spirit. These two problems doomed the film. Jim Carrey turns out to be the least guilty. He continues to be a huge actor and carries the entire film on his shoulders"
+    },
+    {
+      "rank": 72,
+      "movie_id": 1064213,
+      "title": "Anora",
+      "year": 2024,
+      "first_stage_rank": 74,
+      "score": -5.236207962036133,
+      "best_passage": "up an interesting premise and characters, it doesn’t fully flesh them out. You get a sense of their motivations, but not much beyond that. The dialogue is sharp in some moments but feels underdeveloped in others, leaving certain interactions feeling a bit hollow. The score and sound design are subtle, used more for atmosphere than standout moments. The film relies heavily on natural sounds and ambient noise, which works well for its grounded approach. It enhances the realism but doesn't do much to elevate the emotions of the film. Overall, Anora is a well-directed and well-acted film that keeps you engaged, but it doesn’t quite stick the landing. If you’re looking for a character-driven story with a raw, unfiltered feel, it’s worth a watch, but don’t expect a big payoff in the end."
+    },
+    {
+      "rank": 73,
+      "movie_id": 620,
+      "title": "Ghostbusters",
+      "year": 1984,
+      "first_stage_rank": 64,
+      "score": -5.333634853363037,
+      "best_passage": "is a token addition to the team) but it's razor sharp with its wit and has a mass appeal to people of all ages. It's a basic odd ball's to the rescue plot, but the differing characterisations and comedy lift it considerably higher than similarly themed films that had come prior to it. That it boasts a bigger budget and Bill Murray of course helps the cause. Murray was brought in after Belushi had left the mortal coil, and promptly owns the film. His Dr. Venkman is a fusion of sarcasm, biting one liners and sees science as a way of getting girls. All of which blends mirthfully with the polar opposites that are Aykroyd's Stanz and Ramis' Spengler. Sigourney Weaver lights up the screen as the soon to be possessed, and chased by Venkmen, Dana Barrett and Rick Moranis does meek goof-ball supreme as Louis Tully. There's also value"
+    },
+    {
+      "rank": 74,
+      "movie_id": 278154,
+      "title": "Ice Age: Collision Course",
+      "year": 2016,
+      "first_stage_rank": 88,
+      "score": -5.40600061416626,
+      "best_passage": "Ellie and Manny, Sid, the sharp-toothed Diego and some crystals which might just help save us from inter-planetary pulverisation. Can we be saved? Sadly, this just never really gets going and though the characters are all there, the writing just doesn’t give them the sharpness or fun from a wordy dialogue that’s just a bit tired. The whole concept just comes across as a cynically contrived marketing exercise that is really only a very distant cousin of the original sub-zero heroes from 2002. I doubt even the kids will get much from this, though on that front it’s an easy film to leave them in front of while you have a kip."
+    },
+    {
+      "rank": 75,
+      "movie_id": 7518,
+      "title": "Over the Hedge",
+      "year": 2006,
+      "first_stage_rank": 52,
+      "score": -5.4245500564575195,
+      "best_passage": "it also has a really sweet message about family and sticking together. The jokes? Oh my gosh, they're so good! There are jokes for everyone, from silly slapstick to smart, witty lines. You'll be laughing the whole time. Plus, the action scenes are super exciting, like when they're trying to steal all the human food. It's a rollercoaster ride! Seriously, \"Over the Hedge\" is a masterpiece. It's got everything: great animation, a funny and heartwarming story, and characters you'll totally fall in love with. If you haven't seen it, you absolutely have to! It's way, way above average, and it deserves way more love!"
+    },
+    {
+      "rank": 76,
+      "movie_id": 573435,
+      "title": "Bad Boys: Ride or Die",
+      "year": 2024,
+      "first_stage_rank": 84,
+      "score": -5.49478816986084,
+      "best_passage": "I will not deny that I found this movie somewhat entertaining. Maybe even fairly entertaining. This mostly comes from the action and a few entertaining humorous scenes splattered across the movie. However, it could have been so much better if the script had not been written by the usual bunch of low IQ Hollywood hacks. Most of the humor is just unintelligent and cringeworthy. Marcus Burnett is simply nonsensically silly most of the time. His feeding nonsense followed by this ridiculous “I am immortal” crap and rubbish dream scenes were not funny at all but rather dragged down the movie. The attempt to create drama by making Lowrey have psychotic episodes which ruined the mission and action on several occasions was also totally unnecessary in my opinion. The bad guy started off really good with the first scenes where the entire plot is set up. Then however, he just became"
+    },
+    {
+      "rank": 77,
+      "movie_id": 615665,
+      "title": "Holidate",
+      "year": 2020,
+      "first_stage_rank": 24,
+      "score": -5.521416664123535,
+      "best_passage": "Holidate features a story that, while somewhat cliché, is presented with engaging narration. The film introduces Sloane and Jackson and naturally develops their “holidate” arrangement through relatable holiday situations. Character development is balanced and the relationship starts off in a believable and smooth way. Conflict builds gradually as feelings grow between the characters, with dialogue hinting at inevitable rule-breaking. Sloane’s internal struggles add emotional depth, leading to tension and a climax in their relationship. The resolution revisits their initial meeting, symbolizing growth and healing as they overcome personal issues. The acting is natural with clear chemistry among both main and supporting actors, each given fitting screen time. Cinematography pays attention to detail, and subtle humor adds charm, including clever visual gags. Music effectively supports the mood, making the film an enjoyable, relatable, and lighthearted watch. Read the full review here: (Indonesian version : alunauwie.com) and (English version : uwiepuspita.com)"
+    },
+    {
+      "rank": 78,
+      "movie_id": 804150,
+      "title": "Cocaine Bear",
+      "year": 2023,
+      "first_stage_rank": 48,
+      "score": -5.532689571380615,
+      "best_passage": "it was made by a director that can't tell a joke. And it falls on the director, because the writer clearly can. Everything is there to make it work. But all the action is predictable and all the jokes are butchered. In the hands of anyone else, this would have been hysterical fun."
+    },
+    {
+      "rank": 79,
+      "movie_id": 752623,
+      "title": "The Lost City",
+      "year": 2022,
+      "first_stage_rank": 77,
+      "score": -5.5493292808532715,
+      "best_passage": "The Lost City is an action-adventure rom-com combo that has more action than comedy. While there are plenty of laughs to be had throughout the film, a large percentage of them missed the mark completely. There were scenes that had me laughing aloud and others that were a little cringe at times, so the humor levels will for sure vary per viewer. The overall plot was somewhat standard but entertaining enough as comedy plots are concerned. The beginning starts off strong and then slowly fades as the plot becomes more unbelievable. The acting is excellent, as it should be with this type of star power. Sandra Bullock and Channing Tatum had spectacular comedic chemistry and bounced off each other nicely. Daniel Radcliffe’s over the top villain antics were fairly decent as well, nothing groundbreaking. Brad Pitt was a standout, and I wish we saw more of him in this film,"
+    },
+    {
+      "rank": 80,
+      "movie_id": 1267905,
+      "title": "The Roses",
+      "year": 2025,
+      "first_stage_rank": 73,
+      "score": -5.563942909240723,
+      "best_passage": "love one another deeply – and all with wickedly hilarious results. So what makes this version of the Roses’ story better than its forerunner? Several factors play into this, but nearly all of them are tied to the vastly improved writing at work here compared to the original. The scope of the narrative has been significantly enlarged in this iteration, and all to the better, primarily due to the inclusion of an array of colorful supporting characters and a diverse palette of genuinely sidesplitting scenarios. In addition, the dialogue is crisper, snappier and faster paced, enabling the story to flow more like a screwball comedy than an embittered, often-dour and frequently nasty exercise. That’s not to suggest the lack of an edge in this updated production; quite the contrary. But the pacing, delivery and contents of its inspired and devastatingly hard-hitting one-liners are virtually nonstop, giving the picture a rapid-fire"
+    },
+    {
+      "rank": 81,
+      "movie_id": 353070,
+      "title": "Going in Style",
+      "year": 2017,
+      "first_stage_rank": 67,
+      "score": -5.672345161437988,
+      "best_passage": "with the lightness that befits a comedy, even though it is a serious matter. The film does not need additional explanation, things happen before us, and the film pays much more attention to all the characters' problems, as well as the planning of the robbery, than to the act itself. It’s not “Ocean’s Eleven” or anything like that, there’s no roulade action or great refinement in the “art” of stealing. The intention is to make us laugh with the caricatured situation itself, and this is done in a reasonably effective way: it doesn't make us laugh out loud, but it does enough to entertain us. If the film has any positive points to praise, it will certainly be the participation of the cast, who are far above average and deserve praise for the way they played and acted. The three protagonists – Morgan Freeman, Alan Arkin and Sir Michael Caine"
+    },
+    {
+      "rank": 82,
+      "movie_id": 2759,
+      "title": "The Adventures of Priscilla, Queen of the Desert",
+      "year": 1994,
+      "first_stage_rank": 62,
+      "score": -5.732237815856934,
+      "best_passage": "very glad you're not actually on. There were a few popular films made that challenged the global stereotype of Australian machismo and bull-headedness but by taking this into the outback, this offers everyone a chance to contrast the open-mindedness of some with the opposite in others - all whilst keeping sight of the fact that this is a comedy, and a satirical and delightfully sarcastic one at that."
+    },
+    {
+      "rank": 83,
+      "movie_id": 868759,
+      "title": "Ghosted",
+      "year": 2023,
+      "first_stage_rank": 96,
+      "score": -5.740422248840332,
+      "best_passage": "Ghosted’s comedic moments bring some good laughs, and its action entertains, but its indecisive tone gets distracting. Still, a decent entertaining spy comedy that won’t blow your mind but isn’t a bad way to pass the time. Ghosted wrestles with its tone as it decides whether it’s a goofy rom-com or a more serious spy thriller. While very much in the vein of Knight and Day or The Killers, Ghosted doesn’t stay committed to comedy throughout. The jokes come and go, with Chris Evans taking most of the comedy side and Ana de Armas taking most of the action. The tone might be conflicted, but the fun never stops. Solid action sequences, car chases, exotic locations, and elegant gowns and suits - Ghosted has all the essential elements of a classic spy film. The jokes land better than The Gray Man’s quips, and the action is better than Red Notice’s"
+    },
+    {
+      "rank": 84,
+      "movie_id": 1597,
+      "title": "Meet the Parents",
+      "year": 2000,
+      "first_stage_rank": 37,
+      "score": -5.791749954223633,
+      "best_passage": "A serious beau becomes a master of disaster when he meets his girlfriend's parents A male nurse from Chicago (Ben Stiller) wants to pop the question to his girlfriend (Teri Polo), but first has to visit Long Island and meet the parents (Robert De Niro & Blythe Danner). “Meet the Parents” (2001) is a good romantic comedy with Stiller effective as the every-man in a challenging mundane situation that most guys can relate to. The first half involves droll humor as Greg awkwardly meets his potential parents-in-law and suspects that the father doesn’t like him. Yet this is just a set-up for the wild mishaps of the second half as Murphy’s Law goes into effect. Teri looks great while Nicole DeHuff is on hand as the sister. Elsewhere, an iconic actor of the period shows up in the second half, but I don’t want to give it away as it’s"
+    },
+    {
+      "rank": 85,
+      "movie_id": 71668,
+      "title": "Piranha 3DD",
+      "year": 2012,
+      "first_stage_rank": 83,
+      "score": -6.065006256103516,
+      "best_passage": "a typical role for what I'm used to seeing her in, but she's does a great job as she's a quality actress. David Koechner leads the humor (and he's good at it) of the movie with some solid help from the rest of the cast. David Hasselhoff, Christopher Lloyd and Ving Rhames even make cameos. There isn't much to this movie, there's water, fish, and people, and some combination of them to various degrees of humor and horror."
+    },
+    {
+      "rank": 86,
+      "movie_id": 315162,
+      "title": "Puss in Boots: The Last Wish",
+      "year": 2022,
+      "first_stage_rank": 92,
+      "score": -6.0937910079956055,
+      "best_passage": "I did not expect the sequel to a decent spin-off Dreamworks film from over a decade ago to be one of the most poignant, introspective, genuinely hilarious, and heartwarming films of the year. But here we are. After an overly cheesy, somewhat clunky opening sequence, The Last Wish very quickly begins developing its zany assortment of characters into distinct quirky personalities with sympathetic desires and clear goals. The film juggles several character arcs and it's almost miraculous how it successfully handled all of them with proper set up and satisfying, emotionally weighty payoffs. The screenplay is wacky, witty, and also bursting with heart as it deals with weighty themes of trusting others and finding purpose in any circumstances. And it tackles these themes in ways that are always understandable to all ages but never insultingly oversimplified. What I also didn't expect was that the action sequences would be so well-choreographed"
+    },
+    {
+      "rank": 87,
+      "movie_id": 49444,
+      "title": "Kung Fu Panda 2",
+      "year": 2011,
+      "first_stage_rank": 99,
+      "score": -6.131783485412598,
+      "best_passage": "thwart the dastardly plan and save the nation from the peacock with feathers as razor sharp as his wit! This is becoming my favourite animated franchise. It successfully mixes some pithy dialogue with loads of characterful and colourful action and it's message of teamwork and inter-reliance is subtly delivered amidst a sea of entertaining mythology and adventure. It's quickly paced from start to finish and though I could have been doing with a little more of the sceptically sagely \"Shifu\" it's still just about as good as the first film from 2008. Great fun."
+    },
+    {
+      "rank": 88,
+      "movie_id": 570480,
+      "title": "Trouble",
+      "year": 2019,
+      "first_stage_rank": 27,
+      "score": -6.182468414306641,
+      "best_passage": "of the voices in the original version, which featured Big Sam, Pamela Adlon, Lucy Hale or Wilmer Valderrama. I can, however, say that I really liked the visuals, where the color, liveliness and sharpness of the animation were an important part of the visual beauty of the set. There are some pretty notable scenes, like the battle between the dogs and the squirrels. Despite this, it is a generally forgettable film. The soundtrack has its moments, it's not unpleasant, and the sound effects are satisfying enough for the film it is. Being a family film, it is very restrained in humor and jokes exploring most of the more commonplace comic content involving dogs. Really, if you think about the oldest and most well-known dog jokes, chances are they're here, more or less, as we know and hear them hundreds of times. Dialogues are quite simple, there are no merits to highlight, and sometimes they can even seem underdeveloped."
+    },
+    {
+      "rank": 89,
+      "movie_id": 818,
+      "title": "Austin Powers in Goldmember",
+      "year": 2002,
+      "first_stage_rank": 16,
+      "score": -6.187678813934326,
+      "best_passage": "Michael Caine or Beyoncé. The rest hardly matters, and I prefer not to mention the large amount of unnecessary cameos from a series of artists, models and singers. Seeing so many stars appear just for the hell of it doesn't make any sense and gives the film an irritating sense of smugness. Technically, there are some features that I want to point out, namely the visuals and specials, with Myers playing opposite himself in many occasions and scenes, and the excellent sets and costumes. Unfortunately, the film has a very fast pace and the editing was not very happy, but what is really needed here is some really effective humor, because if the film's formula already seems worn out, the humor of the successive jokes is non-existent."
+    },
+    {
+      "rank": 90,
+      "movie_id": 7552,
+      "title": "Fun with Dick and Jane",
+      "year": 2005,
+      "first_stage_rank": 94,
+      "score": -6.20358943939209,
+      "best_passage": "and finally the house is the last thing they want to lose. So they plan to do something very serious thing to tackle their situation and seems its working out so well, but for how long. Then comes their masterplan to the permanent solution and how they accomplish it is what leads to the conclusion. The film was so fast, feels too short or like a TV episode. That means makes us to feel to have more, but it ends very nice way. The story might feel silly, but the comedies are so good. And if you like Jim Carrey and his trademark jokes, then you would have a great time. Truly, I haven't seen a good comedy from the recent time releases, so I'm happy I saw this, even though it is a decade old. There's no serious negative stuffs in it like drugs, sex or nudity, so I think it is okay for family viewing. 7/10"
+    },
+    {
+      "rank": 91,
+      "movie_id": 787699,
+      "title": "Wonka",
+      "year": 2023,
+      "first_stage_rank": 95,
+      "score": -6.244819641113281,
+      "best_passage": "Timothée Chalamet's subtle but heartfelt performance of a young Wonka helped to offset the depressingly intriguing world of this prequel. Willy is a mysterious and flamboyant character, disconnected from the harshness of reality by the magic of a childhood dream, which matches the subtle facial expressions he uses, per the (stellar) acting direction. The notes of nostalgia and whimsy make this a 10/10! The musical score is something else as well, with sound effects and subtle humor mixed into nearly every song, background or not. The music alone gives this movie re-watch value."
+    },
+    {
+      "rank": 92,
+      "movie_id": 774370,
+      "title": "Dog Man",
+      "year": 2025,
+      "first_stage_rank": 69,
+      "score": -6.420343399047852,
+      "best_passage": "A must-watch Dog Man definitely has its shortcomings. The story is weak, and the humor is 80% cringe and 20% spot-on hilarity. But those 20% easily make up for the other 80% if you don't hold a grudge and get too annoyed. Add to this the absolutely beautiful art direction. This world I wanna live in. It's my new favorite style. I could watch it all day long. The Coraline world was stunning, and The Nightmare Before Christmas' was beautiful if also scary and deliberately ugly. Dog Man's art is the best. Ever. We need a video game set in this world, like stat! And we need a Dog Man 2, with tighter writing and better jokes. I was also a bit disappointed with Petey's voice actor. Dog Man was great, the chief was fantastic, Rickey Gervais as Flippy was perfect, but Big Pete? It should've been someone with more"
+    },
+    {
+      "rank": 93,
+      "movie_id": 929204,
+      "title": "Wallace & Gromit: Vengeance Most Fowl",
+      "year": 2024,
+      "first_stage_rank": 80,
+      "score": -6.473371505737305,
+      "best_passage": "Why can't the BBC make more entertainment like this? \"Wallace and Gromit: Vengeance Most Fowl\" felt, to me, like coming home. Its the kind of clever, down to earth, genuinely British entertainment, I'd once associated with the BBC before the woke, DEI revolution (or is that devolution?). Once again, Wallace and Gromit are out adventuring. Wallace with his penchant for invention, gives a new meaning to the term \"garden gnome\". Whilst Gromit, as per usual is left to pick up the pieces when things go wrong and solve the mystery. This is great fun from beginning to end. Yes its claymation but its witty and sophisticated enough, to be every bit as enjoyable for adults, as it is for children. In summary, BBC why can't you knock off the politicised woke nonsense and focus on more entertainment like this? In short, funny, lighthearted fun, for all the family. A must watch."
+    },
+    {
+      "rank": 94,
+      "movie_id": 40805,
+      "title": "The Green Hornet",
+      "year": 2011,
+      "first_stage_rank": 26,
+      "score": -6.657330513000488,
+      "best_passage": "Disclaimer: This Reviewer Knows Nothing About The Origin Shows Whatsoever! You kinda feel as an amateur reviewer that you need to spell out that you have no affinity with a comic book/TV/film franchise. For the venom and bile that gets spewn by fans of said franchises when filmic adaptations don't meet expectations - can get quite scary at times! The Green Hornet was released in 2011 and I remember how poorly it was received by the fans of the origin productions. Nothing new there in reality, Green Lantern, that was also released this same year, received the same treatment. So how does something like The Green Hornet stack up to someone who's just after a mindless couple of hours of high energy thrills and witty repartee? Is it funny? Is it packed with action? Is it showcasing some nifty set pieces, some nifty set design and some bonkers escapism? Well"
+    },
+    {
+      "rank": 95,
+      "movie_id": 539681,
+      "title": "DC League of Super-Pets",
+      "year": 2022,
+      "first_stage_rank": 78,
+      "score": -6.686162948608398,
+      "best_passage": "out. The turtle has a few quite witty lines of dialogue but the rest of it mixes cheese and sentiment in an almost cringe-making fashion. There are far too many characters and by the end it has a sort of chaotic \"Avengers Endgame\" (2019) scenario that was as devoid of jeopardy as it was dull and repetitive to watch. At times, indeed, it was almost as if DC wanted to make a film to remind us that not all super-heroes were developed by Marvel. Maybe I am just too old - but I struggled to stay the course with this."
+    },
+    {
+      "rank": 96,
+      "movie_id": 43347,
+      "title": "Love & Other Drugs",
+      "year": 2010,
+      "first_stage_rank": 14,
+      "score": -6.737004280090332,
+      "best_passage": "I am not sure if the choice to include this excessive nudity was made by the director or writing team, its frequency detracts from the intimacy of the characters' interactions and feels quite gratuitous. Overall, Love & Other Drugs is a solid romantic comedy that attempts to do something a little different, which I can definitely appreciate. Its exploration of illness and its effects on relationships adds a layer of depth and emotion that the typical rom-com formula usually lacks. Score: 70% 👍 Verdict: Good"
+    },
+    {
+      "rank": 97,
+      "movie_id": 59436,
+      "title": "Midnight in Paris",
+      "year": 2011,
+      "first_stage_rank": 46,
+      "score": -6.986366271972656,
+      "best_passage": "romantic lost in time. His wide-eyed, earnest disbelief is the audience's anchor into the fantasy. We believe his awe when meeting Cole Porter and his desperation to have his novel validated by Gertrude Stein. It's a performance filled with heart and vulnerability, making Gil a truly empathetic guide. ### Strengths and the Missing Points The film's greatest strength is its intoxicating atmosphere. Paris is filmed as a dreamscape, glowing in the day and shimmering with mystery at night. The parade of historical figures is not just a gimmick; it's a witty, lovingly rendered celebration of artistic genius, with Corey Stoll's hilariously blunt Ernest Hemingway and Adrien Brody's scene-stealing Salvador Dalí as particular highlights. So why an 8/10 and not a perfect score? For all its magic, the present day storyline, while intentionally grating to highlight Gil's alienation, can feel a bit one-note and cartoonish compared to the rich tapestry of"
+    },
+    {
+      "rank": 98,
+      "movie_id": 1011985,
+      "title": "Kung Fu Panda 4",
+      "year": 2024,
+      "first_stage_rank": 93,
+      "score": -7.0866827964782715,
+      "best_passage": "Out of nowhere, this fox character manifests! Out of nowhere, this panda character manifests! Out of nowhere, these villain characters manifest! We have got some top notch reviewers on this website, Souljaboytellem! Dialog writers need to remove certain words from their joke book, like \"method\", as in method acting. When I hear method acting, I think Jared Leto. Associating Jared Leto's \"method acting\" with your movie probably isn't a good thing. Method acting and Jared Leto occupied real estate rent free for the entirety of this movie. It didn't help that they couldn't stop themselves from thinking \"it's so nice, we'll say it twice\". The story is predictable, made worse by the spoon feeding. To add insult to injury, the back and forth between Po and Zhen up until the \"big stink\" is good enough to maybe throw you off if you haven't seen it a dozen times already or"
+    },
+    {
+      "rank": 99,
+      "movie_id": 449562,
+      "title": "The Hustle",
+      "year": 2019,
+      "first_stage_rank": 40,
+      "score": -7.090212821960449,
+      "best_passage": "A totally class-free remake of the var superior \"Bedtime Story\" (1964) that is both vulgar and crass. All it needed was a little bit of subtlety and it could have been quite a fun role-reversal caper; instead it is clumsy and cringe-makingly unsophisticated. No amount of glamorous location photography can make it any less so. I never leave the cinema half way through a film, but was sorely tempted with this nonsense."
+    },
+    {
+      "rank": 100,
+      "movie_id": 810,
+      "title": "Shrek the Third",
+      "year": 2007,
+      "first_stage_rank": 97,
+      "score": -7.615583419799805,
+      "best_passage": "our intrepid trio manage to thwart his cunning plan, find the missing prince and get back before \"Fiona\" has her baby? I actually quite enjoyed this rather derivative adventure, possibly because the annoying donkey takes much lesser a role as their search plays to many other fantasies, a bit of Arthurian myth and has plenty of action to keep it moving along for ninety minutes. It was always going to be more difficult to keep the character fresh after six years, and the writing here isn't quite as witty as we've seen before, but the underlying characters are still quite engaging and the hero/anti-hero storyline did rise a smile from time to time. Maybe Dreamworks ought to take the hint, though, and call it quits now?"
+    }
+  ]
+}

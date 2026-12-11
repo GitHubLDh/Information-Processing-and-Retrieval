@@ -1,0 +1,917 @@
+{
+  "system": "cross_encoder_rerank",
+  "run_id": "CE_B20",
+  "qid": "Q2",
+  "need": "Reviewers describe a romantic comedy as predictable and clichéd, yet some find it genuinely heartwarming.",
+  "source": "reviews",
+  "model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+  "rerank_depth": 20,
+  "passage_words": 150,
+  "passage_overlap": 30,
+  "first_stage": "setup_b",
+  "first_stage_ms": 38.059,
+  "rerank_ms": 3309.56,
+  "pairs_scored": 169,
+  "results": [
+    {
+      "rank": 1,
+      "movie_id": 930094,
+      "title": "Red, White & Royal Blue",
+      "year": 2023,
+      "first_stage_rank": 11,
+      "score": 4.248804569244385,
+      "best_passage": "There are three things necessary to make a gay romantic comedy work: It needs to involve a readily recognizable gay relationship, it needs an undeniable sense of romance and it has to be funny. However, this heavily diluted, glacially paced piece of insipid celluloid fluff has none of the above, and it truly escapes me how many critics and viewers have found this utterly bland exercise to be heartwarming, charming and involving. In telling the somewhat far-fetched story of an alleged romance between a British prince and the son of an American president who start out as comically exaggerated adversaries but end up supposedly finding true love with one another, writer-director Matthew López subjects his audiences to an unconvincing relationship wholly lacking in chemistry and stemming from an improbable courtship, much of which arises from a string of all-too-convenient, less-than-discreet engagements that are otherwise supposedly impossible to arrange and coordinate."
+    },
+    {
+      "rank": 2,
+      "movie_id": 10096,
+      "title": "13 Going on 30",
+      "year": 2004,
+      "first_stage_rank": 1,
+      "score": 3.479466199874878,
+      "best_passage": "hits from the 80s that add to the film's nostalgic feel. The costumes and production design are also impressive, transporting the audience back in time. One of the drawbacks of the movie is its predictability. The plot is formulaic, and the audience can see the ending coming from a mile away. However, this is a common issue in romantic comedies, and the strong performances and charming characters make up for this flaw. Overall, \"13 Going on 30\" is an enjoyable and heartwarming romantic comedy that captures the essence of the 80s and delivers a great performance by Jennifer Garner. Despite its predictable plot, the movie's strengths in acting, music, and production design make it a must-watch for fans of the genre. I rate it 6 out of 10. Written and Reviewed by RSOliveira"
+    },
+    {
+      "rank": 3,
+      "movie_id": 843527,
+      "title": "The Idea of You",
+      "year": 2024,
+      "first_stage_rank": 2,
+      "score": 2.2560389041900635,
+      "best_passage": "the standout performer in this film. She has a remarkable ability to elevate even the most formulaic scripts, bringing nuance and depth to her character. Her performance is both heartfelt and engaging, making her character's journey compelling to watch. While the film includes many of the genre's typical elements, such as predictable plot points and moments of cheesy dialogue, it manages to use these conventions to its advantage. The familiar beats of the romantic drama are present but are handled with a light touch that makes them enjoyable rather than tiresome. This film is a pleasant surprise. It might not break new ground in the romantic drama genre, but it offers a heartwarming story with strong performances. It's an enjoyable movie to watch with your significant other, providing a comforting mix of romance, humor, and genuine emotion. If you're looking for a feel-good film that touches on themes of love and self-discovery, this one is definitely worth a watch."
+    },
+    {
+      "rank": 4,
+      "movie_id": 455207,
+      "title": "Crazy Rich Asians",
+      "year": 2018,
+      "first_stage_rank": 3,
+      "score": 1.4362576007843018,
+      "best_passage": "Crazy Rich Asians expends its expensive mahjong skills to produce a hilarious heartfelt insight into a familial cultural clash. Romantic comedies. The amalgamation of two genres that exercise the very worst tendencies of Hollywood’s mechanical repetitions. Modern romcoms follow the same formulaic narrative structure and embed the same interpretive clichés. Y’know what I’m talking about. Boy and girl fall desperately in love, something/someone comes between them, they fight, break-up and embrace each other again, to the accompaniment of Coldplay or Ed Sheeran, when they realise that “they are the one”. All the same mundane clichés that fail to exert the writing capacity to take those mechanisms and overload them with ferocious energy. Well, Chu’s adaptation of the eponymous best-selling novel battles that. He consumes the cliché-ridden narrative structure of a romcom and transforms it into a cultural depiction of Asian traditions, juxtaposing the values of American immigrants, whilst still bashing"
+    },
+    {
+      "rank": 5,
+      "movie_id": 884605,
+      "title": "No Hard Feelings",
+      "year": 2023,
+      "first_stage_rank": 5,
+      "score": 1.2038601636886597,
+      "best_passage": "the major problem with the movie: everyone is trying so hard to turn it into a wacky, racy comedy that they miss the actual heart of the story. The relationship between Maddie and Percy is somewhat charming, and the way they grow individually while together is actually heartwarming. All of that is overshadowed by the lame attempts to make it a raunchy, sexy, adult comedy. In struggling to be both, it succeeds at neither. “No Hard Feelings” is best when it stops trying to be something it’s not."
+    },
+    {
+      "rank": 6,
+      "movie_id": 82693,
+      "title": "Silver Linings Playbook",
+      "year": 2012,
+      "first_stage_rank": 14,
+      "score": 1.1950767040252686,
+      "best_passage": "good or possibly bad? I think so. Although I really like the film in general, I feel that the ending was a little cliché, and that the solution found is a little too conventional for a film that seems to want to give us something different from most romantic comedies we are used to. I also thought that there are some characters that end up not getting enough attention (Julia Styles, John Ortiz, in a subplot that gets very sketchy and underdeveloped). But these are points that end up not detracting from the film's value, criticisms and minor repairs. On a technical level, I would like to positively highlight the excellence of the cinematography, with the film taking advantage of the good filming locations in the city of Philadelphia, and the editing, which makes the film pleasant, giving it the right pace. Good sets and costumes (in particular what is"
+    },
+    {
+      "rank": 7,
+      "movie_id": 10642,
+      "title": "Loser",
+      "year": 2000,
+      "first_stage_rank": 12,
+      "score": -0.23250937461853027,
+      "best_passage": "Jason Biggs and Mena Suvari in college in Lower Manhattan This is not a raunchy sex comedy like the “American Pie” flicks (thankfully), nor would I describe it as a romantic comedy, although there’s some of that; it’s really a college-oriented drama with some amusing touches, aka dramedy. Biggs is likable as the protagonist who’s coming-of-age as a young man whilst Suvari is, needless to say, winsome as the love interest. For anyone who condemns the movie for unpalatable elements, such as Dora foolishly sleeping with the charismatic professor (Greg Kinnear), it happens at every university. Let’s face it, most beautiful young women are taken advantage by some smooth-talking arrogant piece-of-sheet before (hopefully) learning their lesson. As for the three annoying frat boys who like to put roofies in the drinks of coeds (Zak Orth, Thomas Sadoski and Jimmi Simpson), these types exist in real life. They’re just slightly exaggerated"
+    },
+    {
+      "rank": 8,
+      "movie_id": 1064213,
+      "title": "Anora",
+      "year": 2024,
+      "first_stage_rank": 17,
+      "score": -0.3158622682094574,
+      "best_passage": "wonderfully inventive material here, but it only hits the mark about half the time. What’s more, much of the story (especially in the film’s first half) is predictable, almost clichéd, with some bits dragging on needlessly long. Indeed, I’m somewhat mystified as to what all the critical fuss is about, something perhaps best evidenced by the picture’s capture of the Palme d’Or at this year’s Cannes Film Festival, the event’s highest honor. I readily admit to being a fan of Baker’s work, having immensely enjoyed his previous efforts “Red Rocket” (2021), “The Florida Project” (2017) and “Tangerine” (2015). But I’m genuinely at a loss to understand the level of praise that’s been lavished on this release. It’s a capable film in a number of respects, but the filmmaker clearly has done better, and those prior offerings make better viewing options in my opinion. Don’t fall for all the hype here,"
+    },
+    {
+      "rank": 9,
+      "movie_id": 549053,
+      "title": "Last Christmas",
+      "year": 2019,
+      "first_stage_rank": 19,
+      "score": -0.48238876461982727,
+      "best_passage": "If you enjoy reading my Spoiler-Free reviews, please follow my blog @ https://www.msbreviews.com I'm not the biggest fan of straight-up romantic comedies (rom-coms). I don't think I absolutely love a film from this genre, and if I do, it probably doesn't solely belong to the rom-com's list (they could also be musicals, dramas, etc). Most of the times, I appreciate them enough to feel fulfilled. Very rarely, I feel totally disappointed or with a hate feeling towards one. Paul Feig delivered a couple of great comedies during his career (Bridesmaids, Spy), and the underrated/overlooked A Simple Favor, which I enjoyed very much. With Emma Thompson (Adelia) as both supporting actress and screenwriter, Emilia Clarke and Henry Golding as protagonists, Last Christmas grew on me in the week of its premiere, making me genuinely excited for its session. This Christmas' movie sort of falls in the middle. I don't exactly \"like\""
+    },
+    {
+      "rank": 10,
+      "movie_id": 987686,
+      "title": "A Family Affair",
+      "year": 2024,
+      "first_stage_rank": 4,
+      "score": -0.926185667514801,
+      "best_passage": "cringe-worthy, moments that are heartwarming, and moments that are just plain cheesy. But overall, the film manages to strike a balance that makes it worth watching. It may not be a masterpiece, and it's unlikely to become a favorite that you'll revisit often, but if you're looking for something to pass the time, \"Family Love\" is worth a watch. It's not as bad as some may think, especially if you're a fan of romantic movies."
+    },
+    {
+      "rank": 11,
+      "movie_id": 521007,
+      "title": "Superintelligence",
+      "year": 2020,
+      "first_stage_rank": 9,
+      "score": -1.0391205549240112,
+      "best_passage": "This was a fun movie to watch, which was, as far as I can see, all it promised to be. It didn’t try to squeeze into the canon of sophisticated sci-fi, though some reviews I read on another site seemed to suggest it was trying to do just that. This is basically a romantic comedy with a satirical look at our dependence upon technology thrown in, which I suspect hit too close to home for some people. I appreciated that film rarity, a woman who is not razor thin being a romantic lead, with a bonus of not even having her mention her weight once. Larger men are often romantic leads, but women, not so much. The more I see Melissa McCarthy the more I appreciate some subtleties of acting rather than just the comedic stuff. She has a good rapport with her co-star, and of course with the voice"
+    },
+    {
+      "rank": 12,
+      "movie_id": 758009,
+      "title": "Shotgun Wedding",
+      "year": 2022,
+      "first_stage_rank": 6,
+      "score": -1.0656652450561523,
+      "best_passage": "Shotgun Wedding was a bit of a surprise. The story is very generic, with a movie being released last year with a very similar overarching theme, but the dialogue and characters really save it. There are plenty of genuinely funny moments in the film that had me and my fiancé cracking up. Jennifer Lopez shines and Josh Duhamel is great, their chemistry was superb together. I did find some of the scenarios to be completely unbelievable, but that is part of the fun in these romantic comedy action movies. Overall, don’t expect anything grand, but if the audience is able to turn their mind off there is plenty of fun to be had with this film. Score: 54% Verdict: Average"
+    },
+    {
+      "rank": 13,
+      "movie_id": 9602,
+      "title": "Coming to America",
+      "year": 1988,
+      "first_stage_rank": 15,
+      "score": -1.9546771049499512,
+      "best_passage": "Coming to America is a classic 80's comedy with excellent performances by Eddie Murphy and Arsenio Hall. The film's humor holds up well over time, and the duo's ability to portray a variety of different characters is impressive. While some aspects of the film may be dated, it remains a hilarious and heartwarming story about love and acceptance. Overall, Coming to America is a timeless classic and one of the greatest comedies of the 80’s. I would highly recommend it to anyone looking for a good laugh."
+    },
+    {
+      "rank": 14,
+      "movie_id": 843543,
+      "title": "Meet Cute",
+      "year": 2022,
+      "first_stage_rank": 8,
+      "score": -1.9681657552719116,
+      "best_passage": "Really never thought I would rate these type of movies with seriously high scores (let along I watched it on the plane where I can’t hear s**t). But, I think I have just experienced the exact cheesy but so deeply emotionally authentic love as described by this sci-fi ish cliche plotline. But it really is possible, to find someone that you can talk anything to, and feel the magic and fall in love every (date) night regardless of how exciting, romantic, awkward, “boring”, or just strange a date could be, I actually resonated with this movie that I kept getting accepted and then slightly pushed away because how intensive the love chemicals can build up. It becomes addictive, and borderline unhealthy, and definitely can be scary for the other party. Luckily for me, I did not require a stupid time machine to relive this experience over and over again to"
+    },
+    {
+      "rank": 15,
+      "movie_id": 137,
+      "title": "Groundhog Day",
+      "year": 1993,
+      "first_stage_rank": 13,
+      "score": -2.112948417663574,
+      "best_passage": "‬⁩‬⁩Groundhog Day is one of those movies that never really gets old, no matter how many times you watch it. The premise is simple yet brilliant, a man finds himself reliving the same day over and over, but what makes it so engaging is how well the story unfolds. The pacing is solid, with a decent start that smoothly transitions into the second act, keeping things interesting without dragging. The buildup leads to a heartwarming and satisfying climax that feels well-earned rather than forced. Bill Murray absolutely owns this role, delivering a performance that perfectly balances sarcasm, frustration, and subtle character growth. His comedic timing is spot-on, making the humor feel natural rather than overacted. Andie MacDowell is a great counterpart, bringing warmth and sincerity to the screen, while the supporting cast adds to the charm without feeling like background noise. The script is sharp, filled with witty dialogue and"
+    },
+    {
+      "rank": 16,
+      "movie_id": 956842,
+      "title": "Fly Me to the Moon",
+      "year": 2024,
+      "first_stage_rank": 7,
+      "score": -2.2337327003479004,
+      "best_passage": "detract from the main story, making the entire film feel far too long. Certain scenes drag on and on, especially when relying on clichés, predictable plot points, and tired tropes that fail to fully capitalize on the unique setting and wealth of historical context. So much more could’ve been done with this material in a much better way. Although it provides some decent lighthearted entertainment, “Fly Me to the Moon” plays it so safe that it definitely falls short of its potential. It’s overstuffed and bland to a fault, struggling so mightily to be a crowd pleaser that it squanders most of the charm and authenticity that could have made it something truly special. By: Louisa Moore / SCREEN ZEALOTS"
+    },
+    {
+      "rank": 17,
+      "movie_id": 11529,
+      "title": "Sweet Home Alabama",
+      "year": 2002,
+      "first_stage_rank": 16,
+      "score": -2.4573590755462646,
+      "best_passage": "Sweet Home Alabama's country charm gives a fun and lovable film some good flavor. Sweet Home Alabama doesn't necessarily revolutionize the romantic comedy genre, but it takes a fairly typical rom-com formula and sprinkles some southern charm and genuinely endearing characters resulting in a sweet and well-done film. It could just be the southerner in me, but watching Sweet Home Alabama feels a little like home. The small Alabama town with its historic buildings, tiny local bar, tight-knit community, lakes, and southern drawls remind me of how I grew up, which gives the movie some country flavor and a nostalgic vibe. There are some great funny moments, and watching the main characters develop throughout the film is pretty rewarding when it all comes together at the end. Sweet Home Alabama's tone and plot feel like a return to simpler times and a retreat from the chaos of everyday stress to"
+    },
+    {
+      "rank": 18,
+      "movie_id": 114,
+      "title": "Pretty Woman",
+      "year": 1990,
+      "first_stage_rank": 10,
+      "score": -2.502039909362793,
+      "best_passage": "a fun movie that would entertain me. Nor did I expect to see a gritty drama when I sat down to watch this. In fact, I kind of feel the people that are complaining about the unrealistic depiction of prostitution had an insanely unrealistic expectation of the movie. You can't really make a gritty drama that accurate depicts prostitution...and still have a romantic comedy can you? They aren't compatible are they? Why are people complaining about that? It's like they wanted a completely different movie. it advertises itself as a romantic comedy, it delivers as a romantic comedy...why did people want it to be something it never even tried to pretend it was? I don't get it, the film was entertaining, watch it for what it advertises itself to be."
+    },
+    {
+      "rank": 19,
+      "movie_id": 114150,
+      "title": "Pitch Perfect",
+      "year": 2012,
+      "first_stage_rank": 18,
+      "score": -2.962794065475464,
+      "best_passage": "Truly a cultural staple in queer jukebox comedy cinema. Gratuitously cringe like only a cast of millenials in the early 2010s could endure making a film. It's a movie of its time, for better and for worse. Hate to love her and love to hate her, Beca Mitchell, you will always be that girl. Every man but Luke was hysterical in its clinical sense. People love Jesse, I genuinely could not be less endeared to him and the romantic storyline felt incredibly forced (<-- Bechloe supremacist). Dr Mitchell reminds me too much of the dad from American Dreams (whom I cannot stand). The true emotional, moving arc is always the Bellas' journey. My Barden Bellas, you made history."
+    },
+    {
+      "rank": 20,
+      "movie_id": 330483,
+      "title": "The Choice",
+      "year": 2016,
+      "first_stage_rank": 20,
+      "score": -5.211847305297852,
+      "best_passage": "'The Notbeook' author. It is his another signature romance tale, but somewhat different from all his books those made into the films. I did not come here to write bad about it, but I could not find any good stuffs about it to give some credits. Maybe the location was great and music. The fun part is, I did not know anything about it, so when I decided to watch, I saw the poster and assumed it was a lesbian theme. Funny, but disappointed after realising the mistake. Still, some of the dialogues were below par, not romantic when those were delivered and then there're some silly scenes like the dog finding the lost object, including its following event. Those things make it more a supernatural film than actual world romance. The film is for a selected audience, I'm sure the film will find its audience today, tomorrow or even"
+    },
+    {
+      "rank": 21,
+      "movie_id": 38317,
+      "title": "Zookeeper",
+      "year": 2011,
+      "first_stage_rank": 21,
+      "score": -6.211847305297852,
+      "best_passage": null
+    },
+    {
+      "rank": 22,
+      "movie_id": 17130,
+      "title": "Crossroads",
+      "year": 2002,
+      "first_stage_rank": 22,
+      "score": -7.211847305297852,
+      "best_passage": null
+    },
+    {
+      "rank": 23,
+      "movie_id": 122906,
+      "title": "About Time",
+      "year": 2013,
+      "first_stage_rank": 23,
+      "score": -8.211847305297852,
+      "best_passage": null
+    },
+    {
+      "rank": 24,
+      "movie_id": 256591,
+      "title": "Focus",
+      "year": 2015,
+      "first_stage_rank": 24,
+      "score": -9.211847305297852,
+      "best_passage": null
+    },
+    {
+      "rank": 25,
+      "movie_id": 1242011,
+      "title": "Together",
+      "year": 2025,
+      "first_stage_rank": 25,
+      "score": -10.211847305297852,
+      "best_passage": null
+    },
+    {
+      "rank": 26,
+      "movie_id": 556678,
+      "title": "Emma.",
+      "year": 2020,
+      "first_stage_rank": 26,
+      "score": -11.211847305297852,
+      "best_passage": null
+    },
+    {
+      "rank": 27,
+      "movie_id": 1032472,
+      "title": "Touch",
+      "year": 2024,
+      "first_stage_rank": 27,
+      "score": -12.211847305297852,
+      "best_passage": null
+    },
+    {
+      "rank": 28,
+      "movie_id": 459992,
+      "title": "Long Shot",
+      "year": 2019,
+      "first_stage_rank": 28,
+      "score": -13.211847305297852,
+      "best_passage": null
+    },
+    {
+      "rank": 29,
+      "movie_id": 868759,
+      "title": "Ghosted",
+      "year": 2023,
+      "first_stage_rank": 29,
+      "score": -14.211847305297852,
+      "best_passage": null
+    },
+    {
+      "rank": 30,
+      "movie_id": 34016,
+      "title": "She's Out of My League",
+      "year": 2010,
+      "first_stage_rank": 30,
+      "score": -15.211847305297852,
+      "best_passage": null
+    },
+    {
+      "rank": 31,
+      "movie_id": 9390,
+      "title": "Jerry Maguire",
+      "year": 1996,
+      "first_stage_rank": 31,
+      "score": -16.21184730529785,
+      "best_passage": null
+    },
+    {
+      "rank": 32,
+      "movie_id": 82654,
+      "title": "Warm Bodies",
+      "year": 2013,
+      "first_stage_rank": 32,
+      "score": -17.21184730529785,
+      "best_passage": null
+    },
+    {
+      "rank": 33,
+      "movie_id": 615665,
+      "title": "Holidate",
+      "year": 2020,
+      "first_stage_rank": 33,
+      "score": -18.21184730529785,
+      "best_passage": null
+    },
+    {
+      "rank": 34,
+      "movie_id": 152601,
+      "title": "Her",
+      "year": 2013,
+      "first_stage_rank": 34,
+      "score": -19.21184730529785,
+      "best_passage": null
+    },
+    {
+      "rank": 35,
+      "movie_id": 804,
+      "title": "Roman Holiday",
+      "year": 1953,
+      "first_stage_rank": 35,
+      "score": -20.21184730529785,
+      "best_passage": null
+    },
+    {
+      "rank": 36,
+      "movie_id": 1597,
+      "title": "Meet the Parents",
+      "year": 2000,
+      "first_stage_rank": 36,
+      "score": -21.21184730529785,
+      "best_passage": null
+    },
+    {
+      "rank": 37,
+      "movie_id": 331482,
+      "title": "Little Women",
+      "year": 2019,
+      "first_stage_rank": 37,
+      "score": -22.21184730529785,
+      "best_passage": null
+    },
+    {
+      "rank": 38,
+      "movie_id": 72570,
+      "title": "The Vow",
+      "year": 2012,
+      "first_stage_rank": 38,
+      "score": -23.21184730529785,
+      "best_passage": null
+    },
+    {
+      "rank": 39,
+      "movie_id": 412209,
+      "title": "Tramps",
+      "year": 2016,
+      "first_stage_rank": 39,
+      "score": -24.21184730529785,
+      "best_passage": null
+    },
+    {
+      "rank": 40,
+      "movie_id": 858,
+      "title": "Sleepless in Seattle",
+      "year": 1993,
+      "first_stage_rank": 40,
+      "score": -25.21184730529785,
+      "best_passage": null
+    },
+    {
+      "rank": 41,
+      "movie_id": 16996,
+      "title": "17 Again",
+      "year": 2009,
+      "first_stage_rank": 41,
+      "score": -26.21184730529785,
+      "best_passage": null
+    },
+    {
+      "rank": 42,
+      "movie_id": 271718,
+      "title": "Trainwreck",
+      "year": 2015,
+      "first_stage_rank": 42,
+      "score": -27.21184730529785,
+      "best_passage": null
+    },
+    {
+      "rank": 43,
+      "movie_id": 164,
+      "title": "Breakfast at Tiffany's",
+      "year": 1961,
+      "first_stage_rank": 43,
+      "score": -28.21184730529785,
+      "best_passage": null
+    },
+    {
+      "rank": 44,
+      "movie_id": 776503,
+      "title": "CODA",
+      "year": 2021,
+      "first_stage_rank": 44,
+      "score": -29.21184730529785,
+      "best_passage": null
+    },
+    {
+      "rank": 45,
+      "movie_id": 1824,
+      "title": "50 First Dates",
+      "year": 2004,
+      "first_stage_rank": 45,
+      "score": -30.21184730529785,
+      "best_passage": null
+    },
+    {
+      "rank": 46,
+      "movie_id": 2898,
+      "title": "As Good as It Gets",
+      "year": 1997,
+      "first_stage_rank": 46,
+      "score": -31.21184730529785,
+      "best_passage": null
+    },
+    {
+      "rank": 47,
+      "movie_id": 587792,
+      "title": "Palm Springs",
+      "year": 2020,
+      "first_stage_rank": 47,
+      "score": -32.21184730529785,
+      "best_passage": null
+    },
+    {
+      "rank": 48,
+      "movie_id": 41630,
+      "title": "No Strings Attached",
+      "year": 2011,
+      "first_stage_rank": 48,
+      "score": -33.21184730529785,
+      "best_passage": null
+    },
+    {
+      "rank": 49,
+      "movie_id": 1136867,
+      "title": "Materialists",
+      "year": 2025,
+      "first_stage_rank": 49,
+      "score": -34.21184730529785,
+      "best_passage": null
+    },
+    {
+      "rank": 50,
+      "movie_id": 6620,
+      "title": "Sabrina",
+      "year": 1954,
+      "first_stage_rank": 50,
+      "score": -35.21184730529785,
+      "best_passage": null
+    },
+    {
+      "rank": 51,
+      "movie_id": 11013,
+      "title": "Secretary",
+      "year": 2002,
+      "first_stage_rank": 51,
+      "score": -36.21184730529785,
+      "best_passage": null
+    },
+    {
+      "rank": 52,
+      "movie_id": 200727,
+      "title": "Love, Rosie",
+      "year": 2014,
+      "first_stage_rank": 52,
+      "score": -37.21184730529785,
+      "best_passage": null
+    },
+    {
+      "rank": 53,
+      "movie_id": 251,
+      "title": "Ghost",
+      "year": 1990,
+      "first_stage_rank": 53,
+      "score": -38.21184730529785,
+      "best_passage": null
+    },
+    {
+      "rank": 54,
+      "movie_id": 59436,
+      "title": "Midnight in Paris",
+      "year": 2011,
+      "first_stage_rank": 54,
+      "score": -39.21184730529785,
+      "best_passage": null
+    },
+    {
+      "rank": 55,
+      "movie_id": 381,
+      "title": "To Catch a Thief",
+      "year": 1955,
+      "first_stage_rank": 55,
+      "score": -40.21184730529785,
+      "best_passage": null
+    },
+    {
+      "rank": 56,
+      "movie_id": 378064,
+      "title": "A Silent Voice: The Movie",
+      "year": 2016,
+      "first_stage_rank": 56,
+      "score": -41.21184730529785,
+      "best_passage": null
+    },
+    {
+      "rank": 57,
+      "movie_id": 18240,
+      "title": "The Proposal",
+      "year": 2009,
+      "first_stage_rank": 57,
+      "score": -42.21184730529785,
+      "best_passage": null
+    },
+    {
+      "rank": 58,
+      "movie_id": 1100099,
+      "title": "We Live in Time",
+      "year": 2024,
+      "first_stage_rank": 58,
+      "score": -43.21184730529785,
+      "best_passage": null
+    },
+    {
+      "rank": 59,
+      "movie_id": 676,
+      "title": "Pearl Harbor",
+      "year": 2001,
+      "first_stage_rank": 59,
+      "score": -44.21184730529785,
+      "best_passage": null
+    },
+    {
+      "rank": 60,
+      "movie_id": 43347,
+      "title": "Love & Other Drugs",
+      "year": 2010,
+      "first_stage_rank": 60,
+      "score": -45.21184730529785,
+      "best_passage": null
+    },
+    {
+      "rank": 61,
+      "movie_id": 6972,
+      "title": "Australia",
+      "year": 2008,
+      "first_stage_rank": 61,
+      "score": -46.21184730529785,
+      "best_passage": null
+    },
+    {
+      "rank": 62,
+      "movie_id": 6068,
+      "title": "Six Days Seven Nights",
+      "year": 1998,
+      "first_stage_rank": 62,
+      "score": -47.21184730529785,
+      "best_passage": null
+    },
+    {
+      "rank": 63,
+      "movie_id": 1302916,
+      "title": "Heart Eyes",
+      "year": 2025,
+      "first_stage_rank": 63,
+      "score": -48.21184730529785,
+      "best_passage": null
+    },
+    {
+      "rank": 64,
+      "movie_id": 994108,
+      "title": "All of Us Strangers",
+      "year": 2023,
+      "first_stage_rank": 64,
+      "score": -49.21184730529785,
+      "best_passage": null
+    },
+    {
+      "rank": 65,
+      "movie_id": 55721,
+      "title": "Bridesmaids",
+      "year": 2011,
+      "first_stage_rank": 65,
+      "score": -50.21184730529785,
+      "best_passage": null
+    },
+    {
+      "rank": 66,
+      "movie_id": 1010581,
+      "title": "My Fault",
+      "year": 2023,
+      "first_stage_rank": 66,
+      "score": -51.21184730529785,
+      "best_passage": null
+    },
+    {
+      "rank": 67,
+      "movie_id": 9304,
+      "title": "Multiplicity",
+      "year": 1996,
+      "first_stage_rank": 67,
+      "score": -52.21184730529785,
+      "best_passage": null
+    },
+    {
+      "rank": 68,
+      "movie_id": 1259102,
+      "title": "Eternity",
+      "year": 2025,
+      "first_stage_rank": 68,
+      "score": -53.21184730529785,
+      "best_passage": null
+    },
+    {
+      "rank": 69,
+      "movie_id": 293863,
+      "title": "The Age of Adaline",
+      "year": 2015,
+      "first_stage_rank": 69,
+      "score": -54.21184730529785,
+      "best_passage": null
+    },
+    {
+      "rank": 70,
+      "movie_id": 550205,
+      "title": "Wish Dragon",
+      "year": 2021,
+      "first_stage_rank": 70,
+      "score": -55.21184730529785,
+      "best_passage": null
+    },
+    {
+      "rank": 71,
+      "movie_id": 372058,
+      "title": "Your Name.",
+      "year": 2016,
+      "first_stage_rank": 71,
+      "score": -56.21184730529785,
+      "best_passage": null
+    },
+    {
+      "rank": 72,
+      "movie_id": 313369,
+      "title": "La La Land",
+      "year": 2016,
+      "first_stage_rank": 72,
+      "score": -57.21184730529785,
+      "best_passage": null
+    },
+    {
+      "rank": 73,
+      "movie_id": 222935,
+      "title": "The Fault in Our Stars",
+      "year": 2014,
+      "first_stage_rank": 73,
+      "score": -58.21184730529785,
+      "best_passage": null
+    },
+    {
+      "rank": 74,
+      "movie_id": 974635,
+      "title": "Hit Man",
+      "year": 2024,
+      "first_stage_rank": 74,
+      "score": -59.21184730529785,
+      "best_passage": null
+    },
+    {
+      "rank": 75,
+      "movie_id": 25704,
+      "title": "Post Grad",
+      "year": 2009,
+      "first_stage_rank": 75,
+      "score": -60.21184730529785,
+      "best_passage": null
+    },
+    {
+      "rank": 76,
+      "movie_id": 1018754,
+      "title": "Shortcomings",
+      "year": 2023,
+      "first_stage_rank": 76,
+      "score": -61.21184730529785,
+      "best_passage": null
+    },
+    {
+      "rank": 77,
+      "movie_id": 9326,
+      "title": "Romancing the Stone",
+      "year": 1984,
+      "first_stage_rank": 77,
+      "score": -62.21184730529785,
+      "best_passage": null
+    },
+    {
+      "rank": 78,
+      "movie_id": 639,
+      "title": "When Harry Met Sally...",
+      "year": 1989,
+      "first_stage_rank": 78,
+      "score": -63.21184730529785,
+      "best_passage": null
+    },
+    {
+      "rank": 79,
+      "movie_id": 858024,
+      "title": "Hamnet",
+      "year": 2025,
+      "first_stage_rank": 79,
+      "score": -64.21184730529785,
+      "best_passage": null
+    },
+    {
+      "rank": 80,
+      "movie_id": 718032,
+      "title": "Licorice Pizza",
+      "year": 2021,
+      "first_stage_rank": 80,
+      "score": -65.21184730529785,
+      "best_passage": null
+    },
+    {
+      "rank": 81,
+      "movie_id": 20943,
+      "title": "The Ugly Truth",
+      "year": 2009,
+      "first_stage_rank": 81,
+      "score": -66.21184730529785,
+      "best_passage": null
+    },
+    {
+      "rank": 82,
+      "movie_id": 12405,
+      "title": "Slumdog Millionaire",
+      "year": 2008,
+      "first_stage_rank": 82,
+      "score": -67.21184730529785,
+      "best_passage": null
+    },
+    {
+      "rank": 83,
+      "movie_id": 515248,
+      "title": "Someone Great",
+      "year": 2019,
+      "first_stage_rank": 83,
+      "score": -68.21184730529785,
+      "best_passage": null
+    },
+    {
+      "rank": 84,
+      "movie_id": 1068452,
+      "title": "Hi Nanna",
+      "year": 2023,
+      "first_stage_rank": 84,
+      "score": -69.21184730529785,
+      "best_passage": null
+    },
+    {
+      "rank": 85,
+      "movie_id": 688,
+      "title": "The Bridges of Madison County",
+      "year": 1995,
+      "first_stage_rank": 85,
+      "score": -70.21184730529785,
+      "best_passage": null
+    },
+    {
+      "rank": 86,
+      "movie_id": 812,
+      "title": "Aladdin",
+      "year": 1992,
+      "first_stage_rank": 86,
+      "score": -71.21184730529785,
+      "best_passage": null
+    },
+    {
+      "rank": 87,
+      "movie_id": 243,
+      "title": "High Fidelity",
+      "year": 2000,
+      "first_stage_rank": 87,
+      "score": -72.21184730529785,
+      "best_passage": null
+    },
+    {
+      "rank": 88,
+      "movie_id": 6282,
+      "title": "Coyote Ugly",
+      "year": 2000,
+      "first_stage_rank": 88,
+      "score": -73.21184730529785,
+      "best_passage": null
+    },
+    {
+      "rank": 89,
+      "movie_id": 818647,
+      "title": "Through My Window",
+      "year": 2022,
+      "first_stage_rank": 89,
+      "score": -74.21184730529785,
+      "best_passage": null
+    },
+    {
+      "rank": 90,
+      "movie_id": 9833,
+      "title": "The Phantom of the Opera",
+      "year": 2004,
+      "first_stage_rank": 90,
+      "score": -75.21184730529785,
+      "best_passage": null
+    },
+    {
+      "rank": 91,
+      "movie_id": 8856,
+      "title": "The Karate Kid Part II",
+      "year": 1986,
+      "first_stage_rank": 91,
+      "score": -76.21184730529785,
+      "best_passage": null
+    },
+    {
+      "rank": 92,
+      "movie_id": 1241921,
+      "title": "A Big Bold Beautiful Journey",
+      "year": 2025,
+      "first_stage_rank": 92,
+      "score": -77.21184730529785,
+      "best_passage": null
+    },
+    {
+      "rank": 93,
+      "movie_id": 20006,
+      "title": "Pink Cadillac",
+      "year": 1989,
+      "first_stage_rank": 93,
+      "score": -78.21184730529785,
+      "best_passage": null
+    },
+    {
+      "rank": 94,
+      "movie_id": 24481,
+      "title": "Born Yesterday",
+      "year": 1950,
+      "first_stage_rank": 94,
+      "score": -79.21184730529785,
+      "best_passage": null
+    },
+    {
+      "rank": 95,
+      "movie_id": 634,
+      "title": "Bridget Jones's Diary",
+      "year": 2001,
+      "first_stage_rank": 95,
+      "score": -80.21184730529785,
+      "best_passage": null
+    },
+    {
+      "rank": 96,
+      "movie_id": 800939,
+      "title": "Ticket to Paradise",
+      "year": 2022,
+      "first_stage_rank": 96,
+      "score": -81.21184730529785,
+      "best_passage": null
+    },
+    {
+      "rank": 97,
+      "movie_id": 153,
+      "title": "Lost in Translation",
+      "year": 2003,
+      "first_stage_rank": 97,
+      "score": -82.21184730529785,
+      "best_passage": null
+    },
+    {
+      "rank": 98,
+      "movie_id": 254320,
+      "title": "The Lobster",
+      "year": 2015,
+      "first_stage_rank": 98,
+      "score": -83.21184730529785,
+      "best_passage": null
+    },
+    {
+      "rank": 99,
+      "movie_id": 9603,
+      "title": "Clueless",
+      "year": 1995,
+      "first_stage_rank": 99,
+      "score": -84.21184730529785,
+      "best_passage": null
+    },
+    {
+      "rank": 100,
+      "movie_id": 468224,
+      "title": "Tolkien",
+      "year": 2019,
+      "first_stage_rank": 100,
+      "score": -85.21184730529785,
+      "best_passage": null
+    }
+  ]
+}

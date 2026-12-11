@@ -1,0 +1,395 @@
+{
+  "system": "cross_encoder_rerank",
+  "run_id": "CE_B20",
+  "qid": "Q5",
+  "need": "Robert De Niro stars in a film about the loyalties and conflicts within an Italian-American Mafia family.",
+  "source": "story",
+  "model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+  "rerank_depth": 20,
+  "passage_words": 150,
+  "passage_overlap": 30,
+  "first_stage": "setup_b",
+  "first_stage_ms": 44.615,
+  "rerank_ms": 2789.353,
+  "pairs_scored": 130,
+  "results": [
+    {
+      "rank": 1,
+      "movie_id": 398978,
+      "title": "The Irishman",
+      "year": 2019,
+      "first_stage_rank": 4,
+      "score": -2.4994115829467773,
+      "best_passage": "In a nursing home , elderly Irish American World War II veteran Frank Sheeran narrates his time as a hitman for the Italian-American Mafia . In 1950s Philadelphia , Sheeran works as a union delivery truck driver, where he starts selling some of the meat shipments to a local Philadelphia Italian American gangster known as \"Skinny Razor,\" a member of the Philadelphia crime family headed by Angelo Bruno . After the delivery company accuses Sheeran of theft, union lawyer Bill Bufalino gets the case dismissed when Sheeran refuses to name his customers to the judge. Bill introduces Sheeran to his cousin Russell Bufalino , head of his namesake crime family in Northeastern Pennsylvania. Sheeran begins to carry out jobs for him, as well as members of the South Philadelphia underworld, including \"painting houses,\" a euphemism for contract killing. Sheeran is soon introduced to Jimmy Hoffa , head of the International"
+    },
+    {
+      "rank": 2,
+      "movie_id": 977294,
+      "title": "Tin Soldier",
+      "year": 2025,
+      "first_stage_rank": 2,
+      "score": -3.086977243423462,
+      "best_passage": "Tin Soldier is an action-thriller film about a former soldier who infiltrates a dangerous cult led by a charismatic leader (Foxx) to rescue his wife and confront his past. The film follows Eastwood’s character, Nash Cavanaugh, as he teams up with military operative (De Niro) to take down the cult known as “The Bokushi”, which preys on army veterans."
+    },
+    {
+      "rank": 3,
+      "movie_id": 1607,
+      "title": "A Bronx Tale",
+      "year": 1993,
+      "first_stage_rank": 8,
+      "score": -3.3470966815948486,
+      "best_passage": "In 1960, nine-year-old Calogero lives in Belmont , a working-class Italian-American neighborhood in the Bronx with his father Lorenzo, a Surface Transit (later MTA ) bus driver, and his mother Rosina. Calogero becomes enamored of the Mafia presence in his neighborhood, led by local boss Sonny. One day, Calogero witnesses Sonny shoot and kill a man who was assaulting his friend. Calogero keeps quiet when questioned by police detectives. Sonny's men offer Lorenzo a better-paying job, but preferring a law-abiding life, he politely declines. Sonny befriends Calogero and nicknames him \"C.\" Calogero earns tips working in Sonny's bar and throwing dice , but is admonished by Lorenzo when he discovers the cash that his son has earned. Lorenzo returns the money to Sonny and warns him to keep away from Calogero. Eight years later, 17-year-old Calogero has been visiting Sonny regularly without his father's knowledge. Calogero is part of a"
+    },
+    {
+      "rank": 4,
+      "movie_id": 769,
+      "title": "GoodFellas",
+      "year": 1990,
+      "first_stage_rank": 3,
+      "score": -3.5870299339294434,
+      "best_passage": "In 1955, teenager Henry Hill becomes enamored by the criminal life and Mafia presence in East New York , a working class Italian American neighborhood in Brooklyn , New York City . He begins working for local caporegime Paulie Cicero and his associates Jimmy Conway, an Irish American truck hijacker and gangster, and Tommy DeVito, a fellow juvenile delinquent predisposed to violence. Henry begins as a fence for Jimmy, gradually working his way up to more serious crimes. In 1965, Henry starts dating Karen Friedman , a Jewish American woman who is initially confused by Henry's criminal activities. She is soon seduced by Henry's glamorous lifestyle and marries him despite the disapproval of her parents. Henry, Tommy, and Jimmy manage to excel in carjacking and stealing cargo trucks from JFK Airport , and eventually, they commit the Air France robbery in 1967. On June 11, 1970, Billy Batts , a"
+    },
+    {
+      "rank": 5,
+      "movie_id": 112205,
+      "title": "The Family",
+      "year": 2013,
+      "first_stage_rank": 1,
+      "score": -4.633399963378906,
+      "best_passage": "the fertilizer pump causing his brown water. The screening takes a turn when, instead of Some Came Running , which is the scheduled film, they watch Goodfellas instead. Throughout the film, Giovanni expresses a desire to talk about his life as a mobster. The debate after the film prompts him to tell his story to the audience. Feeling the cover has been compromised, Stansfield gives the order to relocate the family again. Meanwhile, the school detects Warren's activities so that he decides to leave town with a fake passport to establish his own Mafia family in Paris, afraid that the FBI will drop the family's protection. At the train station, he sees seven hitmen arrive and head for town. He returns home to warn his family. Henri breaks up with Belle, which causes her to contemplate suicide, but she stops when she sees the hitmen enter the police station and"
+    },
+    {
+      "rank": 6,
+      "movie_id": 240,
+      "title": "The Godfather Part II",
+      "year": 1974,
+      "first_stage_rank": 6,
+      "score": -5.131563663482666,
+      "best_passage": "Vito In 1901, nine-year-old Vito Andolini escapes from Corleone , Sicily , in the Kingdom of Italy to New York City after mafia chieftain Don Ciccio kills the rest of his family. An immigration officer accidentally registers him as Vito Corleone. By 1917 Vito is married in Little Italy and has an infant son, Sonny . Black Hand extortionist Don Fanucci preys on the neighborhood, costing Vito his grocery store job. He begins stealing for a living with his neighbor Peter Clemenza and has three more children: Fredo , Michael , and Connie . Vito, Clemenza and Salvatore Tessio sell stolen dresses door-to-door. Fanucci demands payoffs of $200 each from Vito and his partners. Vito doubts Fanucci's muscle and decides to offer less. He meets Fanucci and offers $100, which Fanucci grudgingly accepts. Emboldened, Vito tracks Fanucci back to his apartment and shoots and kills him. Vito's reputation spreads, and"
+    },
+    {
+      "rank": 7,
+      "movie_id": 819,
+      "title": "Sleepers",
+      "year": 1996,
+      "first_stage_rank": 20,
+      "score": -6.853667259216309,
+      "best_passage": "Two gangsters seek revenge on the state jail worker who during their stay at a youth prison sexually abused them. A sensational court hearing takes place to charge him for the crimes."
+    },
+    {
+      "rank": 8,
+      "movie_id": 524,
+      "title": "Casino",
+      "year": 1995,
+      "first_stage_rank": 5,
+      "score": -7.625784397125244,
+      "best_passage": "In Las Vegas, two best friends--a casino executive and a Mafia enforcer--compete for a gambling empire and a fast-living, fast-loving socialite."
+    },
+    {
+      "rank": 9,
+      "movie_id": 664469,
+      "title": "Amsterdam",
+      "year": 2022,
+      "first_stage_rank": 11,
+      "score": -7.947677135467529,
+      "best_passage": "In the 1930s, three friends—a doctor, a nurse, and an attorney—witness a murder, become suspects themselves and uncover one of the most outrageous plots in American history."
+    },
+    {
+      "rank": 10,
+      "movie_id": 117,
+      "title": "The Untouchables",
+      "year": 1987,
+      "first_stage_rank": 13,
+      "score": -8.066761016845703,
+      "best_passage": "In 1930, during Prohibition , the notorious gangland boss Al Capone supplies illegal liquor and controls most of Chicago . Bureau of Prohibition agent Eliot Ness has been tasked with halting Capone's activities by hitting a warehouse with crates shipped from Canada , but his first attempt at a liquor raid fails due to corrupt policemen alerting Capone. He soon encounters veteran Irish-American officer James Malone, who opposes the rampant corruption and offers to help Ness, suggesting that they find a man from the police academy who is not yet under Capone's influence and still believes in the idealistic aspects of law enforcement. They recruit Italian-American trainee George Stone (born Giuseppe Petri) for his superior marksmanship and integrity. Joined by accountant Oscar Wallace, they successfully raid a Capone liquor warehouse and start to gain positive publicity, with the press dubbing them The Untouchables . During an organizational dinner team meeting,"
+    },
+    {
+      "rank": 11,
+      "movie_id": 2749,
+      "title": "15 Minutes",
+      "year": 2001,
+      "first_stage_rank": 7,
+      "score": -8.326679229736328,
+      "best_passage": "When Eastern European criminals Oleg and Emil come to New York City to pick up their share of a heist score, Oleg steals a video camera and starts filming their activities, both legal and illegal. When they learn how the American media circus can make a remorseless killer look like the victim and make them rich, they target media-savvy NYPD Homicide Detective Eddie Flemming and media-naive FDNY Fire Marshal Jordy Warsaw, the cops investigating their murder and torching of their former criminal partner, filming everything to sell to the local tabloid TV show \"Top Story.\""
+    },
+    {
+      "rank": 12,
+      "movie_id": 1578,
+      "title": "Raging Bull",
+      "year": 1980,
+      "first_stage_rank": 14,
+      "score": -8.658904075622559,
+      "best_passage": "In 1941, Jake LaMotta is a young up-and-coming middleweight boxer who suffers his first loss to Jimmy Reeves after a controversial decision. Jake's brother Joey discusses a potential shot for the middleweight title with one of his Mafia connections, Salvy Batts. However, Jake repeatedly refuses the Mafia's help, wanting to win the championship on his own terms. Jake spots a 15-year-old girl named Vickie at a swimming pool in his Bronx neighborhood. He eventually pursues a relationship with her, despite him being already married and her being underage. In 1943, Jake defeats Sugar Ray Robinson , and has a rematch three weeks later. Despite Jake dominating Robinson during the bout, the judges surprisingly rule in favor of Robinson, who Joey feels won only because he was enlisting in the Army the following week. By 1945, Jake marries Vickie, but he is controlling and domineering over her, and suspicious that she"
+    },
+    {
+      "rank": 13,
+      "movie_id": 77663,
+      "title": "Killing Season",
+      "year": 2013,
+      "first_stage_rank": 10,
+      "score": -8.763664245605469,
+      "best_passage": "Two veterans of the Bosnian War, one American, one Serbian, clash in the remote Smoky Mountain wilderness."
+    },
+    {
+      "rank": 14,
+      "movie_id": 62838,
+      "title": "New Year's Eve",
+      "year": 2011,
+      "first_stage_rank": 19,
+      "score": -9.203103065490723,
+      "best_passage": "The lives of several couples and singles in New York intertwine over the course of New Year's Eve."
+    },
+    {
+      "rank": 15,
+      "movie_id": 466420,
+      "title": "Killers of the Flower Moon",
+      "year": 2023,
+      "first_stage_rank": 18,
+      "score": -9.974172592163086,
+      "best_passage": "around for his remaining family. Mollie leaves Ernest after he refuses to admit to poisoning her. A radio drama years later reveals the Shoun brothers were implicated in other \"wasting deaths\" but never prosecuted due to lack of evidence; Byron was tried as an accomplice to Anna's murder but served no prison time due to a hung jury ; [ d ] Hale and Ernest were sentenced to life imprisonment but later paroled despite Osage protests; and Mollie died of diabetes-related complications in 1937 at the age of 50, her obituary stating that she was buried with her parents, sisters, and daughter while making no mention of the Osage murders."
+    },
+    {
+      "rank": 16,
+      "movie_id": 2270,
+      "title": "Stardust",
+      "year": 2007,
+      "first_stage_rank": 12,
+      "score": -10.015434265136719,
+      "best_passage": "In a countryside town bordering on a magical land, a young man makes a promise to his beloved that he'll retrieve a fallen star by venturing into the magical realm. His journey takes him into a world beyond his wildest dreams and reveals his true identity."
+    },
+    {
+      "rank": 17,
+      "movie_id": 64807,
+      "title": "Grudge Match",
+      "year": 2013,
+      "first_stage_rank": 15,
+      "score": -10.09113597869873,
+      "best_passage": "he and Lightning view a performance by Kid on Dancing with the Stars and quickly deduce that he is having sex with his partner. As well, Dante tries to set up another grudge match between Mike Tyson and Evander Holyfield . Holyfield refuses several increasingly higher offers to fight Tyson before showing interest when Slate offers Holyfield a role in a fourth Hangover film. Tyson, frustrated by this, approaches Dante angrily before the scene ends."
+    },
+    {
+      "rank": 18,
+      "movie_id": 1597,
+      "title": "Meet the Parents",
+      "year": 2000,
+      "first_stage_rank": 9,
+      "score": -10.165822982788086,
+      "best_passage": "still believes that Greg is an unsuitable husband for Pam, but Dina lectures him about his consistent disapproval of any man whom Pam brings home. After hearing Pam make a heartfelt phone call to Greg, apologizing for not sticking up for him, Jack realizes that she truly loves him. Jack rushes to the airport and convinces security to release Greg. The two make peace with each other, and Greg admits his fear of not living up to Jack's unattainable standards. After ensuring Greg's loyalty and devotion to Pam, Jack finally accepts him and asks him to be his son-in-law. After returning to the Byrneses' home, Greg proposes to Pam while Jack and Dina listen from their bedroom, agreeing that they should now meet his parents. After Debbie's wedding, Jack views footage of Greg recorded by hidden cameras that he had placed around the house, but when Greg finds one of the cameras, he vents his frustrations with Jack."
+    },
+    {
+      "rank": 19,
+      "movie_id": 11778,
+      "title": "The Deer Hunter",
+      "year": 1978,
+      "first_stage_rank": 17,
+      "score": -10.18414306640625,
+      "best_passage": "Three steelworkers enlist in the army and are sent to Vietnam, one leaving behind a rushed marriage, the others a shared love. What they encounter during the war changes their lives forever."
+    },
+    {
+      "rank": 20,
+      "movie_id": 425001,
+      "title": "The War with Grandpa",
+      "year": 2020,
+      "first_stage_rank": 16,
+      "score": -10.23543930053711,
+      "best_passage": "but learns that he has already checked out and his Lyft driver Chuck has taken him to his old house. Peter decides to make amends and begs Ed to move back in with the family. The two finally reconcile, as Sally listens. As time passes, Ed and Peter seem to finally be getting along until Ed leaves one day to be with Diane, with whom he is now in a relationship. Peter looks on angrily, declaring a war on both of them as they leave."
+    },
+    {
+      "rank": 21,
+      "movie_id": 257211,
+      "title": "The Intern",
+      "year": 2015,
+      "first_stage_rank": 21,
+      "score": -11.23543930053711,
+      "best_passage": null
+    },
+    {
+      "rank": 22,
+      "movie_id": 39451,
+      "title": "Little Fockers",
+      "year": 2010,
+      "first_stage_rank": 22,
+      "score": -12.23543930053711,
+      "best_passage": null
+    },
+    {
+      "rank": 23,
+      "movie_id": 1598,
+      "title": "Cape Fear",
+      "year": 1991,
+      "first_stage_rank": 23,
+      "score": -13.23543930053711,
+      "best_passage": null
+    },
+    {
+      "rank": 24,
+      "movie_id": 311,
+      "title": "Once Upon a Time in America",
+      "year": 1984,
+      "first_stage_rank": 24,
+      "score": -14.23543930053711,
+      "best_passage": null
+    },
+    {
+      "rank": 25,
+      "movie_id": 475557,
+      "title": "Joker",
+      "year": 2019,
+      "first_stage_rank": 25,
+      "score": -15.23543930053711,
+      "best_passage": null
+    },
+    {
+      "rank": 26,
+      "movie_id": 103,
+      "title": "Taxi Driver",
+      "year": 1976,
+      "first_stage_rank": 26,
+      "score": -16.23543930053711,
+      "best_passage": null
+    },
+    {
+      "rank": 27,
+      "movie_id": 693,
+      "title": "Meet the Fockers",
+      "year": 2004,
+      "first_stage_rank": 27,
+      "score": -17.23543930053711,
+      "best_passage": null
+    },
+    {
+      "rank": 28,
+      "movie_id": 49021,
+      "title": "Killer Elite",
+      "year": 2011,
+      "first_stage_rank": 28,
+      "score": -18.23543930053711,
+      "best_passage": null
+    },
+    {
+      "rank": 29,
+      "movie_id": 11978,
+      "title": "Men of Honor",
+      "year": 2000,
+      "first_stage_rank": 29,
+      "score": -19.23543930053711,
+      "best_passage": null
+    },
+    {
+      "rank": 30,
+      "movie_id": 82693,
+      "title": "Silver Linings Playbook",
+      "year": 2012,
+      "first_stage_rank": 30,
+      "score": -20.23543930053711,
+      "best_passage": null
+    },
+    {
+      "rank": 31,
+      "movie_id": 9992,
+      "title": "Arthur and the Invisibles",
+      "year": 2006,
+      "first_stage_rank": 31,
+      "score": -21.23543930053711,
+      "best_passage": null
+    },
+    {
+      "rank": 32,
+      "movie_id": 11005,
+      "title": "Awakenings",
+      "year": 1990,
+      "first_stage_rank": 32,
+      "score": -22.23543930053711,
+      "best_passage": null
+    },
+    {
+      "rank": 33,
+      "movie_id": 5851,
+      "title": "Showtime",
+      "year": 2002,
+      "first_stage_rank": 33,
+      "score": -23.23543930053711,
+      "best_passage": null
+    },
+    {
+      "rank": 34,
+      "movie_id": 23631,
+      "title": "Machete",
+      "year": 2010,
+      "first_stage_rank": 34,
+      "score": -24.23543930053711,
+      "best_passage": null
+    },
+    {
+      "rank": 35,
+      "movie_id": 44113,
+      "title": "Stone",
+      "year": 2010,
+      "first_stage_rank": 35,
+      "score": -25.23543930053711,
+      "best_passage": null
+    },
+    {
+      "rank": 36,
+      "movie_id": 291870,
+      "title": "Dirty Grandpa",
+      "year": 2016,
+      "first_stage_rank": 36,
+      "score": -26.23543930053711,
+      "best_passage": null
+    },
+    {
+      "rank": 37,
+      "movie_id": 51876,
+      "title": "Limitless",
+      "year": 2011,
+      "first_stage_rank": 37,
+      "score": -27.23543930053711,
+      "best_passage": null
+    },
+    {
+      "rank": 38,
+      "movie_id": 184,
+      "title": "Jackie Brown",
+      "year": 1997,
+      "first_stage_rank": 38,
+      "score": -28.23543930053711,
+      "best_passage": null
+    },
+    {
+      "rank": 39,
+      "movie_id": 68,
+      "title": "Brazil",
+      "year": 1985,
+      "first_stage_rank": 39,
+      "score": -29.23543930053711,
+      "best_passage": null
+    },
+    {
+      "rank": 40,
+      "movie_id": 75638,
+      "title": "Red Lights",
+      "year": 2012,
+      "first_stage_rank": 40,
+      "score": -30.23543930053711,
+      "best_passage": null
+    },
+    {
+      "rank": 41,
+      "movie_id": 949,
+      "title": "Heat",
+      "year": 1995,
+      "first_stage_rank": 41,
+      "score": -31.23543930053711,
+      "best_passage": null
+    },
+    {
+      "rank": 42,
+      "movie_id": 10555,
+      "title": "Shark Tale",
+      "year": 2004,
+      "first_stage_rank": 42,
+      "score": -32.23543930053711,
+      "best_passage": null
+    }
+  ]
+}

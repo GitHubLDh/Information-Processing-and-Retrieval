@@ -1,0 +1,917 @@
+{
+  "system": "cross_encoder_rerank",
+  "run_id": "CE_B20",
+  "qid": "Q3",
+  "need": "In this science fiction film, astronauts are stranded far from Earth and struggle to survive or return home.",
+  "source": "story",
+  "model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+  "rerank_depth": 20,
+  "passage_words": 150,
+  "passage_overlap": 30,
+  "first_stage": "setup_b",
+  "first_stage_ms": 49.803,
+  "rerank_ms": 2637.655,
+  "pairs_scored": 126,
+  "results": [
+    {
+      "rank": 1,
+      "movie_id": 30863,
+      "title": "Mutant Aliens",
+      "year": 2002,
+      "first_stage_rank": 4,
+      "score": 1.7586815357208252,
+      "best_passage": "After leaving his 5-years old daughter Josie, astronaut of the USA government Earl Jensen is stranded in space intentionally by the head of the Department of Space. Years later, he returns to Earth. To gain the people's trust, he tells the story of the time he has spent on a planet inhabited by humanoid aliens with animal body parts. Jensen later tells he has an interest in crossbreeding the aliens to create an army of mutants, in order to exact his revenge on the Department of Space head."
+    },
+    {
+      "rank": 2,
+      "movie_id": 286217,
+      "title": "The Martian",
+      "year": 2015,
+      "first_stage_rank": 2,
+      "score": 1.558079719543457,
+      "best_passage": "During a manned mission to Mars, Astronaut Mark Watney is presumed dead after a fierce storm and left behind by his crew. But Watney has survived and finds himself stranded and alone on the hostile planet. With only meager supplies, he must draw upon his ingenuity, wit and spirit to subsist and find a way to signal to Earth that he is alive."
+    },
+    {
+      "rank": 3,
+      "movie_id": 916728,
+      "title": "Slingshot",
+      "year": 2024,
+      "first_stage_rank": 11,
+      "score": -1.0572712421417236,
+      "best_passage": "Aboard Odyssey 1 , a spacecraft on a long-term mission to Titan , Saturn's largest moon, a three-person crew is tasked with extracting and transporting vital resources such as methane back to Earth. To endure the multi-year journey, the astronaut John (portrayed by Casey Affleck ), Captain Franks (portrayed by Laurence Fishburne ) and aeronautics expert Nash (portrayed by Tomer Kapon ) undergo repeated cycles of hibernation , waking every 90 days for system checks, maintenance, and brief communication with Earth before returning to stasis. During one of these cycles, a critical malfunction is detected, triggering Nash's growing paranoia . Convinced the ship is compromised, he insists they must abort the mission, but Captain Franks refuses to change course. As tensions escalate, Nash's behavior grows increasingly erratic, and John begins to doubt the true condition of the ship and their chances of survival. The crew's trust begins to fracture as"
+    },
+    {
+      "rank": 4,
+      "movie_id": 6795,
+      "title": "Zathura: A Space Adventure",
+      "year": 2005,
+      "first_stage_rank": 1,
+      "score": -1.0690972805023193,
+      "best_passage": "in cryonic sleep. The brothers learn that they must finish playing the game to return to Earth and restore normalcy. Walter and Danny confront the dangers presented by the game, including a faulty robot , passing too close to a star , and an attack by a race of reptilian aliens known as Zorgons. In one of Danny's turns, an astronaut appears and instructs them to eliminate the house's heat sources, since the Zorgons are attracted to heat. The astronaut distracts the Zorgons' ship by setting the couch on fire and ejecting it from the house. Walter demands that the astronaut leave, but Danny lets him stay. Growing increasingly agitated, Walter accuses Danny of cheating by moving his piece when Walter was distracted. Walter wrenches Danny's piece backwards and tries to take his turn. The game reacts as if he was cheating and ejects him from the house, forcing the"
+    },
+    {
+      "rank": 5,
+      "movie_id": 365942,
+      "title": "The Space Between Us",
+      "year": 2017,
+      "first_stage_rank": 6,
+      "score": -1.5420265197753906,
+      "best_passage": "tests to determine his fitness for life on Earth. He escapes before seeing the tests showing he cannot survive on Earth, and finds Tulsa, convincing her to help him find his father. Nathaniel and Kendra pursue him and try to convince Gardner to return to NASA. He runs away after learning the location of the man who married his parents, Neka. Nathaniel and Kendra learn that Gardner's body contains dangerously high levels of troponin , indicative of an enlarged heart , which cannot withstand the atmospheric pressure of Earth; he must return to Mars immediately if he is to survive. Gardner confesses his true origins to Tulsa, who does not believe him. They find Neka, who lets Tulsa use his computer to locate the beach house from Gardner's video. During their travels Gardner collapses and is taken to a hospital. When X-rays show carbon tubes in his bones, Tulsa finally"
+    },
+    {
+      "rank": 6,
+      "movie_id": 17431,
+      "title": "Moon",
+      "year": 2009,
+      "first_stage_rank": 7,
+      "score": -2.4216060638427734,
+      "best_passage": "clones of the original Sam Bell to avoid the cost of training and transporting new astronauts, as well as deliberately jamming the live feed to prevent the clones from contacting Earth; clones, who believe they are entering hibernation at the end of their contract before their final return to Earth, are actually incinerated . The older Sam drives past the interference radius in another rover and tries to call Tess on Earth. He instead makes contact with Eve, now 15 years old, who says that Tess died years before. He hangs up when Eve tells her father on Earth that someone is calling regarding Tess. Returning, the older Sam's physical deterioration worsens. The two Sams realize that the incoming rescue team will kill them both if they are found together. The newer Sam convinces GERTY to wake another clone, planning to leave the awakened clone in the crashed rover and"
+    },
+    {
+      "rank": 7,
+      "movie_id": 95,
+      "title": "Armageddon",
+      "year": 1998,
+      "first_stage_rank": 14,
+      "score": -2.4402050971984863,
+      "best_passage": "and Grace says she is proud to be his daughter. After overcoming a malfunction, Freedom takes off and just before Zero Barrier, Harry manages to detonate the bomb and saves the planet, sacrificing his life in the process. The astronauts land on Earth safely. A.J. and Grace are reunited, and Chick reconciles with his ex-wife and estranged son. During the credits, A.J. and Grace are married, with the portraits of Harry, Oscar, Max and Freddie present in memoriam ."
+    },
+    {
+      "rank": 8,
+      "movie_id": 667538,
+      "title": "Transformers: Rise of the Beasts",
+      "year": 2023,
+      "first_stage_rank": 15,
+      "score": -3.0160210132598877,
+      "best_passage": "arrives to repel them. Airazor reveals that the Maximals have been hiding on Earth, and Scourge only has half of the Transwarp Key, which was split in two to keep it safe. Prime insists that the key be reassembled so the Autobots can use it to return home, while Noah secretly plots to destroy the key to keep Earth safe. Elena deduces that the other half of the key is in a hidden temple in Peru . The cargo plane Autobot Stratosphere takes them to Peru, where they meet with Wheeljack , who leads them to the temple. However, the other half of the key is revealed to be no longer there. The Terrorcons attack again, and Scourge corrupts Airazor with Dark Energon. Subsequently, the Autobots meet Primal and the Maximals, who entrusted the second half of the key to a human tribe they have worked with for millennia. Scourge's"
+    },
+    {
+      "rank": 9,
+      "movie_id": 535167,
+      "title": "The Wandering Earth",
+      "year": 2019,
+      "first_stage_rank": 9,
+      "score": -3.4774692058563232,
+      "best_passage": "In the year 2058, an anomalously expanding red giant Sun threatens to engulf the Earth within 100 years. Under a world government, humanity has constructed 10,000 enormous fusion-powered \"Earth Engines\" to thrust Earth out of the Solar System and move it into a new orbit around Alpha Centauri . Before his mission aboard the Navigation Platform International Space Station, Chinese astronaut Liu Peiqiang leaves his son Qi in the care of his father-in-law Han Zi'ang. Half of humanity, mostly chosen by lottery, moves underground; the others die from the cold and cataclysms resulting from the halt of the Earth's rotation as the planet is thrust out of its orbit around the Sun. Seventeen years later, Peiqiang is about to return to Earth after the Chinese New Year . Qi, now an adult, obtains fake IDs and stolen thermal suits from criminal gangs and uses his grandfather's clearance pass to bring"
+    },
+    {
+      "rank": 10,
+      "movie_id": 406759,
+      "title": "Moonfall",
+      "year": 2022,
+      "first_stage_rank": 8,
+      "score": -3.5943727493286133,
+      "best_passage": "In 2011, astronauts Brian Harper, Jocinda \"Jo\" Fowler, and Alan Marcus are on a Space Shuttle mission to repair a satellite. A mysterious swarm of alien technology attacks the orbiter, killing Alan and knocking Jo unconscious before tunneling into the surface of the Moon . Brian, the only witness to the swarm, returns the crippled shuttle to Earth, but his story is dismissed, and he is fired from NASA . Ten years later, conspiracy theorist K.C. Houseman, who believes that the Moon is an artificial megastructure , surreptitiously gains access to a research telescope. He discovers that the Moon's orbit is veering closer to Earth. He tries to share his findings with Brian. NASA also discovers the anomaly. K.C. anonymously announces his observation on social media, which leads to a global panic. Jo, now NASA's deputy director, launches a spacecraft on an SLS Block 1B+ rocket to investigate the abnormality."
+    },
+    {
+      "rank": 11,
+      "movie_id": 687163,
+      "title": "Project Hail Mary",
+      "year": 2026,
+      "first_stage_rank": 3,
+      "score": -3.7602083683013916,
+      "best_passage": "learning that Grace cannot return home, Rocky offers to share some of his astrophage fuel with the Hail Mary . Grace remembers that an astrophage explosion killed the original crew's science officers, and that Stratt recruited him when no replacements could be trained in time. While collecting the astrophage predator from Adrian's atmosphere, a fuel leak causes the Hail Mary to spin uncontrollably , knocking Grace unconscious. Rocky escapes his sphere to save him but is badly injured. While Rocky recovers, Grace studies the captured predator, naming it \"taumoeba\" [ b ] and selectively breeding it to survive in the nitrogen -rich atmosphere of Venus. After Rocky recovers, the pair celebrate their success. Grace then remembers that he initially refused to join the mission, but Stratt had him drugged and put aboard the ship , believing he was the only person capable of completing it. Grace and Rocky part ways"
+    },
+    {
+      "rank": 12,
+      "movie_id": 36685,
+      "title": "The Rocky Horror Picture Show",
+      "year": 1975,
+      "first_stage_rank": 12,
+      "score": -3.87123441696167,
+      "best_passage": "Untamed Thing\"). Riff Raff and Magenta interrupt and announce that due to Frank's extravagance, they are declaring mutiny and returning to their home planet of Transsexual, Transylvania. Frank makes a desperate final plea (\"I'm Going Home\"), but is ignored as Riff Raff kills both him and Columbia with a laser. An enraged Rocky climbs the tower with Frank's body as Riff Raff shoots him several times with the laser, but it does not work on him. When they climb too high, the tower collapses and Rocky plunges to his death in the pool. The castle lifts off into space, and Brad, Janet and Dr. Scott are left crawling in the smog and dirt, confused and disorientated, as the criminologist concludes that the human race is equivalent to insects crawling on the planet's surface: \"lost in time, and lost in space ... and meaning\" (\"Super Heroes\")."
+    },
+    {
+      "rank": 13,
+      "movie_id": 152,
+      "title": "Star Trek: The Motion Picture",
+      "year": 1979,
+      "first_stage_rank": 20,
+      "score": -4.186662197113037,
+      "best_passage": "Enterprise crew realizes humans are the Creator. Decker offers himself to V'Ger; he merges with the Ilia probe and V'Ger, creating a new life form that disappears into space. With Earth saved, Kirk directs Enterprise to space for future missions."
+    },
+    {
+      "rank": 14,
+      "movie_id": 1022787,
+      "title": "Elio",
+      "year": 2025,
+      "first_stage_rank": 18,
+      "score": -4.708388805389404,
+      "best_passage": "realizing Elio is a regular kid, returns him to Earth. Meanwhile, Glordon accidentally activates the shuttle, heading toward Earth. Back home, Elio is devastated but soon spots his aunt on the beach looking for him with Other Elio, whom she had already suspected was not her real nephew. After reconciling, they head to the military base, where Glordon's shuttle has been captured. Other Elio sacrifices himself to distract the military, while Elio and Olga sneak into the base to rescue Glordon, who is now suffering from hypothermia after his disc broke upon landing. They pilot the shuttle back to the Communiverse, calling Bryce, Melmac, and worldwide ham radio enthusiasts for help traveling through a debris field. Reaching the Communiverse, they return Glordon to Grigon, who rips his warsuit open to swaddle him, saving his life, and apologizes to his son and the ambassadors. Elio is welcomed back into the Communiverse,"
+    },
+    {
+      "rank": 15,
+      "movie_id": 339964,
+      "title": "Valerian and the City of a Thousand Planets",
+      "year": 2017,
+      "first_stage_rank": 16,
+      "score": -4.846212387084961,
+      "best_passage": "it, so they can find a new home. Filitt admits his role in the genocide but argues it was necessary to end the war and cover it up to prevent humans from losing credibility and influence in Alpha. Valerian and Laureline argue that the commander is trying to avoid the consequences of his actions. When Filitt becomes belligerent, Valerian knocks him out. Valerian hands over the pearl he took from Igon, and Laureline persuades him to return the converter. While the Pearls prepare their spacecraft for takeoff, Filitt's K-Tron robot soldiers attack them, but Valerian and the surviving government soldiers defeat the robots. The spacecraft departs, and Filitt is arrested. Valerian and Laureline are left adrift aboard an old space ship, where she answers his marriage proposal with a \"maybe\" as they await rescue. Source Although the overall plot does not follow any specific volume of the original Valérian and"
+    },
+    {
+      "rank": 16,
+      "movie_id": 8536,
+      "title": "Superman II",
+      "year": 1980,
+      "first_stage_rank": 10,
+      "score": -4.874090671539307,
+      "best_passage": "Before the destruction of Krypton , [ c ] the criminals General Zod , Ursa and Non are sentenced to banishment into the Phantom Zone . Years later, the Phantom Zone is shattered near Earth by the shockwave of a hydrogen bomb , thrown from Earth by Superman . The three criminals are freed and find themselves with superpowers granted by the yellow light of the Sun. After landing on the Moon and effortlessly killing a team of astronauts exploring there, they continue toward Earth with plans to conquer the planet. The Daily Planet sends journalist Clark Kent—whose secret identity is Superman—and his colleague Lois Lane to Niagara Falls . Lois suspects Clark and Superman are the same person after Clark is absent when Superman saves a child. Lois intentionally jumps into the river, but Clark saves her without exposing himself. That night, Clark trips, and his hand lands in"
+    },
+    {
+      "rank": 17,
+      "movie_id": 75612,
+      "title": "Oblivion",
+      "year": 2013,
+      "first_stage_rank": 13,
+      "score": -6.036860466003418,
+      "best_passage": "show interest in a discarded book of ancient poems , hinting at lingering humanity. Jack reprograms the captured drone, but it is destroyed in a surprise attack by other drones, leaving Malcolm badly wounded. Jack and Julia resolve to deliver the bomb; Julia enters a stasis pod. En route, Jack listens to the Odyssey 's flight recorder, which reveals the original Jack Harper and Victoria were astronauts sent to explore Titan before being confronted by the Tet. The pair were captured but not before Jack ejected the remaining crew—including Julia—in stasis pods to protect them. Jack gains access to the Tet by claiming he is delivering Julia, as previously instructed; instead, the stasis pod contains a dying Malcolm. They detonate the bomb , destroying the Tet and themselves. Julia later awakens at the cabin. Three years later, Julia lives there and it is revealed she had a daughter with Jack."
+    },
+    {
+      "rank": 18,
+      "movie_id": 297222,
+      "title": "PK",
+      "year": 2014,
+      "first_stage_rank": 19,
+      "score": -6.283483982086182,
+      "best_passage": "A humanoid alien lands in Rajasthan , India, on a research mission but is stranded when a thief steals his spaceship 's remote-control amulet . Meanwhile, in Bruges , Belgium , Indian journalism student Jagat \"Jaggu\" Janani Sahni falls in love with Pakistani student Sarfaraz Yousuf. Her devout father, a follower of fraudulent Hindu godman Tapasvi Maharaj, opposes their interfaith relationship. After Tapasvi predicts Sarfaraz will betray her, Jaggu proposes an immediate registry marriage. At the chapel, however, she receives an unsigned letter calling off the wedding and returns to India heartbroken. Now a television journalist in New Delhi , Jaggu encounters the stranded alien, who distributes pamphlets seeking a \"missing\" God. After witnessing his arrest for attempting to recover money from a temple donation box as compensation for \"broken promises\", she secures his release. The alien explains that he survived by stealing clothes from couples, befriended Rajasthani brass bandmaster"
+    },
+    {
+      "rank": 19,
+      "movie_id": 14161,
+      "title": "2012",
+      "year": 2009,
+      "first_stage_rank": 5,
+      "score": -6.640012264251709,
+      "best_passage": "In 2009, American geologist Adrian Helmsley visits astrophysicist Satnam Tsurutani in Jharkhand , India , and learns that a previously undiscovered type of neutrino from a solar flare is heating the Earth's core. Returning to Washington, D.C ., Adrian alerts White House Chief of Staff Carl Anheuser and President Thomas Wilson. A year later, over forty-six nations led by the G8 and China begin building nine arks in Tibet , while storing cultural artifacts aboard them. Nima, a Buddhist monk, is evacuated with his grandparents, while his brother Tenzin joins the ark project. Additional funding is secretly raised by selling tickets to the rich for €1 billion per person. In 2012, struggling science-fiction writer Jackson Curtis is a chauffeur in Los Angeles for Russian billionaire Yuri Karpov. Jackson's former wife, Kate and their children, Noah and Lilly, live with Kate's boyfriend, plastic surgeon Gordon Silberman. Jackson takes Noah and Lilly"
+    },
+    {
+      "rank": 20,
+      "movie_id": 31011,
+      "title": "Mr. Nobody",
+      "year": 2009,
+      "first_stage_rank": 17,
+      "score": -8.119129180908203,
+      "best_passage": "After a passionate reunion, Anna says she is not ready for a relationship. She asks Nemo to call her and meet at a lighthouse, but he loses her number. Nemo waits at the lighthouse every day, but Anna does not come. In another timeline, Anna and Nemo are married with children. He works at a television studio. Driving home, he loses control of his car, plummets into a lake, and drowns. Life with his father As a teenager, Nemo lives in England with his disabled father and is writing a science fiction story about a journey to Mars. He falls in love with Elise, whose boyfriend is 22-year-old Stefano. Nemo has a motorcycle accident and is hospitalized in a vegetative state or pseudocoma . He can still perceive the world and detects his parents' reunion at his bedside. He imagines his fingers on his typewriter keyboard and continues working on"
+    },
+    {
+      "rank": 21,
+      "movie_id": 49047,
+      "title": "Gravity",
+      "year": 2013,
+      "first_stage_rank": 21,
+      "score": -9.119129180908203,
+      "best_passage": null
+    },
+    {
+      "rank": 22,
+      "movie_id": 49849,
+      "title": "Cowboys & Aliens",
+      "year": 2011,
+      "first_stage_rank": 22,
+      "score": -10.119129180908203,
+      "best_passage": null
+    },
+    {
+      "rank": 23,
+      "movie_id": 10681,
+      "title": "WALL·E",
+      "year": 2008,
+      "first_stage_rank": 23,
+      "score": -11.119129180908203,
+      "best_passage": null
+    },
+    {
+      "rank": 24,
+      "movie_id": 347030,
+      "title": "Native",
+      "year": 2018,
+      "first_stage_rank": 24,
+      "score": -12.119129180908203,
+      "best_passage": null
+    },
+    {
+      "rank": 25,
+      "movie_id": 842675,
+      "title": "The Wandering Earth II",
+      "year": 2023,
+      "first_stage_rank": 25,
+      "score": -13.119129180908203,
+      "best_passage": null
+    },
+    {
+      "rank": 26,
+      "movie_id": 2157,
+      "title": "Lost in Space",
+      "year": 1998,
+      "first_stage_rank": 26,
+      "score": -14.119129180908203,
+      "best_passage": null
+    },
+    {
+      "rank": 27,
+      "movie_id": 698,
+      "title": "Moonraker",
+      "year": 1979,
+      "first_stage_rank": 27,
+      "score": -15.119129180908203,
+      "best_passage": null
+    },
+    {
+      "rank": 28,
+      "movie_id": 617126,
+      "title": "The Fantastic 4: First Steps",
+      "year": 2025,
+      "first_stage_rank": 28,
+      "score": -16.119129180908203,
+      "best_passage": null
+    },
+    {
+      "rank": 29,
+      "movie_id": 36797,
+      "title": "RocketMan",
+      "year": 1997,
+      "first_stage_rank": 29,
+      "score": -17.119129180908203,
+      "best_passage": null
+    },
+    {
+      "rank": 30,
+      "movie_id": 646380,
+      "title": "Don't Look Up",
+      "year": 2021,
+      "first_stage_rank": 30,
+      "score": -18.119129180908203,
+      "best_passage": null
+    },
+    {
+      "rank": 31,
+      "movie_id": 13475,
+      "title": "Star Trek",
+      "year": 2009,
+      "first_stage_rank": 31,
+      "score": -19.119129180908203,
+      "best_passage": null
+    },
+    {
+      "rank": 32,
+      "movie_id": 435,
+      "title": "The Day After Tomorrow",
+      "year": 2004,
+      "first_stage_rank": 32,
+      "score": -20.119129180908203,
+      "best_passage": null
+    },
+    {
+      "rank": 33,
+      "movie_id": 926,
+      "title": "Galaxy Quest",
+      "year": 1999,
+      "first_stage_rank": 33,
+      "score": -21.119129180908203,
+      "best_passage": null
+    },
+    {
+      "rank": 34,
+      "movie_id": 105,
+      "title": "Back to the Future",
+      "year": 1985,
+      "first_stage_rank": 34,
+      "score": -22.119129180908203,
+      "best_passage": null
+    },
+    {
+      "rank": 35,
+      "movie_id": 168,
+      "title": "Star Trek IV: The Voyage Home",
+      "year": 1986,
+      "first_stage_rank": 35,
+      "score": -23.119129180908203,
+      "best_passage": null
+    },
+    {
+      "rank": 36,
+      "movie_id": 167948,
+      "title": "Space Milkshake",
+      "year": 2012,
+      "first_stage_rank": 36,
+      "score": -24.119129180908203,
+      "best_passage": null
+    },
+    {
+      "rank": 37,
+      "movie_id": 11802,
+      "title": "Space Chimps",
+      "year": 2008,
+      "first_stage_rank": 37,
+      "score": -25.119129180908203,
+      "best_passage": null
+    },
+    {
+      "rank": 38,
+      "movie_id": 8656,
+      "title": "Deep Impact",
+      "year": 1998,
+      "first_stage_rank": 38,
+      "score": -26.119129180908203,
+      "best_passage": null
+    },
+    {
+      "rank": 39,
+      "movie_id": 871,
+      "title": "Planet of the Apes",
+      "year": 1968,
+      "first_stage_rank": 39,
+      "score": -27.119129180908203,
+      "best_passage": null
+    },
+    {
+      "rank": 40,
+      "movie_id": 47620,
+      "title": "Poison",
+      "year": 1991,
+      "first_stage_rank": 40,
+      "score": -28.119129180908203,
+      "best_passage": null
+    },
+    {
+      "rank": 41,
+      "movie_id": 126963,
+      "title": "Dragon Ball Z: Battle of Gods",
+      "year": 2013,
+      "first_stage_rank": 41,
+      "score": -29.119129180908203,
+      "best_passage": null
+    },
+    {
+      "rank": 42,
+      "movie_id": 2135,
+      "title": "The Time Machine",
+      "year": 2002,
+      "first_stage_rank": 42,
+      "score": -30.119129180908203,
+      "best_passage": null
+    },
+    {
+      "rank": 43,
+      "movie_id": 7453,
+      "title": "The Hitchhiker's Guide to the Galaxy",
+      "year": 2005,
+      "first_stage_rank": 43,
+      "score": -31.119129180908203,
+      "best_passage": null
+    },
+    {
+      "rank": 44,
+      "movie_id": 1452,
+      "title": "Superman Returns",
+      "year": 2006,
+      "first_stage_rank": 44,
+      "score": -32.1191291809082,
+      "best_passage": null
+    },
+    {
+      "rank": 45,
+      "movie_id": 320288,
+      "title": "Dark Phoenix",
+      "year": 2019,
+      "first_stage_rank": 45,
+      "score": -33.1191291809082,
+      "best_passage": null
+    },
+    {
+      "rank": 46,
+      "movie_id": 274870,
+      "title": "Passengers",
+      "year": 2016,
+      "first_stage_rank": 46,
+      "score": -34.1191291809082,
+      "best_passage": null
+    },
+    {
+      "rank": 47,
+      "movie_id": 75,
+      "title": "Mars Attacks!",
+      "year": 1996,
+      "first_stage_rank": 47,
+      "score": -35.1191291809082,
+      "best_passage": null
+    },
+    {
+      "rank": 48,
+      "movie_id": 76757,
+      "title": "Jupiter Ascending",
+      "year": 2015,
+      "first_stage_rank": 48,
+      "score": -36.1191291809082,
+      "best_passage": null
+    },
+    {
+      "rank": 49,
+      "movie_id": 74,
+      "title": "War of the Worlds",
+      "year": 2005,
+      "first_stage_rank": 49,
+      "score": -37.1191291809082,
+      "best_passage": null
+    },
+    {
+      "rank": 50,
+      "movie_id": 715123,
+      "title": "Books of Blood",
+      "year": 2020,
+      "first_stage_rank": 50,
+      "score": -38.1191291809082,
+      "best_passage": null
+    },
+    {
+      "rank": 51,
+      "movie_id": 20352,
+      "title": "Despicable Me",
+      "year": 2010,
+      "first_stage_rank": 51,
+      "score": -39.1191291809082,
+      "best_passage": null
+    },
+    {
+      "rank": 52,
+      "movie_id": 303857,
+      "title": "Dragon Ball Z: Resurrection 'F'",
+      "year": 2015,
+      "first_stage_rank": 52,
+      "score": -40.1191291809082,
+      "best_passage": null
+    },
+    {
+      "rank": 53,
+      "movie_id": 336455,
+      "title": "Viral",
+      "year": 2016,
+      "first_stage_rank": 53,
+      "score": -41.1191291809082,
+      "best_passage": null
+    },
+    {
+      "rank": 54,
+      "movie_id": 167,
+      "title": "K-PAX",
+      "year": 2001,
+      "first_stage_rank": 54,
+      "score": -42.1191291809082,
+      "best_passage": null
+    },
+    {
+      "rank": 55,
+      "movie_id": 823464,
+      "title": "Godzilla x Kong: The New Empire",
+      "year": 2024,
+      "first_stage_rank": 55,
+      "score": -43.1191291809082,
+      "best_passage": null
+    },
+    {
+      "rank": 56,
+      "movie_id": 348,
+      "title": "Alien",
+      "year": 1979,
+      "first_stage_rank": 56,
+      "score": -44.1191291809082,
+      "best_passage": null
+    },
+    {
+      "rank": 57,
+      "movie_id": 12610,
+      "title": "Osmosis Jones",
+      "year": 2001,
+      "first_stage_rank": 57,
+      "score": -45.1191291809082,
+      "best_passage": null
+    },
+    {
+      "rank": 58,
+      "movie_id": 429617,
+      "title": "Spider-Man: Far From Home",
+      "year": 2019,
+      "first_stage_rank": 58,
+      "score": -46.1191291809082,
+      "best_passage": null
+    },
+    {
+      "rank": 59,
+      "movie_id": 881415,
+      "title": "Love Me",
+      "year": 2025,
+      "first_stage_rank": 59,
+      "score": -47.1191291809082,
+      "best_passage": null
+    },
+    {
+      "rank": 60,
+      "movie_id": 39107,
+      "title": "Dragon Ball Z: Fusion Reborn",
+      "year": 1995,
+      "first_stage_rank": 60,
+      "score": -48.1191291809082,
+      "best_passage": null
+    },
+    {
+      "rank": 61,
+      "movie_id": 384521,
+      "title": "The Cloverfield Paradox",
+      "year": 2018,
+      "first_stage_rank": 61,
+      "score": -49.1191291809082,
+      "best_passage": null
+    },
+    {
+      "rank": 62,
+      "movie_id": 569094,
+      "title": "Spider-Man: Across the Spider-Verse",
+      "year": 2023,
+      "first_stage_rank": 62,
+      "score": -50.1191291809082,
+      "best_passage": null
+    },
+    {
+      "rank": 63,
+      "movie_id": 49521,
+      "title": "Man of Steel",
+      "year": 2013,
+      "first_stage_rank": 63,
+      "score": -51.1191291809082,
+      "best_passage": null
+    },
+    {
+      "rank": 64,
+      "movie_id": 21605,
+      "title": "Thunderpants",
+      "year": 2002,
+      "first_stage_rank": 64,
+      "score": -52.1191291809082,
+      "best_passage": null
+    },
+    {
+      "rank": 65,
+      "movie_id": 268896,
+      "title": "Pacific Rim: Uprising",
+      "year": 2018,
+      "first_stage_rank": 65,
+      "score": -53.1191291809082,
+      "best_passage": null
+    },
+    {
+      "rank": 66,
+      "movie_id": 11561,
+      "title": "Sleeper",
+      "year": 1973,
+      "first_stage_rank": 66,
+      "score": -54.1191291809082,
+      "best_passage": null
+    },
+    {
+      "rank": 67,
+      "movie_id": 1685,
+      "title": "Beneath the Planet of the Apes",
+      "year": 1970,
+      "first_stage_rank": 67,
+      "score": -55.1191291809082,
+      "best_passage": null
+    },
+    {
+      "rank": 68,
+      "movie_id": 373571,
+      "title": "Godzilla: King of the Monsters",
+      "year": 2019,
+      "first_stage_rank": 68,
+      "score": -56.1191291809082,
+      "best_passage": null
+    },
+    {
+      "rank": 69,
+      "movie_id": 199,
+      "title": "Star Trek: First Contact",
+      "year": 1996,
+      "first_stage_rank": 69,
+      "score": -57.1191291809082,
+      "best_passage": null
+    },
+    {
+      "rank": 70,
+      "movie_id": 70981,
+      "title": "Prometheus",
+      "year": 2012,
+      "first_stage_rank": 70,
+      "score": -58.1191291809082,
+      "best_passage": null
+    },
+    {
+      "rank": 71,
+      "movie_id": 536115,
+      "title": "Godzilla: The Planet Eater",
+      "year": 2018,
+      "first_stage_rank": 71,
+      "score": -59.1191291809082,
+      "best_passage": null
+    },
+    {
+      "rank": 72,
+      "movie_id": 92393,
+      "title": "Tape 407",
+      "year": 2012,
+      "first_stage_rank": 72,
+      "score": -60.1191291809082,
+      "best_passage": null
+    },
+    {
+      "rank": 73,
+      "movie_id": 1267,
+      "title": "Meet the Robinsons",
+      "year": 2007,
+      "first_stage_rank": 73,
+      "score": -61.1191291809082,
+      "best_passage": null
+    },
+    {
+      "rank": 74,
+      "movie_id": 601796,
+      "title": "Alienoid",
+      "year": 2022,
+      "first_stage_rank": 74,
+      "score": -62.1191291809082,
+      "best_passage": null
+    },
+    {
+      "rank": 75,
+      "movie_id": 10386,
+      "title": "The Iron Giant",
+      "year": 1999,
+      "first_stage_rank": 75,
+      "score": -63.1191291809082,
+      "best_passage": null
+    },
+    {
+      "rank": 76,
+      "movie_id": 12120,
+      "title": "My Stepmother Is an Alien",
+      "year": 1988,
+      "first_stage_rank": 76,
+      "score": -64.1191291809082,
+      "best_passage": null
+    },
+    {
+      "rank": 77,
+      "movie_id": 1071585,
+      "title": "M3GAN 2.0",
+      "year": 2025,
+      "first_stage_rank": 77,
+      "score": -65.1191291809082,
+      "best_passage": null
+    },
+    {
+      "rank": 78,
+      "movie_id": 16309,
+      "title": "Monster",
+      "year": 2008,
+      "first_stage_rank": 78,
+      "score": -66.1191291809082,
+      "best_passage": null
+    },
+    {
+      "rank": 79,
+      "movie_id": 34851,
+      "title": "Predators",
+      "year": 2010,
+      "first_stage_rank": 79,
+      "score": -67.1191291809082,
+      "best_passage": null
+    },
+    {
+      "rank": 80,
+      "movie_id": 91314,
+      "title": "Transformers: Age of Extinction",
+      "year": 2014,
+      "first_stage_rank": 80,
+      "score": -68.1191291809082,
+      "best_passage": null
+    },
+    {
+      "rank": 81,
+      "movie_id": 39468,
+      "title": "Godzilla vs. Megaguirus",
+      "year": 2000,
+      "first_stage_rank": 81,
+      "score": -69.1191291809082,
+      "best_passage": null
+    },
+    {
+      "rank": 82,
+      "movie_id": 188927,
+      "title": "Star Trek Beyond",
+      "year": 2016,
+      "first_stage_rank": 82,
+      "score": -70.1191291809082,
+      "best_passage": null
+    },
+    {
+      "rank": 83,
+      "movie_id": 1272,
+      "title": "Sunshine",
+      "year": 2007,
+      "first_stage_rank": 83,
+      "score": -71.1191291809082,
+      "best_passage": null
+    },
+    {
+      "rank": 84,
+      "movie_id": 257344,
+      "title": "Pixels",
+      "year": 2015,
+      "first_stage_rank": 84,
+      "score": -72.1191291809082,
+      "best_passage": null
+    },
+    {
+      "rank": 85,
+      "movie_id": 425909,
+      "title": "Ghostbusters: Afterlife",
+      "year": 2021,
+      "first_stage_rank": 85,
+      "score": -73.1191291809082,
+      "best_passage": null
+    },
+    {
+      "rank": 86,
+      "movie_id": 298618,
+      "title": "The Flash",
+      "year": 2023,
+      "first_stage_rank": 86,
+      "score": -74.1191291809082,
+      "best_passage": null
+    },
+    {
+      "rank": 87,
+      "movie_id": 395992,
+      "title": "Life",
+      "year": 2017,
+      "first_stage_rank": 87,
+      "score": -75.1191291809082,
+      "best_passage": null
+    },
+    {
+      "rank": 88,
+      "movie_id": 86337,
+      "title": "Gor",
+      "year": 1987,
+      "first_stage_rank": 88,
+      "score": -76.1191291809082,
+      "best_passage": null
+    },
+    {
+      "rank": 89,
+      "movie_id": 670292,
+      "title": "The Creator",
+      "year": 2023,
+      "first_stage_rank": 89,
+      "score": -77.1191291809082,
+      "best_passage": null
+    },
+    {
+      "rank": 90,
+      "movie_id": 157336,
+      "title": "Interstellar",
+      "year": 2014,
+      "first_stage_rank": 90,
+      "score": -78.1191291809082,
+      "best_passage": null
+    },
+    {
+      "rank": 91,
+      "movie_id": 588228,
+      "title": "The Tomorrow War",
+      "year": 2021,
+      "first_stage_rank": 91,
+      "score": -79.1191291809082,
+      "best_passage": null
+    },
+    {
+      "rank": 92,
+      "movie_id": 44912,
+      "title": "Green Lantern",
+      "year": 2011,
+      "first_stage_rank": 92,
+      "score": -80.1191291809082,
+      "best_passage": null
+    },
+    {
+      "rank": 93,
+      "movie_id": 861,
+      "title": "Total Recall",
+      "year": 1990,
+      "first_stage_rank": 93,
+      "score": -81.1191291809082,
+      "best_passage": null
+    },
+    {
+      "rank": 94,
+      "movie_id": 1196067,
+      "title": "Worldbreaker",
+      "year": 2025,
+      "first_stage_rank": 94,
+      "score": -82.1191291809082,
+      "best_passage": null
+    },
+    {
+      "rank": 95,
+      "movie_id": 11954,
+      "title": "Lifeforce",
+      "year": 1985,
+      "first_stage_rank": 95,
+      "score": -83.1191291809082,
+      "best_passage": null
+    },
+    {
+      "rank": 96,
+      "movie_id": 39195,
+      "title": "Spontaneous Combustion",
+      "year": 1990,
+      "first_stage_rank": 96,
+      "score": -84.1191291809082,
+      "best_passage": null
+    },
+    {
+      "rank": 97,
+      "movie_id": 870360,
+      "title": "The Day the Earth Blew Up: A Looney Tunes Movie",
+      "year": 2024,
+      "first_stage_rank": 97,
+      "score": -85.1191291809082,
+      "best_passage": null
+    },
+    {
+      "rank": 98,
+      "movie_id": 8645,
+      "title": "The Happening",
+      "year": 2008,
+      "first_stage_rank": 98,
+      "score": -86.1191291809082,
+      "best_passage": null
+    },
+    {
+      "rank": 99,
+      "movie_id": 869,
+      "title": "Planet of the Apes",
+      "year": 2001,
+      "first_stage_rank": 99,
+      "score": -87.1191291809082,
+      "best_passage": null
+    },
+    {
+      "rank": 100,
+      "movie_id": 62,
+      "title": "2001: A Space Odyssey",
+      "year": 1968,
+      "first_stage_rank": 100,
+      "score": -88.1191291809082,
+      "best_passage": null
+    }
+  ]
+}

@@ -34,6 +34,11 @@ eval/output/cross_encoder_rerank.md.
     python scripts/cross_encoder_rerank.py
     python scripts/cross_encoder_rerank.py --depths 20,100 --words 200 --overlap 40
     python scripts/cross_encoder_rerank.py --first-stage runs/hybrid_rrf.run --tag HYB
+    python scripts/cross_encoder_rerank.py --from-runs   # rebuild the report only
+
+--from-runs skips Solr and the model: it reads the saved runs (B100.run, or
+--first-stage, and the CE JSONs) and rewrites the report, e.g. after new
+judgments.
 
 Needs Solr (unless --first-stage is given) and sentence-transformers.
 """
@@ -186,7 +191,7 @@ def evaluate(run_path: Path, qrels: dict[str, dict[str, int]]) -> tuple[dict, st
     ranked_by_qid = quick_metrics.load_run(run_path)
     per_query = {}
     for qid in common.QIDS:
-        ranked, grades = ranked_by_qid.get(qid, []), qrels.get(qid, {})
+        ranked, grades = ranked_by_qid.get(qid, [])[:quick_metrics.CUTOFF], qrels.get(qid, {})
         first_hit = next((i for i, d in enumerate(ranked[:10], 1) if grades.get(d, 0) >= 1), None)
         per_query[qid] = {
             "P@5": quick_metrics.precision_at(ranked, grades, 5),
@@ -246,16 +251,17 @@ def write_report(path: Path, args, tag: str, needs: dict, first: dict, after: di
         "",
         *metrics_table(evaluations),
         "",
-        "`B` is the frozen 20-deep run; the others are 100 deep. Compare AP only between 100-deep runs. "
+        f"Every run is cut to its top {TOP} before scoring, the depth the pools were judged to "
+        "(as in `scripts/trec_eval_run.py`), so B and B100 score the same. "
         "Unjudged films count as non-relevant (column `unjudged` below), which penalises any run "
-        "that surfaces films the M3 pool never saw.",
+        "that surfaces films the pools never saw.",
         "",
         "## Movement into the top 20",
         "",
         "`promoted` lists the B ranks of relevant films that entered the top 20; "
         "`dropped` the B ranks of relevant films that left it.",
         "",
-        "| run | need | relevant in top 20 (B → after) | promoted from | dropped from | unjudged in top 20 |",
+        "| run | need | relevant in top 20 (B -> after) | promoted from | dropped from | unjudged in top 20 |",
         "|---|---|---|---|---|---|",
     ]
     for depth in depths:
@@ -264,7 +270,7 @@ def write_report(path: Path, args, tag: str, needs: dict, first: dict, after: di
             grades = qrels.get(qid, {})
             m = movement([d for d, _ in first[qid]], [d for d, _ in after[run][qid]], grades)
             lines.append(
-                f"| {run} | {qid} | {m['relevant_top20_before']} → {m['relevant_top20_after']} | "
+                f"| {run} | {qid} | {m['relevant_top20_before']} -> {m['relevant_top20_after']} | "
                 f"{', '.join(map(str, m['promoted'])) or '-'} | {', '.join(map(str, m['dropped'])) or '-'} | "
                 f"{m['unjudged_top20_after']} |"
             )
@@ -302,44 +308,38 @@ def write_report(path: Path, args, tag: str, needs: dict, first: dict, after: di
         lines.append("")
 
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text("\n".join(lines), encoding="utf-8")
+    # utf-8-sig: the BOM makes Windows tools decode titles like "2½" or "clichéd" as UTF-8.
+    path.write_text("\n".join(lines), encoding="utf-8-sig")
 
 
 # --------------------------------------------------------------------------
 
-def main() -> int:
-    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--queries", type=Path, default=ROOT / "queries" / "setup_b")
-    parser.add_argument("--depths", default="20,50,100", help="comma-separated X values to rerank")
-    parser.add_argument("--candidates", type=int, default=100, help="first-stage depth")
-    parser.add_argument("--first-stage", type=Path, help="rerank a saved run instead of querying Solr")
-    parser.add_argument("--tag", default="CE_B", help="run id prefix; X is appended")
-    parser.add_argument("--model", default=MODEL_NAME)
-    parser.add_argument("--max-length", type=int, default=MAX_LENGTH)
-    parser.add_argument("--words", type=int, default=150, help="passage length in words")
-    parser.add_argument("--overlap", type=int, default=30, help="words shared with the previous passage")
-    parser.add_argument("--batch-size", type=int, default=32)
-    parser.add_argument("--runs", type=Path, default=ROOT / "runs")
-    parser.add_argument("--report", type=Path, default=REPORT)
-    parser.add_argument("--collection", type=Path, default=COLLECTION)
-    parser.add_argument("--qrels", type=Path, default=common.DEFAULT_QRELS)
-    parser.add_argument("--uri", default=DEFAULT_SOLR_URI)
-    parser.add_argument("--solr-collection", default=DEFAULT_COLLECTION)
-    args = parser.parse_args()
+def load_saved(args, needs: dict):
+    """Rebuild first stage, reranked lists, timings and titles from saved runs."""
+    before_path = args.first_stage or args.runs / "B100.run"
+    if not before_path.exists():
+        raise SystemExit(f"--from-runs needs {before_path}")
+    first = first_stage_run(before_path, args.candidates)
+    after: dict[str, dict[str, list[tuple[int, float]]]] = {}
+    timings: dict[str, dict[str, dict]] = {}
+    titles: dict[int, str] = {}
+    for depth in args.depths:
+        run_id = f"{args.tag}{depth}"
+        after[run_id], timings[run_id] = {}, {}
+        for qid in needs:
+            path = args.runs / f"{run_id}_{qid}.json"
+            if not path.exists():
+                raise SystemExit(f"--from-runs needs {path}")
+            saved = json.loads(path.read_text(encoding="utf-8"))
+            after[run_id][qid] = [(r["movie_id"], r["score"]) for r in saved["results"]]
+            timings[run_id][qid] = {"first_stage_ms": saved["first_stage_ms"],
+                                    "rerank_ms": saved["rerank_ms"], "pairs": saved["pairs_scored"]}
+            titles.update({r["movie_id"]: f"{r['title']} ({r['year']})" for r in saved["results"]})
+    return first, after, timings, titles
 
-    args.depths = sorted({int(x) for x in args.depths.split(",")})
-    if args.overlap >= args.words:
-        parser.error("--overlap must be smaller than --words")
-    if max(args.depths) > args.candidates:
-        parser.error("a rerank depth cannot exceed --candidates")
 
-    needs = {}
-    for path in sorted(args.queries.glob("Q*.json")):
-        need = json.loads(path.read_text(encoding="utf-8"))
-        needs[need["qid"]] = need
-    if not needs:
-        parser.error(f"no Q*.json in {args.queries}")
-
+def score_and_rerank(args, needs: dict):
+    """Run the first stage, score with the cross-encoder and write the runs."""
     # 1. First stage
     first: dict[str, list[tuple[int, float]]] = {}
     first_ms: dict[str, float | None] = {}
@@ -422,6 +422,48 @@ def main() -> int:
                 json.dumps(output, indent=2, ensure_ascii=False), encoding="utf-8")
             print(f"{run_id} {qid}: {pairs} pairs, {rerank_ms:.0f} ms")
         write_run(rankings, args.runs / f"{run_id}.run", run_id)
+    return first, after, timings, titles
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--queries", type=Path, default=ROOT / "queries" / "setup_b")
+    parser.add_argument("--depths", default="20,50,100", help="comma-separated X values to rerank")
+    parser.add_argument("--candidates", type=int, default=100, help="first-stage depth")
+    parser.add_argument("--first-stage", type=Path, help="rerank a saved run instead of querying Solr")
+    parser.add_argument("--tag", default="CE_B", help="run id prefix; X is appended")
+    parser.add_argument("--model", default=MODEL_NAME)
+    parser.add_argument("--max-length", type=int, default=MAX_LENGTH)
+    parser.add_argument("--words", type=int, default=150, help="passage length in words")
+    parser.add_argument("--overlap", type=int, default=30, help="words shared with the previous passage")
+    parser.add_argument("--batch-size", type=int, default=32)
+    parser.add_argument("--runs", type=Path, default=ROOT / "runs")
+    parser.add_argument("--report", type=Path, default=REPORT)
+    parser.add_argument("--collection", type=Path, default=COLLECTION)
+    parser.add_argument("--qrels", type=Path, default=common.DEFAULT_QRELS)
+    parser.add_argument("--uri", default=DEFAULT_SOLR_URI)
+    parser.add_argument("--solr-collection", default=DEFAULT_COLLECTION)
+    parser.add_argument("--from-runs", action="store_true",
+                        help="rebuild the report from the saved runs, without Solr or the model")
+    args = parser.parse_args()
+
+    args.depths = sorted({int(x) for x in args.depths.split(",")})
+    if args.overlap >= args.words:
+        parser.error("--overlap must be smaller than --words")
+    if max(args.depths) > args.candidates:
+        parser.error("a rerank depth cannot exceed --candidates")
+
+    needs = {}
+    for path in sorted(args.queries.glob("Q*.json")):
+        need = json.loads(path.read_text(encoding="utf-8"))
+        needs[need["qid"]] = need
+    if not needs:
+        parser.error(f"no Q*.json in {args.queries}")
+
+    if args.from_runs:
+        first, after, timings, titles = load_saved(args, needs)
+    else:
+        first, after, timings, titles = score_and_rerank(args, needs)
 
     # Evaluation
     qrels = common.load_qrels(args.qrels)

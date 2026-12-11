@@ -1,0 +1,395 @@
+{
+  "system": "cross_encoder_rerank",
+  "run_id": "CE_B50",
+  "qid": "Q5",
+  "need": "Robert De Niro stars in a film about the loyalties and conflicts within an Italian-American Mafia family.",
+  "source": "story",
+  "model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+  "rerank_depth": 50,
+  "passage_words": 150,
+  "passage_overlap": 30,
+  "first_stage": "setup_b",
+  "first_stage_ms": 44.615,
+  "rerank_ms": 5735.657,
+  "pairs_scored": 278,
+  "results": [
+    {
+      "rank": 1,
+      "movie_id": 398978,
+      "title": "The Irishman",
+      "year": 2019,
+      "first_stage_rank": 4,
+      "score": -2.49941086769104,
+      "best_passage": "In a nursing home , elderly Irish American World War II veteran Frank Sheeran narrates his time as a hitman for the Italian-American Mafia . In 1950s Philadelphia , Sheeran works as a union delivery truck driver, where he starts selling some of the meat shipments to a local Philadelphia Italian American gangster known as \"Skinny Razor,\" a member of the Philadelphia crime family headed by Angelo Bruno . After the delivery company accuses Sheeran of theft, union lawyer Bill Bufalino gets the case dismissed when Sheeran refuses to name his customers to the judge. Bill introduces Sheeran to his cousin Russell Bufalino , head of his namesake crime family in Northeastern Pennsylvania. Sheeran begins to carry out jobs for him, as well as members of the South Philadelphia underworld, including \"painting houses,\" a euphemism for contract killing. Sheeran is soon introduced to Jimmy Hoffa , head of the International"
+    },
+    {
+      "rank": 2,
+      "movie_id": 977294,
+      "title": "Tin Soldier",
+      "year": 2025,
+      "first_stage_rank": 2,
+      "score": -3.0869791507720947,
+      "best_passage": "Tin Soldier is an action-thriller film about a former soldier who infiltrates a dangerous cult led by a charismatic leader (Foxx) to rescue his wife and confront his past. The film follows Eastwood’s character, Nash Cavanaugh, as he teams up with military operative (De Niro) to take down the cult known as “The Bokushi”, which preys on army veterans."
+    },
+    {
+      "rank": 3,
+      "movie_id": 1607,
+      "title": "A Bronx Tale",
+      "year": 1993,
+      "first_stage_rank": 8,
+      "score": -3.3470966815948486,
+      "best_passage": "In 1960, nine-year-old Calogero lives in Belmont , a working-class Italian-American neighborhood in the Bronx with his father Lorenzo, a Surface Transit (later MTA ) bus driver, and his mother Rosina. Calogero becomes enamored of the Mafia presence in his neighborhood, led by local boss Sonny. One day, Calogero witnesses Sonny shoot and kill a man who was assaulting his friend. Calogero keeps quiet when questioned by police detectives. Sonny's men offer Lorenzo a better-paying job, but preferring a law-abiding life, he politely declines. Sonny befriends Calogero and nicknames him \"C.\" Calogero earns tips working in Sonny's bar and throwing dice , but is admonished by Lorenzo when he discovers the cash that his son has earned. Lorenzo returns the money to Sonny and warns him to keep away from Calogero. Eight years later, 17-year-old Calogero has been visiting Sonny regularly without his father's knowledge. Calogero is part of a"
+    },
+    {
+      "rank": 4,
+      "movie_id": 769,
+      "title": "GoodFellas",
+      "year": 1990,
+      "first_stage_rank": 3,
+      "score": -3.587029218673706,
+      "best_passage": "In 1955, teenager Henry Hill becomes enamored by the criminal life and Mafia presence in East New York , a working class Italian American neighborhood in Brooklyn , New York City . He begins working for local caporegime Paulie Cicero and his associates Jimmy Conway, an Irish American truck hijacker and gangster, and Tommy DeVito, a fellow juvenile delinquent predisposed to violence. Henry begins as a fence for Jimmy, gradually working his way up to more serious crimes. In 1965, Henry starts dating Karen Friedman , a Jewish American woman who is initially confused by Henry's criminal activities. She is soon seduced by Henry's glamorous lifestyle and marries him despite the disapproval of her parents. Henry, Tommy, and Jimmy manage to excel in carjacking and stealing cargo trucks from JFK Airport , and eventually, they commit the Air France robbery in 1967. On June 11, 1970, Billy Batts , a"
+    },
+    {
+      "rank": 5,
+      "movie_id": 112205,
+      "title": "The Family",
+      "year": 2013,
+      "first_stage_rank": 1,
+      "score": -4.633402347564697,
+      "best_passage": "the fertilizer pump causing his brown water. The screening takes a turn when, instead of Some Came Running , which is the scheduled film, they watch Goodfellas instead. Throughout the film, Giovanni expresses a desire to talk about his life as a mobster. The debate after the film prompts him to tell his story to the audience. Feeling the cover has been compromised, Stansfield gives the order to relocate the family again. Meanwhile, the school detects Warren's activities so that he decides to leave town with a fake passport to establish his own Mafia family in Paris, afraid that the FBI will drop the family's protection. At the train station, he sees seven hitmen arrive and head for town. He returns home to warn his family. Henri breaks up with Belle, which causes her to contemplate suicide, but she stops when she sees the hitmen enter the police station and"
+    },
+    {
+      "rank": 6,
+      "movie_id": 240,
+      "title": "The Godfather Part II",
+      "year": 1974,
+      "first_stage_rank": 6,
+      "score": -5.131563186645508,
+      "best_passage": "Vito In 1901, nine-year-old Vito Andolini escapes from Corleone , Sicily , in the Kingdom of Italy to New York City after mafia chieftain Don Ciccio kills the rest of his family. An immigration officer accidentally registers him as Vito Corleone. By 1917 Vito is married in Little Italy and has an infant son, Sonny . Black Hand extortionist Don Fanucci preys on the neighborhood, costing Vito his grocery store job. He begins stealing for a living with his neighbor Peter Clemenza and has three more children: Fredo , Michael , and Connie . Vito, Clemenza and Salvatore Tessio sell stolen dresses door-to-door. Fanucci demands payoffs of $200 each from Vito and his partners. Vito doubts Fanucci's muscle and decides to offer less. He meets Fanucci and offers $100, which Fanucci grudgingly accepts. Emboldened, Vito tracks Fanucci back to his apartment and shoots and kills him. Vito's reputation spreads, and"
+    },
+    {
+      "rank": 7,
+      "movie_id": 819,
+      "title": "Sleepers",
+      "year": 1996,
+      "first_stage_rank": 20,
+      "score": -6.853667259216309,
+      "best_passage": "Two gangsters seek revenge on the state jail worker who during their stay at a youth prison sexually abused them. A sensational court hearing takes place to charge him for the crimes."
+    },
+    {
+      "rank": 8,
+      "movie_id": 311,
+      "title": "Once Upon a Time in America",
+      "year": 1984,
+      "first_stage_rank": 24,
+      "score": -7.275086879730225,
+      "best_passage": "A former Prohibition-era Jewish gangster returns to the Lower East Side of Manhattan over thirty years later, where he once again must confront the ghosts and regrets of his old life."
+    },
+    {
+      "rank": 9,
+      "movie_id": 524,
+      "title": "Casino",
+      "year": 1995,
+      "first_stage_rank": 5,
+      "score": -7.625784397125244,
+      "best_passage": "In Las Vegas, two best friends--a casino executive and a Mafia enforcer--compete for a gambling empire and a fast-living, fast-loving socialite."
+    },
+    {
+      "rank": 10,
+      "movie_id": 664469,
+      "title": "Amsterdam",
+      "year": 2022,
+      "first_stage_rank": 11,
+      "score": -7.947677135467529,
+      "best_passage": "In the 1930s, three friends—a doctor, a nurse, and an attorney—witness a murder, become suspects themselves and uncover one of the most outrageous plots in American history."
+    },
+    {
+      "rank": 11,
+      "movie_id": 117,
+      "title": "The Untouchables",
+      "year": 1987,
+      "first_stage_rank": 13,
+      "score": -8.066761016845703,
+      "best_passage": "In 1930, during Prohibition , the notorious gangland boss Al Capone supplies illegal liquor and controls most of Chicago . Bureau of Prohibition agent Eliot Ness has been tasked with halting Capone's activities by hitting a warehouse with crates shipped from Canada , but his first attempt at a liquor raid fails due to corrupt policemen alerting Capone. He soon encounters veteran Irish-American officer James Malone, who opposes the rampant corruption and offers to help Ness, suggesting that they find a man from the police academy who is not yet under Capone's influence and still believes in the idealistic aspects of law enforcement. They recruit Italian-American trainee George Stone (born Giuseppe Petri) for his superior marksmanship and integrity. Joined by accountant Oscar Wallace, they successfully raid a Capone liquor warehouse and start to gain positive publicity, with the press dubbing them The Untouchables . During an organizational dinner team meeting,"
+    },
+    {
+      "rank": 12,
+      "movie_id": 23631,
+      "title": "Machete",
+      "year": 2010,
+      "first_stage_rank": 34,
+      "score": -8.16441822052002,
+      "best_passage": "After being set-up and betrayed by the man who hired him to assassinate a Texas Senator, an ex-Federale launches a brutal rampage of revenge against his former boss."
+    },
+    {
+      "rank": 13,
+      "movie_id": 2749,
+      "title": "15 Minutes",
+      "year": 2001,
+      "first_stage_rank": 7,
+      "score": -8.326680183410645,
+      "best_passage": "When Eastern European criminals Oleg and Emil come to New York City to pick up their share of a heist score, Oleg steals a video camera and starts filming their activities, both legal and illegal. When they learn how the American media circus can make a remorseless killer look like the victim and make them rich, they target media-savvy NYPD Homicide Detective Eddie Flemming and media-naive FDNY Fire Marshal Jordy Warsaw, the cops investigating their murder and torching of their former criminal partner, filming everything to sell to the local tabloid TV show \"Top Story.\""
+    },
+    {
+      "rank": 14,
+      "movie_id": 1578,
+      "title": "Raging Bull",
+      "year": 1980,
+      "first_stage_rank": 14,
+      "score": -8.658904075622559,
+      "best_passage": "In 1941, Jake LaMotta is a young up-and-coming middleweight boxer who suffers his first loss to Jimmy Reeves after a controversial decision. Jake's brother Joey discusses a potential shot for the middleweight title with one of his Mafia connections, Salvy Batts. However, Jake repeatedly refuses the Mafia's help, wanting to win the championship on his own terms. Jake spots a 15-year-old girl named Vickie at a swimming pool in his Bronx neighborhood. He eventually pursues a relationship with her, despite him being already married and her being underage. In 1943, Jake defeats Sugar Ray Robinson , and has a rematch three weeks later. Despite Jake dominating Robinson during the bout, the judges surprisingly rule in favor of Robinson, who Joey feels won only because he was enlisting in the Army the following week. By 1945, Jake marries Vickie, but he is controlling and domineering over her, and suspicious that she"
+    },
+    {
+      "rank": 15,
+      "movie_id": 77663,
+      "title": "Killing Season",
+      "year": 2013,
+      "first_stage_rank": 10,
+      "score": -8.763664245605469,
+      "best_passage": "Two veterans of the Bosnian War, one American, one Serbian, clash in the remote Smoky Mountain wilderness."
+    },
+    {
+      "rank": 16,
+      "movie_id": 949,
+      "title": "Heat",
+      "year": 1995,
+      "first_stage_rank": 41,
+      "score": -9.008838653564453,
+      "best_passage": "Neil McCauley, a Los Angeles professional thief, and his crew—Chris Shiherlis, Michael Cheritto, Gilbert Trejo, and new recruit Waingro—rob $1.6 million in bearer bonds from an armored car. Waingro, who unbeknownst to McCauley is an active serial killer who targets underaged prostitutes , kills a guard without provocation, forcing the crew to kill two other guards. McCauley plans to kill Waingro in retribution for the guards' deaths, but Waingro escapes. LAPD Robbery Homicide Detective Lieutenant Vincent Hanna and his team investigate the robbery. Hanna, a dedicated lawman and former Marine , has a strained relationship with his third wife, Justine, and struggles to connect with his stepdaughter, Lauren. McCauley, who lives a solitary life, begins a relationship with Eady, a graphic designer who is new to Los Angeles and has no local connections. McCauley's fence Nate suggests selling the stolen bonds to their original owner, money launderer Roger Van Zant."
+    },
+    {
+      "rank": 17,
+      "movie_id": 62838,
+      "title": "New Year's Eve",
+      "year": 2011,
+      "first_stage_rank": 19,
+      "score": -9.203103065490723,
+      "best_passage": "The lives of several couples and singles in New York intertwine over the course of New Year's Eve."
+    },
+    {
+      "rank": 18,
+      "movie_id": 5851,
+      "title": "Showtime",
+      "year": 2002,
+      "first_stage_rank": 33,
+      "score": -9.366960525512695,
+      "best_passage": "A spoof of buddy cop movies where two very different cops are forced to team up on a new reality based T.V. cop show."
+    },
+    {
+      "rank": 19,
+      "movie_id": 475557,
+      "title": "Joker",
+      "year": 2019,
+      "first_stage_rank": 25,
+      "score": -9.405486106872559,
+      "best_passage": "During the 1980s, a failed stand-up comedian is driven insane and turns to a life of crime and chaos in Gotham City while becoming an infamous psychopathic crime figure."
+    },
+    {
+      "rank": 20,
+      "movie_id": 10555,
+      "title": "Shark Tale",
+      "year": 2004,
+      "first_stage_rank": 42,
+      "score": -9.461942672729492,
+      "best_passage": "selfishness and dumps Lola, who reacts violently. Oscar visits the Whale Wash with gifts for Angie, only to discover that Don Lino has kidnapped her with Lola's help as revenge for being dumped. Don Lino threatens to eat Angie if Oscar does not give up his act and surrender, but Lenny \"eats\" Angie to save her. He soon regurgitates her, inadvertently exposing his true shark self to Don Lino. Believing that he turned his son against him, an enraged Don Lino chases Oscar through the reef. Oscar flees to the Whale Wash, accidentally trapping Lenny in the machinery before also trapping Don Lino. Everyone cheers for Oscar, but he finally confesses the truth behind Frankie's death while urging Don Lino to respect Lenny's lifestyle and not commit the same mistakes he made. A regretful Don Lino reconciles with Lenny and accepts him for who he is. Oscar forsakes all the"
+    },
+    {
+      "rank": 21,
+      "movie_id": 68,
+      "title": "Brazil",
+      "year": 1985,
+      "first_stage_rank": 39,
+      "score": -9.60055923461914,
+      "best_passage": "Low-level bureaucrat Sam Lowry escapes the monotony of his day-to-day life through a recurring daydream of himself as a virtuous hero saving a beautiful damsel. Investigating a case that led to the wrongful arrest and eventual death of an innocent man instead of wanted terrorist Harry Tuttle, he meets the woman from his daydream, and in trying to help her gets caught in a web of mistaken identities, mindless bureaucracy and lies."
+    },
+    {
+      "rank": 22,
+      "movie_id": 51876,
+      "title": "Limitless",
+      "year": 2011,
+      "first_stage_rank": 37,
+      "score": -9.646052360534668,
+      "best_passage": "The life of an unsuccessful writer is transformed by a top-secret 'smart drug' that allows him to use 100% of his brain and become a perfect version of himself. His enhanced abilities soon attract shadowy forces that threaten his new life."
+    },
+    {
+      "rank": 23,
+      "movie_id": 103,
+      "title": "Taxi Driver",
+      "year": 1976,
+      "first_stage_rank": 26,
+      "score": -9.737282752990723,
+      "best_passage": "In New York City , former Marine and Vietnam War veteran Travis Bickle takes a job as a night-shift taxi driver to cope with his chronic insomnia and loneliness, frequently visiting adult movie theaters on his breaks, and keeping a diary in which he consciously attempts to include aphorisms such as \"you're only as healthy as you feel\". He becomes disgusted with the crime and urban decay that he witnesses regularly in the city and dreams about getting \"the scum off the streets\", recording these dreams in his diary. His narration throughout the film is largely conveyed through voice-over excerpts from his diary, which reveal his deteriorating mental state and deepening alienation from society. Travis becomes infatuated with Betsy, a campaign worker for Senator Charles Palantine, who is running for president. Travis enters the campaign office where she works and asks her to join him for coffee, to which she"
+    },
+    {
+      "rank": 24,
+      "movie_id": 49021,
+      "title": "Killer Elite",
+      "year": 2011,
+      "first_stage_rank": 28,
+      "score": -9.941184997558594,
+      "best_passage": "Based on a shocking true story, Killer Elite pits two of the world’s most elite operatives—Danny, an ex-special ops agent and Hunter, his longtime mentor—against the cunning leader of a secret military society. Covering the globe from Australia to Paris, London and the Middle East, Danny and Hunter are plunged into a highly dangerous game of cat and mouse—where the predators become the prey."
+    },
+    {
+      "rank": 25,
+      "movie_id": 466420,
+      "title": "Killers of the Flower Moon",
+      "year": 2023,
+      "first_stage_rank": 18,
+      "score": -9.974172592163086,
+      "best_passage": "around for his remaining family. Mollie leaves Ernest after he refuses to admit to poisoning her. A radio drama years later reveals the Shoun brothers were implicated in other \"wasting deaths\" but never prosecuted due to lack of evidence; Byron was tried as an accomplice to Anna's murder but served no prison time due to a hung jury ; [ d ] Hale and Ernest were sentenced to life imprisonment but later paroled despite Osage protests; and Mollie died of diabetes-related complications in 1937 at the age of 50, her obituary stating that she was buried with her parents, sisters, and daughter while making no mention of the Osage murders."
+    },
+    {
+      "rank": 26,
+      "movie_id": 9992,
+      "title": "Arthur and the Invisibles",
+      "year": 2006,
+      "first_stage_rank": 31,
+      "score": -9.982283592224121,
+      "best_passage": "they are attacked on two occasions by Maltazard's soldiers. In Necropolis, Selenia kisses Arthur, marking him as her husband and potential successor, and confronts Maltazard alone. When Maltazard learns that she has already kissed Arthur and thus can no longer give him her powers and cure his corruption, he imprisons all three, who discover a Minimoy form of Archibald. Thereafter Arthur and his grandfather escape and return to human form, with little time to spare before Maltazard's flood reaches the Minimoys. With the help of Mino, a royal advisor's long-lost son, Arthur redirects the flood to Necropolis, whereupon Maltazard abandons Necropolis and his son, and the water ejects the rubies above ground. Archibald pays Davido with one ruby; and when he tries to take them all, the Bogo Matassalai capture him and give him to the authorities. Arthur asks Selenia to wait for his return, and her agreement to do so ends the film."
+    },
+    {
+      "rank": 27,
+      "movie_id": 2270,
+      "title": "Stardust",
+      "year": 2007,
+      "first_stage_rank": 12,
+      "score": -10.015434265136719,
+      "best_passage": "In a countryside town bordering on a magical land, a young man makes a promise to his beloved that he'll retrieve a fallen star by venturing into the magical realm. His journey takes him into a world beyond his wildest dreams and reveals his true identity."
+    },
+    {
+      "rank": 28,
+      "movie_id": 184,
+      "title": "Jackie Brown",
+      "year": 1997,
+      "first_stage_rank": 38,
+      "score": -10.039934158325195,
+      "best_passage": "the back, ambush him and shoot him dead. With Ordell, Louis, and Melanie dead, the charges against Jackie are dropped, and she plans a trip to Madrid . Max declines an invitation to join her. They kiss goodbye and he watches her drive away."
+    },
+    {
+      "rank": 29,
+      "movie_id": 693,
+      "title": "Meet the Fockers",
+      "year": 2004,
+      "first_stage_rank": 27,
+      "score": -10.054146766662598,
+      "best_passage": "arrests him as well. Greg, Jack and Bernie are released from jail by Judge Ira, a client of Roz's. Before they leave, Greg asks Jack and Bernie to stop their feud. Jack admits that he made a mistake regarding Jorge and explains his career in the CIA to Bernie before apologizing for his actions. Greg and Pam are married that weekend by her former fiancé Kevin, now an ordained interfaith minister. Jack reviews hidden camera footage to find each of the Fockers jeopardizing the Ferber method."
+    },
+    {
+      "rank": 30,
+      "movie_id": 291870,
+      "title": "Dirty Grandpa",
+      "year": 2016,
+      "first_stage_rank": 36,
+      "score": -10.076309204101562,
+      "best_passage": "he gets on the bus with her, while David and Dick, previously estranged, reconnect. Dick goes to his house in Boca Raton and finds Lenore there waiting for him, and they have sex. Dick and Lenore get married and have a baby boy named Richard Jr., and Jason and Shadia are named the godparents."
+    },
+    {
+      "rank": 31,
+      "movie_id": 64807,
+      "title": "Grudge Match",
+      "year": 2013,
+      "first_stage_rank": 15,
+      "score": -10.09113597869873,
+      "best_passage": "he and Lightning view a performance by Kid on Dancing with the Stars and quickly deduce that he is having sex with his partner. As well, Dante tries to set up another grudge match between Mike Tyson and Evander Holyfield . Holyfield refuses several increasingly higher offers to fight Tyson before showing interest when Slate offers Holyfield a role in a fourth Hangover film. Tyson, frustrated by this, approaches Dante angrily before the scene ends."
+    },
+    {
+      "rank": 32,
+      "movie_id": 39451,
+      "title": "Little Fockers",
+      "year": 2010,
+      "first_stage_rank": 22,
+      "score": -10.09157657623291,
+      "best_passage": "Godfocker\". Despite Greg reluctantly accepting the role, Jack remains skeptical and begins to suspect Greg of infidelity when he sees him with drug representative Andi Garcia, who openly flirts with him. The presence of Sustengo, an erectile dysfunction drug that Greg promotes as a side job , also prompts Jack to think that he is no longer sexually attracted to Pam. Furthermore, he starts to doubt his ability to provide for his family when he is initially reluctant to enroll his children in a private school. During a medical conference promoting Sustengo, Greg meets Bob at a bar and he tells him of Jack's original intention to name him \"The Bobfather\" as his successor. His relief and happiness with leaving Jack's family makes Greg slightly uncomfortable. Meanwhile, Jack tries to convince Pam to consider divorcing Greg and renewing her relationship with her ex-fiancé Kevin Rawley, whom Jack thinks is more"
+    },
+    {
+      "rank": 33,
+      "movie_id": 82693,
+      "title": "Silver Linings Playbook",
+      "year": 2012,
+      "first_stage_rank": 30,
+      "score": -10.09418773651123,
+      "best_passage": "After losing his job and wife, and spending time in an institution, a former teacher winds up living with his parents. He wants to rebuild his life and reconcile with his wife, but his father would be happy if he shared his obsession with the Philadelphia Eagles. Things get complicated when he meets Tiffany Maxwell who offers to help him reconnect with his wife if he will do something very important for her in exchange."
+    },
+    {
+      "rank": 34,
+      "movie_id": 1597,
+      "title": "Meet the Parents",
+      "year": 2000,
+      "first_stage_rank": 9,
+      "score": -10.165822982788086,
+      "best_passage": "still believes that Greg is an unsuitable husband for Pam, but Dina lectures him about his consistent disapproval of any man whom Pam brings home. After hearing Pam make a heartfelt phone call to Greg, apologizing for not sticking up for him, Jack realizes that she truly loves him. Jack rushes to the airport and convinces security to release Greg. The two make peace with each other, and Greg admits his fear of not living up to Jack's unattainable standards. After ensuring Greg's loyalty and devotion to Pam, Jack finally accepts him and asks him to be his son-in-law. After returning to the Byrneses' home, Greg proposes to Pam while Jack and Dina listen from their bedroom, agreeing that they should now meet his parents. After Debbie's wedding, Jack views footage of Greg recorded by hidden cameras that he had placed around the house, but when Greg finds one of the cameras, he vents his frustrations with Jack."
+    },
+    {
+      "rank": 35,
+      "movie_id": 11778,
+      "title": "The Deer Hunter",
+      "year": 1978,
+      "first_stage_rank": 17,
+      "score": -10.18414306640625,
+      "best_passage": "Three steelworkers enlist in the army and are sent to Vietnam, one leaving behind a rushed marriage, the others a shared love. What they encounter during the war changes their lives forever."
+    },
+    {
+      "rank": 36,
+      "movie_id": 425001,
+      "title": "The War with Grandpa",
+      "year": 2020,
+      "first_stage_rank": 16,
+      "score": -10.235437393188477,
+      "best_passage": "but learns that he has already checked out and his Lyft driver Chuck has taken him to his old house. Peter decides to make amends and begs Ed to move back in with the family. The two finally reconcile, as Sally listens. As time passes, Ed and Peter seem to finally be getting along until Ed leaves one day to be with Diane, with whom he is now in a relationship. Peter looks on angrily, declaring a war on both of them as they leave."
+    },
+    {
+      "rank": 37,
+      "movie_id": 257211,
+      "title": "The Intern",
+      "year": 2015,
+      "first_stage_rank": 21,
+      "score": -10.368330001831055,
+      "best_passage": "someone outside the company, as her investors fear that she is unable to cope with the unexpectedly high workload. Believing it will give her more time at home with her family, Jules gives in to the pressure. She has Ben accompany her on a business trip to San Francisco to interview a potential CEO candidate. While there, Jules reveals that she knows about Matt's infidelity, but has not confronted him about it, as she is not ready to deal with it. To buy herself time to save her marriage, Jules decides to hire the prospective CEO, but Ben urges her to think about how much effort and passion she has used to build About the Fit . Matt unexpectedly drops in at Jules's office to try to persuade her to reconsider hiring a CEO as well. He also confesses to the infidelity, saying that the affair is over. Sorry and"
+    },
+    {
+      "rank": 38,
+      "movie_id": 75638,
+      "title": "Red Lights",
+      "year": 2012,
+      "first_stage_rank": 40,
+      "score": -10.376407623291016,
+      "best_passage": "the time. Bloodied and pushed to his limit, Buckley storms the auditorium to confront Silver. As the two argue, more electrical disturbances occur and the stage begins to shake. However, Silver is confused by the occurrences and it is revealed Buckley is telekinetic and the destruction around him has been a side effect of his emotional state. Buckley reveals that he has been working as a paranormal debunker in hopes of finding someone else like him or another explanation. Buckley tosses a coin at Silver's face, which he instinctively catches, revealing to the audience that he can see. Buckley leaves the theater, and through narration expresses regret for not telling Matheson the truth about his abilities while she was alive, as it could have comforted her to know that \"there is more.\" Hoping she and her son can be together again in death, Buckley goes to the hospital and turns"
+    },
+    {
+      "rank": 39,
+      "movie_id": 1598,
+      "title": "Cape Fear",
+      "year": 1991,
+      "first_stage_rank": 23,
+      "score": -10.386078834533691,
+      "best_passage": "quickly makes his presence known to Bowden. He explains that after learning to read in prison, he taught himself law and attempted several unsuccessful appeals of his case representing himself , implying that he knows about the hidden report. He soon begins to stalk and terrorize the Bowden family. After failing to pay Cady off, Bowden tries to have him charged for kidnapping and poisoning the family dog but is told by the authorities that there's no proof Cady is responsible. Cady then targets Lori Davis, a courthouse clerk, and rapes her. Davis refuses Bowden's pleas to report the attack after Cady reveals that he knows about her inappropriate flirtations with Bowden. Bowden hires private investigator Claude Kersek to discreetly follow Cady, but this fails when Cady confronts him in public. Impersonating her drama teacher, Cady approaches Dani and kisses her. When Bowden learns of this, he reluctantly agrees to"
+    },
+    {
+      "rank": 40,
+      "movie_id": 44113,
+      "title": "Stone",
+      "year": 2010,
+      "first_stage_rank": 35,
+      "score": -10.458066940307617,
+      "best_passage": "night, Lucetta leaves a message on Jack and Madylyn's answering machine. She shows up at the prison the next day to meet Jack, who rebuffs her. Lucetta phones Jack again, and they meet for lunch. They end up at Lucetta's home. After a few drinks, he sleeps with Lucetta. At prison, two guards arrive to escort Stone to the infirmary . While waiting for someone to see him, he witnesses another inmate brutally murdered. Jack goes to see Lucetta several more times for sex, but Jack tells her that no one can know about their relationship. One day, he tells Stone that he sent the report recommending early release. Stone follows this by admitting to having no remorse for the arson that got him convicted. The next morning, Jack asks the warden for Stone's report. The warden informs him that Stone's parole hearing is in an hour and that no"
+    },
+    {
+      "rank": 41,
+      "movie_id": 11978,
+      "title": "Men of Honor",
+      "year": 2000,
+      "first_stage_rank": 29,
+      "score": -10.582924842834473,
+      "best_passage": "Against formidable odds -- and an old-school diving instructor embittered by the U.S. Navy's new, less prejudicial policies -- Carl Brashear sets his sights on becoming the Navy's first African-American master diver in this uplifting true story. Their relationship starts out on the rocks, but fate ultimately conspires to bring the men together into a setting of mutual respect, triumph and honor."
+    },
+    {
+      "rank": 42,
+      "movie_id": 11005,
+      "title": "Awakenings",
+      "year": 1990,
+      "first_stage_rank": 32,
+      "score": -10.586918830871582,
+      "best_passage": "revolt by arguing his case to Sayer and the hospital administration. As Leonard becomes more agitated, Sayer notices that a number of facial and body tics begin to manifest , which Leonard has difficulty controlling. Although Dr. Sayer and the hospital staff are initially overjoyed by the success of L-DOPA in reviving a group of catatonic patients, they soon realize that the effects are only temporary. Leonard, the first to \"awaken\", is also the first to show signs of decline. His tics gradually worsen, his walk becomes a shuffle, and he begins to experience full-body spasms that severely limit his movement. Despite the pain, Leonard remains resolute. He asks Dr. Sayer to film him, hoping that his experience may one day contribute to research that helps others. Aware of his deteriorating condition, Leonard shares a final lunch with Paula. He tells her that he can no longer see her, but"
+    }
+  ]
+}

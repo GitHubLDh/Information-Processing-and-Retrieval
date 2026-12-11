@@ -1,0 +1,917 @@
+{
+  "system": "cross_encoder_rerank",
+  "run_id": "CE_B20",
+  "qid": "Q4",
+  "need": "An FBI agent investigates a series of murders by a serial killer in a crime film or thriller.",
+  "source": "story",
+  "model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+  "rerank_depth": 20,
+  "passage_words": 150,
+  "passage_overlap": 30,
+  "first_stage": "setup_b",
+  "first_stage_ms": 43.656,
+  "rerank_ms": 2541.444,
+  "pairs_scored": 118,
+  "results": [
+    {
+      "rank": 1,
+      "movie_id": 339527,
+      "title": "Solace",
+      "year": 2015,
+      "first_stage_rank": 1,
+      "score": 5.812438488006592,
+      "best_passage": "FBI Agent Joe Merriwether and criminal psychologist Dr Katherine Cowles are investigating a series of murders committed with elaborate methods. With little progress, Merriwether decides he needs to consult with a former colleague, and psychic, Dr John Clancy. Clancy has lived in isolation since the death of his daughter two years before. He is capable of seeing the future, or possibilities of futures, from a mere touch of a person. Merriwether seems unable to convince Clancy to take part in the case, but when Cowles enters and touches him on the shoulder after giving him the case files, he envisions a violent future event with blood spilling down Katherine's forehead, among other insights into her life. Clancy reluctantly agrees. Cowles' initial skepticism of his gift soon gives way. The victims are all found to have been suffering from terminal illnesses. Clancy realizes the killer has abilities exceeding his own. Merriwether"
+    },
+    {
+      "rank": 2,
+      "movie_id": 12395,
+      "title": "Thunderheart",
+      "year": 1992,
+      "first_stage_rank": 3,
+      "score": 3.1700611114501953,
+      "best_passage": "A young mixed-blood FBI agent is assigned to work with a cynical veteran investigator on a murder on a poverty-stricken Sioux reservation."
+    },
+    {
+      "rank": 3,
+      "movie_id": 10871,
+      "title": "Switchback",
+      "year": 1997,
+      "first_stage_rank": 4,
+      "score": 2.9495458602905273,
+      "best_passage": "After FBI agent Frank Lacrosse believes his son was kidnapped by a notorious serial killer, he travels to Amarillo, Texas, where he believes the murderer is in hiding. Although officially taken off the case because of its personal significance to him, Frank continues to pursue the killer, causing concern for local sheriff Buck Olmstead. When another victim pops up at a nearby car garage, Frank knows that he is as close as he'll ever be to tracking down the elusive killer."
+    },
+    {
+      "rank": 4,
+      "movie_id": 62835,
+      "title": "Colombiana",
+      "year": 2011,
+      "first_stage_rank": 18,
+      "score": 1.4898946285247803,
+      "best_passage": "his own family, but she admits that she does not care about the risk to his family. While she is spending the night with her American boyfriend, Danny Delanay, he takes a photo of her sleeping and then shows it to a friend, who then decides to run a background check on Cataleya, which alerts the FBI. Meanwhile, FBI agent James Ross is working to identify the killer behind more than twenty unsolved murders, all of which have cataleya orchids left behind. He gets a pin on Cataleya's photo from the background check and orders her arrest, but Cataleya escapes and reaches out to Emilio, only to find that Don Luis's operatives had, indeed, caused the brutal slaughter of Emilio and his entire family. She confronts Ross at his home and threatens to kill him and his entire family, forcing him to reach out to CIA agent Steve Richard, who"
+    },
+    {
+      "rank": 5,
+      "movie_id": 181283,
+      "title": "Child 44",
+      "year": 2015,
+      "first_stage_rank": 2,
+      "score": 1.278949499130249,
+      "best_passage": "Set in Stalin-era Soviet Union, a disgraced MGB agent is dispatched to investigate a series of child murders -- a case that begins to connect with the very top of party leadership."
+    },
+    {
+      "rank": 6,
+      "movie_id": 11322,
+      "title": "Public Enemies",
+      "year": 2009,
+      "first_stage_rank": 13,
+      "score": 1.0252907276153564,
+      "best_passage": "ambush of Dillinger at a hotel, and an FBI agent is killed by Baby Face Nelson , who escapes with Tommy Carroll . Purvis asks Hoover for additional, experienced agents to deal with the hardened killers. Intelligence officer Charles Winstead , of military background, subsequently arrives to assist Purvis. Police arrest Dillinger and his gang in Tucson, Arizona , after a fire breaks out in their Hotel Congress . Dillinger is extradited to Indiana, where Sheriff Lillian Holley locks him up in the Lake County Jail in Crown Point . Using a fake gun to escape, he is unable to see Frechette, who is under tight police surveillance. Dillinger learns that Frank Nitti 's associates won't help as the FBI has been prosecuting interstate crime thanks to him, imperiling Nitti's bookmaking racket . This severs Dillinger's ties with the Chicago Outfit , forcing him and Red Hamilton to seek money"
+    },
+    {
+      "rank": 7,
+      "movie_id": 12149,
+      "title": "Frailty",
+      "year": 2002,
+      "first_stage_rank": 9,
+      "score": 0.6913434267044067,
+      "best_passage": "Fenton Meiks visits FBI Agent Wesley Doyle's Dallas office and claims his brother Adam is behind the \"God's Hand\" serial killings that Doyle is investigating. Fenton says that Adam committed suicide, and Fenton buried him in a rose garden in their hometown of Thurman, Texas. The skeptical Doyle calls the Thurman Sheriff's office and learns that Fenton stole Adam's body earlier that day. Fenton begins recounting his childhood to Doyle. In the summer of 1979, Fenton and Adam live with their father, a local mechanic and a widower, in the groundskeeper's cottage just behind the rose garden. One night Meiks claims that an angel visited him and tasked their family with \"destroying\" demons disguised as humans on Earth. Fenton is confused and frightened by the story, whereas the younger Adam seems to believe Meiks. Guided by visions, Meiks acquires three \"holy\" weapons: an axe carved with the name \"Otis\", a"
+    },
+    {
+      "rank": 8,
+      "movie_id": 542130,
+      "title": "Waikiki",
+      "year": 1980,
+      "first_stage_rank": 5,
+      "score": 0.6057761907577515,
+      "best_passage": "The film is set in Waikiki, Hawaii. The main characters are two private detectives, one a laid-back Californian and the other a streetwise New Yorker. They team up to investigate a series of mysterious murders of young women occurring in the Waikiki area. The murders cause alarm in the community, and the detectives dive into the investigation, which includes visiting nightclubs, interacting with locals, and immersing themselves in the Hawaiian culture. As the story progresses, the detectives encounter danger, intrigue, and unexpected discoveries, getting closer to solving the mystery of the ruthless serial killer known as \"The Cane Field Murderer.\" [ 4 ]"
+    },
+    {
+      "rank": 9,
+      "movie_id": 3489,
+      "title": "88 Minutes",
+      "year": 2007,
+      "first_stage_rank": 8,
+      "score": 0.011444680392742157,
+      "best_passage": "In 1997, forensic psychiatrist Dr. Jack Gramm testifies at the trial of suspected serial killer Jon Forster. Gramm's testimony and expert psychiatric opinion are crucial in Forster's conviction for the attempted killing of Janie Cates and the murder of her twin sister Joanie, who was drugged with halothane , hanged upside down and killed after the murderer invaded the sisters' apartment. After receiving a guilty verdict from the jury, Forster taunts Gramm, saying, \"Tick-tock, Doc.\" Nine years later, as Forster's execution date approaches, several similar torture murders occur. Gramm, now teaching at the University of Washington , is questioned by a lawyer from the Attorney General 's office, as well as FBI Special Agent Frank Parks. The latest victim, Dale Morris, is revealed to be a former psychology student of Gramm's; they attended the same party on the previous night. On the way to his class, Gramm receives a phone"
+    },
+    {
+      "rank": 10,
+      "movie_id": 9411,
+      "title": "Fallen",
+      "year": 1998,
+      "first_stage_rank": 7,
+      "score": -0.28673720359802246,
+      "best_passage": "Homicide detective John Hobbes witnesses the execution of serial killer Edgar Reese. Soon after the execution the killings start again, and they are very similar to Reese's style."
+    },
+    {
+      "rank": 11,
+      "movie_id": 995926,
+      "title": "I, the Executioner",
+      "year": 2024,
+      "first_stage_rank": 10,
+      "score": -0.3268437385559082,
+      "best_passage": "Detective Seo Do-cheol's Violent Crimes Investigation Unit raids an illegal gambling den. Soon after, a viral video surfaces showing a masked killer executing a disgraced art professor who raped a female student, leading to her suicide. The police realize this is part of a disturbing pattern. Each victim was a perpetrator in a past crime, killed in the same way their victim had suffered. As similar killings emerge, the police suspect a serial killer is targeting those who escaped justice. A popular YouTuber named \"Editor Justice\" covers the murders, dubbing the killer \"Haechi\" and framing them as a vigilante exposing flaws in the legal system. Public support for Haechi grows after more videos go viral, including a warning that ex-convict Jeon Seok-woo, who killed a pregnant woman in a drunk driving incident, is the next target. Despite public outrage, Seo's team is ordered to protect Jeon. They succeed in moving"
+    },
+    {
+      "rank": 12,
+      "movie_id": 9437,
+      "title": "Kiss the Girls",
+      "year": 1997,
+      "first_stage_rank": 14,
+      "score": -0.6989917755126953,
+      "best_passage": "Washington D.C. Detective and forensic psychologist Dr Alex Cross is devastated to learn that his niece, Naomi, a college student in Durham, North Carolina , has been missing for four days, and he travels to Durham to investigate. Upon arrival, Cross learns that multiple young women are missing. He collaborates with Detectives Nick Ruskin and Davey Sikes, as well as FBI agents. They visit a crime scene in the woods where the body of one of the missing women has been found, murdered and tied to a tree. Meanwhile, Dr. Kate McTiernan, a doctor and kickboxer, is abducted from her home by a masked man who calls himself Casanova. She wakes up in a stone-walled room and is told by Casanova that he admires her talents and she won't suffer if she complies with his rules. Kate, however, is determined to escape. She discovers that other women are held captive"
+    },
+    {
+      "rank": 13,
+      "movie_id": 881164,
+      "title": "Boston Strangler",
+      "year": 2023,
+      "first_stage_rank": 19,
+      "score": -1.1914024353027344,
+      "best_passage": "In 1962, Boston Record American reporter Loretta McLaughlin investigates three cases of older women who were raped and murdered by strangulation in the Boston area. She confirms the victims all had stockings tied around their necks in a bow, probably connecting the crimes to a serial killer . The story angers Boston law enforcement as well as Loretta's boss, who plans to kill the report to protect the company. When a fourth victim is found, Loretta and fellow reporter Jean Cole decide to continue the investigation. The two women endure rampant sexism in their workplace and society. Loretta's marriage is strained by her long hours and her family is harassed. While writing the articles, Loretta coins the name \"the Boston Strangler\". A year later, a seventh woman named Sophie Clark is murdered. A neighbor encountered a man who could be the killer and she provides a vague description. Sophie was"
+    },
+    {
+      "rank": 14,
+      "movie_id": 3432,
+      "title": "Mr. Brooks",
+      "year": 2007,
+      "first_stage_rank": 6,
+      "score": -1.336507797241211,
+      "best_passage": "Earl Brooks, a respected businessman in Portland, Oregon , leads a secret life as a serial killer . Despite his effort to curb his \"killing addiction,\" Brooks succumbs to his id , Marshall, and kills a young couple in their bedroom. As part of his psychopathology , Brooks leaves each victim's bloody thumbprint on a lampshade, an act that spawned the nickname the \"Thumbprint Killer\". He follows a meticulous modus operandi , including fastidious preparation, cleansing the crime scene, posing the bodies, locking doors before departing, and even reciting the Serenity Prayer to help himself calm down. Brooks realizes later that the bedroom curtains were open during the murder, the open window facing an apartment building. Portland Police Homicide Detective Tracy Atwood is on the case, having trailed the Thumbprint Killer for a number of years. During her investigation she finds out that another serial killer that she previously caught,"
+    },
+    {
+      "rank": 15,
+      "movie_id": 261023,
+      "title": "Black Mass",
+      "year": 2015,
+      "first_stage_rank": 16,
+      "score": -2.0204977989196777,
+      "best_passage": "The FBI arrests the Angiulos, thus eliminating the remaining opposition to Whitey's power. Blinded by his past, Connolly grows closer to Whitey and the gang and even invites them to his house for a cookout. His wife, Marianne, sees negative changes in her husband as his agent-informant relationship with Whitey grows, including accepting expensive gifts and money from the gang. An associate, Brian Halloran, fears for his own life and goes to the FBI to report Whitey's involvement, much to Connolly's displeasure. Connolly then tells Whitey of Halloran's accusation, resulting in the murders of Halloran and an unnamed accomplice. Following his mother's death in 1985, Whitey's behavior becomes increasingly violent and unpredictable, deteriorating his informant relationship. Steve's prostitute stepdaughter, Deborah Hussey, insists that she rejected any matters to attack Whitey. Believing her, they go to an apartment complex, and Whitey kills Deborah in front of Steve. When \"bulldog\" prosecutor Fred"
+    },
+    {
+      "rank": 16,
+      "movie_id": 6498,
+      "title": "Nightwatch",
+      "year": 1994,
+      "first_stage_rank": 11,
+      "score": -2.813225746154785,
+      "best_passage": "Martin, a law student, takes up a job as a nightwatchman at a mortuary to fund his studies. But the mortuary harbours a dark secret, and he has to find the truth before he is implicated in a serial murder case."
+    },
+    {
+      "rank": 17,
+      "movie_id": 13572,
+      "title": "Twisted",
+      "year": 2004,
+      "first_stage_rank": 15,
+      "score": -2.8420908451080322,
+      "best_passage": "with the victim yet remains assigned to the case. A few days later, another of Shepard's numerous one-night stands is murdered and soon the police come to the conclusion that the killer is stalking Shepard. At Mills' insistence, Shepard remains on the case to bait out the killer. As investigations progress, Shepard keeps having alcoholic blackouts at night, having already had them on the nights of the two murders. She confides this to Mills, who encourages her to carry on. Shepard discovers a third murder, Cutler's defense attorney Ray Porter, whom she also had previously had sex with, who had summoned her via note to meet him that morning. Inspector Dale Becker focuses the investigation on Shepard herself, due to Shepard's fleeting sexual relationship with the victims and her occasional flashes of violent behaviour in the line of police duty. Shepard begins to fear that she is becoming like her"
+    },
+    {
+      "rank": 18,
+      "movie_id": 581528,
+      "title": "The Gangster, the Cop, the Devil",
+      "year": 2019,
+      "first_stage_rank": 12,
+      "score": -3.3526978492736816,
+      "best_passage": "After a man's car is hit by a stranger, the stranger kills him as he takes pictures of the damage to submit to his car insurance . Jung Tae-suk is a cop who goes through the crime scene and suspects it to be the work of a serial killer , but his commanding officer does not believe him. Jang Dong-soo is a crime boss who, while on his way home after a meeting, is hit by the same killer, who tries to kill him as well. A brutal fight ensues, leaving both of them injured. Finally, the killer escapes after hitting Dong-soo with his car. Dong-soo is admitted to the hospital, and his henchmen assume that the attack was committed by a rival gang, whom they counter-attack . However, Dong-soo believes the killer was not a rival gang member as his moves seemed to be random and purposeless. Tae-suk visits"
+    },
+    {
+      "rank": 19,
+      "movie_id": 15472,
+      "title": "The Girl with the Dragon Tattoo",
+      "year": 2009,
+      "first_stage_rank": 17,
+      "score": -3.7177915573120117,
+      "best_passage": "Vanger estate, discovers a list of names and numbers in Harriet's diary, linked to biblical verses. Salander, secretly accessing Blomkvist’s files, identifies the biblical references and joins Blomkvist, proposing they might relate to a series of unsolved murders connected to antisemitic motives within the Vanger family. Their investigation leads them to suspect Martin, Harriet’s brother, who eventually captures Blomkvist. In Martin's custody, Blomkvist learns of the serial murders conducted by Martin and his late father. Salander arrives in time to rescue Blomkvist, and Martin dies in a subsequent car crash. The duo discover that Harriet is alive in Australia , having escaped to avoid further abuse. Reunited with Henrik, she explains that she sent him annual pressed flowers as a signal that she was still alive. The film closes as Blomkvist, aided by Salander, publishes an exposé on Wennerström, which revitalises his career and leads to Wennerström’s downfall. Salander, having"
+    },
+    {
+      "rank": 20,
+      "movie_id": 112205,
+      "title": "The Family",
+      "year": 2013,
+      "first_stage_rank": 20,
+      "score": -3.9937376976013184,
+      "best_passage": "returns home to warn his family. Henri breaks up with Belle, which causes her to contemplate suicide, but she stops when she sees the hitmen enter the police station and kill officers. Maggie returns home, finds her children gone, and goes to ask the FBI surveillance team for help. Giovanni returns home and Maggie goes to speak with him, but sees the hitmen. She returns to the FBI safe house across the street. The hitmen blow up the family's house and kill neighbors who leave their homes to investigate. A gunfight ensues, which involves all family members. Maggie stabs a hitman after he raids the safe house and tries to sexually assault her. Belle kills a hitman who went to look for weapons in his car's trunk. Using weapons from the trunk, she shoots a hitman near the burning house. Warren also gets guns and shoots two hitmen while being"
+    },
+    {
+      "rank": 21,
+      "movie_id": 818397,
+      "title": "Memory",
+      "year": 2022,
+      "first_stage_rank": 21,
+      "score": -4.993737697601318,
+      "best_passage": null
+    },
+    {
+      "rank": 22,
+      "movie_id": 253306,
+      "title": "Housebound",
+      "year": 2014,
+      "first_stage_rank": 22,
+      "score": -5.993737697601318,
+      "best_passage": null
+    },
+    {
+      "rank": 23,
+      "movie_id": 934433,
+      "title": "Scream VI",
+      "year": 2023,
+      "first_stage_rank": 23,
+      "score": -6.993737697601318,
+      "best_passage": null
+    },
+    {
+      "rank": 24,
+      "movie_id": 602269,
+      "title": "The Little Things",
+      "year": 2021,
+      "first_stage_rank": 24,
+      "score": -7.993737697601318,
+      "best_passage": null
+    },
+    {
+      "rank": 25,
+      "movie_id": 65754,
+      "title": "The Girl with the Dragon Tattoo",
+      "year": 2011,
+      "first_stage_rank": 25,
+      "score": -8.993737697601318,
+      "best_passage": null
+    },
+    {
+      "rank": 26,
+      "movie_id": 347757,
+      "title": "Worry Dolls",
+      "year": 2016,
+      "first_stage_rank": 26,
+      "score": -9.993737697601318,
+      "best_passage": null
+    },
+    {
+      "rank": 27,
+      "movie_id": 15196,
+      "title": "Clue",
+      "year": 1985,
+      "first_stage_rank": 27,
+      "score": -10.993737697601318,
+      "best_passage": null
+    },
+    {
+      "rank": 28,
+      "movie_id": 11423,
+      "title": "Memories of Murder",
+      "year": 2003,
+      "first_stage_rank": 28,
+      "score": -11.993737697601318,
+      "best_passage": null
+    },
+    {
+      "rank": 29,
+      "movie_id": 693827,
+      "title": "Lansky",
+      "year": 2021,
+      "first_stage_rank": 29,
+      "score": -12.993737697601318,
+      "best_passage": null
+    },
+    {
+      "rank": 30,
+      "movie_id": 1082195,
+      "title": "The Order",
+      "year": 2024,
+      "first_stage_rank": 30,
+      "score": -13.993737697601318,
+      "best_passage": null
+    },
+    {
+      "rank": 31,
+      "movie_id": 974573,
+      "title": "Another Simple Favor",
+      "year": 2025,
+      "first_stage_rank": 31,
+      "score": -14.993737697601318,
+      "best_passage": null
+    },
+    {
+      "rank": 32,
+      "movie_id": 37233,
+      "title": "The Firm",
+      "year": 1993,
+      "first_stage_rank": 32,
+      "score": -15.993737697601318,
+      "best_passage": null
+    },
+    {
+      "rank": 33,
+      "movie_id": 86838,
+      "title": "Seven Psychopaths",
+      "year": 2012,
+      "first_stage_rank": 33,
+      "score": -16.99373769760132,
+      "best_passage": null
+    },
+    {
+      "rank": 34,
+      "movie_id": 9631,
+      "title": "The Negotiator",
+      "year": 1998,
+      "first_stage_rank": 34,
+      "score": -17.99373769760132,
+      "best_passage": null
+    },
+    {
+      "rank": 35,
+      "movie_id": 185349,
+      "title": "Murder101",
+      "year": 2014,
+      "first_stage_rank": 35,
+      "score": -18.99373769760132,
+      "best_passage": null
+    },
+    {
+      "rank": 36,
+      "movie_id": 467632,
+      "title": "Bad Samaritan",
+      "year": 2018,
+      "first_stage_rank": 36,
+      "score": -19.99373769760132,
+      "best_passage": null
+    },
+    {
+      "rank": 37,
+      "movie_id": 11022,
+      "title": "Narc",
+      "year": 2002,
+      "first_stage_rank": 37,
+      "score": -20.99373769760132,
+      "best_passage": null
+    },
+    {
+      "rank": 38,
+      "movie_id": 7485,
+      "title": "Shooter",
+      "year": 2007,
+      "first_stage_rank": 38,
+      "score": -21.99373769760132,
+      "best_passage": null
+    },
+    {
+      "rank": 39,
+      "movie_id": 9544,
+      "title": "FearDotCom",
+      "year": 2002,
+      "first_stage_rank": 39,
+      "score": -22.99373769760132,
+      "best_passage": null
+    },
+    {
+      "rank": 40,
+      "movie_id": 31001,
+      "title": "Sanctimony",
+      "year": 2000,
+      "first_stage_rank": 40,
+      "score": -23.99373769760132,
+      "best_passage": null
+    },
+    {
+      "rank": 41,
+      "movie_id": 209251,
+      "title": "Cannibal",
+      "year": 2013,
+      "first_stage_rank": 41,
+      "score": -24.99373769760132,
+      "best_passage": null
+    },
+    {
+      "rank": 42,
+      "movie_id": 640,
+      "title": "Catch Me If You Can",
+      "year": 2002,
+      "first_stage_rank": 42,
+      "score": -25.99373769760132,
+      "best_passage": null
+    },
+    {
+      "rank": 43,
+      "movie_id": 414906,
+      "title": "The Batman",
+      "year": 2022,
+      "first_stage_rank": 43,
+      "score": -26.99373769760132,
+      "best_passage": null
+    },
+    {
+      "rank": 44,
+      "movie_id": 54075,
+      "title": "Choose",
+      "year": 2011,
+      "first_stage_rank": 44,
+      "score": -27.99373769760132,
+      "best_passage": null
+    },
+    {
+      "rank": 45,
+      "movie_id": 136795,
+      "title": "The Heat",
+      "year": 2013,
+      "first_stage_rank": 45,
+      "score": -28.99373769760132,
+      "best_passage": null
+    },
+    {
+      "rank": 46,
+      "movie_id": 637649,
+      "title": "Wrath of Man",
+      "year": 2021,
+      "first_stage_rank": 46,
+      "score": -29.99373769760132,
+      "best_passage": null
+    },
+    {
+      "rank": 47,
+      "movie_id": 9277,
+      "title": "The Sting",
+      "year": 1973,
+      "first_stage_rank": 47,
+      "score": -30.99373769760132,
+      "best_passage": null
+    },
+    {
+      "rank": 48,
+      "movie_id": 55846,
+      "title": "Blitz",
+      "year": 2011,
+      "first_stage_rank": 48,
+      "score": -31.99373769760132,
+      "best_passage": null
+    },
+    {
+      "rank": 49,
+      "movie_id": 75656,
+      "title": "Now You See Me",
+      "year": 2013,
+      "first_stage_rank": 49,
+      "score": -32.99373769760132,
+      "best_passage": null
+    },
+    {
+      "rank": 50,
+      "movie_id": 274,
+      "title": "The Silence of the Lambs",
+      "year": 1991,
+      "first_stage_rank": 50,
+      "score": -33.99373769760132,
+      "best_passage": null
+    },
+    {
+      "rank": 51,
+      "movie_id": 1029281,
+      "title": "Strange Darling",
+      "year": 2024,
+      "first_stage_rank": 51,
+      "score": -34.99373769760132,
+      "best_passage": null
+    },
+    {
+      "rank": 52,
+      "movie_id": 10718,
+      "title": "Torque",
+      "year": 2004,
+      "first_stage_rank": 52,
+      "score": -35.99373769760132,
+      "best_passage": null
+    },
+    {
+      "rank": 53,
+      "movie_id": 87462,
+      "title": "Relentless",
+      "year": 1989,
+      "first_stage_rank": 53,
+      "score": -36.99373769760132,
+      "best_passage": null
+    },
+    {
+      "rank": 54,
+      "movie_id": 4232,
+      "title": "Scream",
+      "year": 1996,
+      "first_stage_rank": 54,
+      "score": -37.99373769760132,
+      "best_passage": null
+    },
+    {
+      "rank": 55,
+      "movie_id": 180,
+      "title": "Minority Report",
+      "year": 2002,
+      "first_stage_rank": 55,
+      "score": -38.99373769760132,
+      "best_passage": null
+    },
+    {
+      "rank": 56,
+      "movie_id": 977294,
+      "title": "Tin Soldier",
+      "year": 2025,
+      "first_stage_rank": 56,
+      "score": -39.99373769760132,
+      "best_passage": null
+    },
+    {
+      "rank": 57,
+      "movie_id": 1226578,
+      "title": "Longlegs",
+      "year": 2024,
+      "first_stage_rank": 57,
+      "score": -40.99373769760132,
+      "best_passage": null
+    },
+    {
+      "rank": 58,
+      "movie_id": 823625,
+      "title": "Blacklight",
+      "year": 2022,
+      "first_stage_rank": 58,
+      "score": -41.99373769760132,
+      "best_passage": null
+    },
+    {
+      "rank": 59,
+      "movie_id": 76640,
+      "title": "The Last Stand",
+      "year": 2013,
+      "first_stage_rank": 59,
+      "score": -42.99373769760132,
+      "best_passage": null
+    },
+    {
+      "rank": 60,
+      "movie_id": 663,
+      "title": "Saw IV",
+      "year": 2007,
+      "first_stage_rank": 60,
+      "score": -43.99373769760132,
+      "best_passage": null
+    },
+    {
+      "rank": 61,
+      "movie_id": 499932,
+      "title": "The Devil All the Time",
+      "year": 2020,
+      "first_stage_rank": 61,
+      "score": -44.99373769760132,
+      "best_passage": null
+    },
+    {
+      "rank": 62,
+      "movie_id": 169,
+      "title": "Predator 2",
+      "year": 1990,
+      "first_stage_rank": 62,
+      "score": -45.99373769760132,
+      "best_passage": null
+    },
+    {
+      "rank": 63,
+      "movie_id": 2322,
+      "title": "Sneakers",
+      "year": 1992,
+      "first_stage_rank": 63,
+      "score": -46.99373769760132,
+      "best_passage": null
+    },
+    {
+      "rank": 64,
+      "movie_id": 1949,
+      "title": "Zodiac",
+      "year": 2007,
+      "first_stage_rank": 64,
+      "score": -47.99373769760132,
+      "best_passage": null
+    },
+    {
+      "rank": 65,
+      "movie_id": 28560,
+      "title": "Naked Alibi",
+      "year": 1954,
+      "first_stage_rank": 65,
+      "score": -48.99373769760132,
+      "best_passage": null
+    },
+    {
+      "rank": 66,
+      "movie_id": 1113120,
+      "title": "Sons",
+      "year": 2024,
+      "first_stage_rank": 66,
+      "score": -49.99373769760132,
+      "best_passage": null
+    },
+    {
+      "rank": 67,
+      "movie_id": 19959,
+      "title": "Surrogates",
+      "year": 2009,
+      "first_stage_rank": 67,
+      "score": -50.99373769760132,
+      "best_passage": null
+    },
+    {
+      "rank": 68,
+      "movie_id": 146216,
+      "title": "RED 2",
+      "year": 2013,
+      "first_stage_rank": 68,
+      "score": -51.99373769760132,
+      "best_passage": null
+    },
+    {
+      "rank": 69,
+      "movie_id": 769,
+      "title": "GoodFellas",
+      "year": 1990,
+      "first_stage_rank": 69,
+      "score": -52.99373769760132,
+      "best_passage": null
+    },
+    {
+      "rank": 70,
+      "movie_id": 169917,
+      "title": "A Walk Among the Tombstones",
+      "year": 2014,
+      "first_stage_rank": 70,
+      "score": -53.99373769760132,
+      "best_passage": null
+    },
+    {
+      "rank": 71,
+      "movie_id": 10431,
+      "title": "War",
+      "year": 2007,
+      "first_stage_rank": 71,
+      "score": -54.99373769760132,
+      "best_passage": null
+    },
+    {
+      "rank": 72,
+      "movie_id": 75780,
+      "title": "Jack Reacher",
+      "year": 2012,
+      "first_stage_rank": 72,
+      "score": -55.99373769760132,
+      "best_passage": null
+    },
+    {
+      "rank": 73,
+      "movie_id": 91586,
+      "title": "Insidious: Chapter 2",
+      "year": 2013,
+      "first_stage_rank": 73,
+      "score": -56.99373769760132,
+      "best_passage": null
+    },
+    {
+      "rank": 74,
+      "movie_id": 34314,
+      "title": "Turbulence",
+      "year": 1997,
+      "first_stage_rank": 74,
+      "score": -57.99373769760132,
+      "best_passage": null
+    },
+    {
+      "rank": 75,
+      "movie_id": 495764,
+      "title": "Birds of Prey (and the Fantabulous Emancipation of One Harley Quinn)",
+      "year": 2020,
+      "first_stage_rank": 75,
+      "score": -58.99373769760132,
+      "best_passage": null
+    },
+    {
+      "rank": 76,
+      "movie_id": 7220,
+      "title": "The Punisher",
+      "year": 2004,
+      "first_stage_rank": 76,
+      "score": -59.99373769760132,
+      "best_passage": null
+    },
+    {
+      "rank": 77,
+      "movie_id": 1089,
+      "title": "Point Break",
+      "year": 1991,
+      "first_stage_rank": 77,
+      "score": -60.99373769760132,
+      "best_passage": null
+    },
+    {
+      "rank": 78,
+      "movie_id": 646593,
+      "title": "Wander",
+      "year": 2020,
+      "first_stage_rank": 78,
+      "score": -61.99373769760132,
+      "best_passage": null
+    },
+    {
+      "rank": 79,
+      "movie_id": 1032823,
+      "title": "Trap",
+      "year": 2024,
+      "first_stage_rank": 79,
+      "score": -62.99373769760132,
+      "best_passage": null
+    },
+    {
+      "rank": 80,
+      "movie_id": 820,
+      "title": "JFK",
+      "year": 1991,
+      "first_stage_rank": 80,
+      "score": -63.99373769760132,
+      "best_passage": null
+    },
+    {
+      "rank": 81,
+      "movie_id": 417644,
+      "title": "CHiPs",
+      "year": 2017,
+      "first_stage_rank": 81,
+      "score": -64.99373769760132,
+      "best_passage": null
+    },
+    {
+      "rank": 82,
+      "movie_id": 605886,
+      "title": "To Catch a Killer",
+      "year": 2023,
+      "first_stage_rank": 82,
+      "score": -65.99373769760132,
+      "best_passage": null
+    },
+    {
+      "rank": 83,
+      "movie_id": 809970,
+      "title": "Operation Hyacinth",
+      "year": 2021,
+      "first_stage_rank": 83,
+      "score": -66.99373769760132,
+      "best_passage": null
+    },
+    {
+      "rank": 84,
+      "movie_id": 9798,
+      "title": "Enemy of the State",
+      "year": 1998,
+      "first_stage_rank": 84,
+      "score": -67.99373769760132,
+      "best_passage": null
+    },
+    {
+      "rank": 85,
+      "movie_id": 801937,
+      "title": "Silent Night, Deadly Night",
+      "year": 2025,
+      "first_stage_rank": 85,
+      "score": -68.99373769760132,
+      "best_passage": null
+    },
+    {
+      "rank": 86,
+      "movie_id": 9386,
+      "title": "In the Line of Fire",
+      "year": 1993,
+      "first_stage_rank": 86,
+      "score": -69.99373769760132,
+      "best_passage": null
+    },
+    {
+      "rank": 87,
+      "movie_id": 8374,
+      "title": "The Boondock Saints",
+      "year": 1999,
+      "first_stage_rank": 87,
+      "score": -70.99373769760132,
+      "best_passage": null
+    },
+    {
+      "rank": 88,
+      "movie_id": 7516,
+      "title": "Smokin' Aces",
+      "year": 2006,
+      "first_stage_rank": 88,
+      "score": -71.99373769760132,
+      "best_passage": null
+    },
+    {
+      "rank": 89,
+      "movie_id": 619297,
+      "title": "Sweet Girl",
+      "year": 2021,
+      "first_stage_rank": 89,
+      "score": -72.99373769760132,
+      "best_passage": null
+    },
+    {
+      "rank": 90,
+      "movie_id": 412988,
+      "title": "The Happytime Murders",
+      "year": 2018,
+      "first_stage_rank": 90,
+      "score": -73.99373769760132,
+      "best_passage": null
+    },
+    {
+      "rank": 91,
+      "movie_id": 89535,
+      "title": "Night Visitor",
+      "year": 1989,
+      "first_stage_rank": 91,
+      "score": -74.99373769760132,
+      "best_passage": null
+    },
+    {
+      "rank": 92,
+      "movie_id": 82507,
+      "title": "Sinister",
+      "year": 2012,
+      "first_stage_rank": 92,
+      "score": -75.99373769760132,
+      "best_passage": null
+    },
+    {
+      "rank": 93,
+      "movie_id": 12101,
+      "title": "Soylent Green",
+      "year": 1973,
+      "first_stage_rank": 93,
+      "score": -76.99373769760132,
+      "best_passage": null
+    },
+    {
+      "rank": 94,
+      "movie_id": 392499,
+      "title": "Fallout",
+      "year": 2008,
+      "first_stage_rank": 94,
+      "score": -77.99373769760132,
+      "best_passage": null
+    },
+    {
+      "rank": 95,
+      "movie_id": 58233,
+      "title": "Johnny English Reborn",
+      "year": 2011,
+      "first_stage_rank": 95,
+      "score": -78.99373769760132,
+      "best_passage": null
+    },
+    {
+      "rank": 96,
+      "movie_id": 458594,
+      "title": "Peppermint",
+      "year": 2018,
+      "first_stage_rank": 96,
+      "score": -79.99373769760132,
+      "best_passage": null
+    },
+    {
+      "rank": 97,
+      "movie_id": 25376,
+      "title": "The Secret in Their Eyes",
+      "year": 2009,
+      "first_stage_rank": 97,
+      "score": -80.99373769760132,
+      "best_passage": null
+    },
+    {
+      "rank": 98,
+      "movie_id": 866398,
+      "title": "The Beekeeper",
+      "year": 2024,
+      "first_stage_rank": 98,
+      "score": -81.99373769760132,
+      "best_passage": null
+    },
+    {
+      "rank": 99,
+      "movie_id": 399035,
+      "title": "The Commuter",
+      "year": 2018,
+      "first_stage_rank": 99,
+      "score": -82.99373769760132,
+      "best_passage": null
+    },
+    {
+      "rank": 100,
+      "movie_id": 166271,
+      "title": "Haunter",
+      "year": 2013,
+      "first_stage_rank": 100,
+      "score": -83.99373769760132,
+      "best_passage": null
+    }
+  ]
+}
