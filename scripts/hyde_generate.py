@@ -219,6 +219,7 @@ def main() -> int:
             {
                 "qid": qid,
                 "need": need,
+                "synthetic": True,
                 "model": args.model,
                 "plot": texts["plot"],
                 "review": texts["review"],
