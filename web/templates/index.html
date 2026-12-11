@@ -93,7 +93,7 @@
       </div>
       <div class="chips">
         {% for example in examples %}
-        <a class="chip" href="{{ url_for('search', q=example.need, system=selected_system, source=example.source) }}">
+        <a class="chip" href="{{ url_for('search', q=example.need, qid=example.qid, system=selected_system, source=example.source) }}">
           <span class="chip-id">{{ example.qid }}</span>
           <span class="chip-text">{{ example.need }}</span>
           <span class="chip-arrow" aria-hidden="true">↗</span>

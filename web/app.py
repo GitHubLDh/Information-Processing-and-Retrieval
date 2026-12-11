@@ -140,7 +140,7 @@ def base_context(**extra: object) -> dict[str, object]:
     return context
 
 
-def build_need(text: str, system: str, source: str) -> dict[str, object]:
+def build_need(text: str, system: str, source: str, qid: str = "WEB") -> dict[str, object]:
     """Turn the free-text form input into the registry's need dictionary.
 
     M2-A/M2-B build their params through the same frozen builders as the
@@ -148,7 +148,7 @@ def build_need(text: str, system: str, source: str) -> dict[str, object]:
     including the top-20 overview rerank for story needs.
     """
     need: dict[str, object] = {
-        "qid": "WEB",
+        "qid": qid or "WEB",
         "need": text,
         "source": source,
         "filters": [],
@@ -166,6 +166,7 @@ def index() -> str:
 @app.get("/search")
 def search() -> tuple[str, int] | str:
     q = request.args.get("q", "").strip()
+    qid = request.args.get("qid", "WEB").strip() or "WEB"
     system = request.args.get("system", "m2_b")
     source = request.args.get("source", "story")
     if source not in SOURCE_LABELS:
@@ -189,7 +190,7 @@ def search() -> tuple[str, int] | str:
         )
         return render_template("index.html", **context)
 
-    need = build_need(q, system, source)
+    need = build_need(q, system, source, qid=qid)
     collection = VECTOR_COLLECTION_NAME if system == "hyde" else COLLECTION
     started = time.perf_counter()
     try:

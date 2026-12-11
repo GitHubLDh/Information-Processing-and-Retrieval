@@ -1,0 +1,10 @@
+{
+  "qid": "Q4",
+  "need": "An FBI agent investigates a series of murders by a serial killer in a crime film or thriller.",
+  "synthetic": true,
+  "model": "llama3.1:8b",
+  "plot": "FBI agent Rachel Jenkins is tasked with investigating a series of gruesome murders in the small town of Ravenswood, nestled deep in the Appalachian Mountains. The killings all share a peculiar M.O.: the victims' eyes are removed, leaving behind only a cryptic symbol carved into their foreheads. As Rachel delves deeper into the case, she discovers that each victim was somehow connected to the town's wealthy and influential Bennett family. The more she uncovers, the more she realizes that nothing in Ravenswood is as it seems. Local sheriff, James Mitchell, seems less than cooperative, fueling Rachel's suspicions of a cover-up. As the body count rises, Rachel must navigate treacherous alliances and rivalries to unmask the killer before they strike again. But with each new lead, she begins to question her own sanity: is she hunting a monster or just chasing shadows? The truth behind Ravenswood's dark secret will shatter the town's idyllic facade and put Rachel in the crosshairs of a ruthless adversary.",
+  "review": "I was hooked from the start on this crime thriller, drawn into the dark world of Ravenswood's murders. The FBI agent, Rachel Jenkins, is a complex and relatable protagonist, navigating treacherous alliances and rivalries with wit and determination. The plot twists are cleverly crafted, keeping me guessing until the very end. With its eerie atmosphere and suspenseful pace, this film had me on the edge of my seat.",
+  "plot_word_count": 165,
+  "review_word_count": 68
+}

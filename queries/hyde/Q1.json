@@ -1,0 +1,10 @@
+{
+  "qid": "Q1",
+  "need": "I want a comedy whose reviewers praise the subtle humor for its clever writing, witty dialogue or intellectually sharp jokes.",
+  "synthetic": true,
+  "model": "llama3.1:8b",
+  "plot": "In the quirky town of Peculiarville, struggling writer and amateur taxidermist, Bertrand, attempts to revive his career by penning a novel about a group of misfit animals. His protagonist, a wise-cracking raccoon named Rocky, gets caught up in a battle against a sinister squirrel mafia that's been secretly controlling the town's nut trade. As Bertrand's manuscript gains attention from local book clubs and literary critics, he must navigate the absurdities of Peculiarville's eccentric residents, including his own grandmother, who's running for mayor on a platform of free acorn samplers. Meanwhile, Rocky's antics inadvertently spark a series of hilarious misunderstandings between the squirrel mafia and the town's more conventional inhabitants. Just as Bertrand thinks he's found his muse, a rival writer tries to sabotage him with a ridiculous plagiarism accusation. Will Bertrand's novel be a bestseller, or will Peculiarville's absurdities prove too much for even his clever writing to handle?",
+  "review": "I just watched the most delightful comedy, and I'm still grinning from ear to ear. The writer's clever use of satire is on full display in this quirky tale of a struggling author and his wisecracking raccoon protagonist. The dialogue is witty and sharp, with laugh-out-loud moments courtesy of the absurd town of Peculiarville's eccentric residents. I particularly loved the way the story pokes fun at literary pretensions without ever feeling mean-spirited or snarky.",
+  "plot_word_count": 150,
+  "review_word_count": 77
+}

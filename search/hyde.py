@@ -26,11 +26,20 @@ from .semantic import (
 )
 from .solr import DEFAULT_SOLR_URI
 
-HYDE_DOCS = Path("queries/hyde/hypothetical_documents.jsonl")
+HYDE_DOCS = Path("queries/hyde")
 DEFAULT_OLLAMA_URL = os.getenv("PRI_OLLAMA_URL", "http://localhost:11434")
 DEFAULT_HYDE_MODEL = os.getenv("PRI_HYDE_MODEL", "llama3.1:8b")
 DEFAULT_HYDE_TIMEOUT = float(os.getenv("PRI_HYDE_TIMEOUT", "600"))
 _hyde_cache: dict[Path, dict[str, dict[str, str]]] = {}
+
+
+def _read_hyde_record(record: dict, source: Path) -> tuple[str, dict[str, str]]:
+    qid = record.get("qid")
+    plot = record.get("plot")
+    review = record.get("review")
+    if not isinstance(qid, str) or not isinstance(plot, str) or not isinstance(review, str):
+        raise ValueError(f"{source}: each HyDE record needs string qid, plot and review")
+    return qid, {"plot": plot, "review": review}
 
 
 def load_hyde_docs(path: Path | str = HYDE_DOCS) -> dict[str, dict[str, str]]:
@@ -44,17 +53,21 @@ def load_hyde_docs(path: Path | str = HYDE_DOCS) -> dict[str, dict[str, str]]:
     if not path.exists():
         _hyde_cache[path] = docs
         return docs
+    if path.is_dir():
+        for file in sorted(path.glob("Q*.json")):
+            record = json.loads(file.read_text(encoding="utf-8"))
+            qid, value = _read_hyde_record(record, file)
+            docs[qid] = value
+        _hyde_cache[path] = docs
+        return docs
+
     with path.open(encoding="utf-8") as handle:
         for line in handle:
             if not line.strip():
                 continue
             record = json.loads(line)
-            qid = record.get("qid")
-            plot = record.get("plot")
-            review = record.get("review")
-            if not isinstance(qid, str) or not isinstance(plot, str) or not isinstance(review, str):
-                raise ValueError(f"{path}: each HyDE record needs string qid, plot and review")
-            docs[qid] = {"plot": plot, "review": review}
+            qid, value = _read_hyde_record(record, path)
+            docs[qid] = value
     _hyde_cache[path] = docs
     return docs
 

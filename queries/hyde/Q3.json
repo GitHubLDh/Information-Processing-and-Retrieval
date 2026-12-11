@@ -1,0 +1,10 @@
+{
+  "qid": "Q3",
+  "need": "In this science fiction film, astronauts are stranded far from Earth and struggle to survive or return home.",
+  "synthetic": true,
+  "model": "llama3.1:8b",
+  "plot": "In the distant reaches of the galaxy, astronauts Emma Taylor and Ryan Thompson are part of a six-member crew on board the spaceship Aurora. Their mission is to explore a newly discovered planet, Kepler-62f, but their journey takes an unexpected turn when they encounter a catastrophic solar flare that cripples their ship's engines. Stranded far from Earth, the crew must rely on their skills and ingenuity to survive the harsh environment of the alien world. As resources dwindle, tensions rise among the crew members, particularly between Emma and Ryan, who have differing opinions on how to proceed. Meanwhile, a sudden storm threatens to destroy their makeshift shelter, forcing them to seek refuge in an abandoned research facility. There, they discover cryptic messages from a previous expedition that hint at a long-lost civilization. As they unravel the mystery, they realize that their survival may depend on finding a way back home, but the odds are stacked against them.",
+  "review": "I just watched this gripping sci-fi film and I'm still reeling from the experience. The special effects were stunning, particularly in the scenes depicting the catastrophic solar flare that left the crew stranded on Kepler-62f. The tension was palpable as they struggled to survive against all odds. The plot twists kept me guessing until the very end. Overall, a thrilling ride with clever character development and witty dialogue.",
+  "plot_word_count": 160,
+  "review_word_count": 70
+}

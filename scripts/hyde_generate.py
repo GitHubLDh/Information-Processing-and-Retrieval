@@ -191,7 +191,10 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--queries", type=Path, default=Path("queries/setup_b"))
     parser.add_argument(
-        "--output", type=Path, default=Path("queries/hyde/hypothetical_documents.jsonl")
+        "--output",
+        type=Path,
+        default=Path("queries/hyde"),
+        help="Output directory (writes one Q*.json per query) or a .jsonl file path",
     )
     parser.add_argument("--model", default="llama3.1:8b")
     parser.add_argument("--ollama-url", default="http://localhost:11434")
@@ -215,30 +218,36 @@ def main() -> int:
             ollama_url=args.ollama_url,
             timeout=args.timeout,
         )
-        records.append(
-            {
-                "qid": qid,
-                "need": need,
-                "synthetic": True,
-                "model": args.model,
-                "plot": texts["plot"],
-                "review": texts["review"],
-                "plot_word_count": word_count(texts["plot"]),
-                "review_word_count": word_count(texts["review"]),
-            }
-        )
+        record = {
+            "qid": qid,
+            "need": need,
+            "synthetic": True,
+            "model": args.model,
+            "plot": texts["plot"],
+            "review": texts["review"],
+            "plot_word_count": word_count(texts["plot"]),
+            "review_word_count": word_count(texts["review"]),
+        }
+        records.append(record)
         print(
-            f"{qid}: plot {records[-1]['plot_word_count']} words; "
-            f"review {records[-1]['review_word_count']} words"
+            f"{qid}: plot {record['plot_word_count']} words; "
+            f"review {record['review_word_count']} words"
         )
 
     output = ROOT / args.output
-    output.parent.mkdir(parents=True, exist_ok=True)
-    output.write_text(
-        "".join(json.dumps(record, ensure_ascii=False) + "\n" for record in records),
-        encoding="utf-8",
-    )
-    print(f"Saved {len(records)} hypothetical document pairs to {output.relative_to(ROOT)}")
+    if output.suffix == ".jsonl":
+        output.parent.mkdir(parents=True, exist_ok=True)
+        output.write_text(
+            "".join(json.dumps(record, ensure_ascii=False) + "\n" for record in records),
+            encoding="utf-8",
+        )
+        print(f"Saved {len(records)} hypothetical document pairs to {output.relative_to(ROOT)}")
+    else:
+        output.mkdir(parents=True, exist_ok=True)
+        for record in records:
+            path = output / f"{record['qid']}.json"
+            path.write_text(json.dumps(record, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        print(f"Saved {len(records)} hypothetical document pairs to {output.relative_to(ROOT)}")
     return 0
 
 
