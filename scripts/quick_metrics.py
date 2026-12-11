@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import csv
 import math
+import sys
 from pathlib import Path
 
 QRELS = Path("eval/data/qrels.csv")
@@ -29,6 +30,7 @@ RUNS = [
     ("Weighted-minmax", "w_minmax"), ("Weighted-zscore", "w_zscore"),
     ("Weighted-none", "w_none"),
     ("Chunk-whole", "chunk_whole"), ("Chunk-avg", "chunk_avg"), ("Chunk-passages", "chunk_passages"),
+    ("HyDE", "hyde"),
 ]
 
 
