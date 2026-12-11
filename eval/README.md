@@ -81,6 +81,46 @@ to change it. The `judge` column records the name supplied with `--judge`.
 For historical comparisons, `python3 eval/seed_qrels.py` can regenerate the
 preliminary sheet locally. Manual grading superseded those seed grades.
 
+## Evaluate any system (shared script)
+
+Every system is scored with one script, `scripts/trec_eval_run.py`, so all
+numbers in the report are comparable. With no arguments it scores the headline
+systems pooled to depth 20 in `eval/pool_m3.py`: A, B, M3_DEEP, semantic,
+hybrid_rrf, CE_B20, CE_B50 and CE_B100.
+
+```bash
+python3 scripts/trec_eval_run.py
+python3 scripts/trec_eval_run.py --per-query --csv eval/output/systems.csv
+python3 scripts/trec_eval_run.py B M3_MM2 runs/M3_MM70.run   # names or paths
+```
+
+The evaluation method is fixed for every system:
+
+- **Judgments:** manual grades 0/1/2 in `eval/data/qrels.csv` (criteria under
+  "Judge candidates in the terminal" below), pooled from every system's top 20.
+- **Binary relevance:** grade >= 1 (`--threshold 1`); `--threshold 2` is the
+  strict variant. nDCG@10 uses the grade itself as gain.
+- **Depth:** each run is cut to rank 20 by its saved rank before scoring
+  (`--cutoff 20`). Runs saved to depth 100 are not credited for relevant films
+  below rank 20, which A and B never return. Only MAP depends on this, but the
+  difference is large: M3_DEEP scores MAP 0.506 on the full run and 0.351 at
+  depth 20. `--cutoff 0` keeps the whole run, for diagnostics only.
+- **Measures:** P@5, P@10, AP/MAP, nDCG@10, Recall@20 (pooled recall) and
+  MRR@10, as defined below. Means are unweighted over the five needs; a need a
+  run returns nothing for scores 0.
+- **Unjudged films** count as not relevant. The `unjudged` column reports how
+  many a run has in its top 20; a non-zero count means the run is not yet
+  covered by the pool, so judge those films before reporting it.
+
+Ablation runs (`semantic_avg`, `semantic_sum`, `w_*`, `chunk_*`) are only
+pooled to depth 10, so report P@5, P@10, nDCG@10 and MRR@10 for them, not
+MAP or Recall@20.
+
+`scripts/quick_metrics.py` reimplements the same measures in Python (without
+MRR@10) for machines without trec_eval. Report the trec_eval numbers.
+`eval/metrics.py` below is the original Setup A vs B report with
+precision-recall curves and LaTeX tables; it uses the same conventions.
+
 ## Calculate and interpret metrics
 
 After judging, calculate the results:

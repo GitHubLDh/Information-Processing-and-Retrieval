@@ -1,13 +1,12 @@
 #!/usr/bin/env python3
-"""Compute P@5, P@10, AP, nDCG@10 and Recall@20 without trec_eval.
+"""Python fallback for scripts/trec_eval_run.py, for machines without trec_eval.
 
-trec_eval is not installed on this machine. This reimplements the same
-measures eval/metrics.py produces, using the same conventions documented in
-docs/p1_handoff.md: binary relevance is grade >= 1, and anything retrieved
-but not yet in eval/data/qrels.csv is treated as grade 0.
-
-The full M3 judging pool (eval/data/pool_m3.csv) is judged, so these are
-final numbers, not a snapshot.
+scripts/trec_eval_run.py is the shared evaluation script and its trec_eval
+numbers are the ones to report. This reimplements the same measures with the
+same conventions so results can be checked where trec_eval is not installed:
+binary relevance is grade >= 1, nDCG@10 uses the grade as gain, every run is
+cut to depth 20 by its saved rank, and a retrieved film with no grade in
+eval/data/qrels.csv counts as grade 0. MRR@10 is not computed here.
 
     python3 scripts/quick_metrics.py
 """
@@ -21,10 +20,12 @@ from pathlib import Path
 QRELS = Path("eval/data/qrels.csv")
 RUNS_DIR = Path("runs")
 QIDS = ["Q1", "Q2", "Q3", "Q4", "Q5"]
+CUTOFF = 20  # same run depth as scripts/trec_eval_run.py
 
 RUNS = [
     ("M2-A", "A"), ("M2-B", "B"), ("M3-lexical", "M3_DEEP"),
     ("Semantic", "semantic"), ("Hybrid-RRF", "hybrid_rrf"),
+    ("CE-B20", "CE_B20"), ("CE-B50", "CE_B50"), ("CE-B100", "CE_B100"),
     ("Semantic-avg", "semantic_avg"), ("Semantic-sum", "semantic_sum"),
     ("Weighted-minmax", "w_minmax"), ("Weighted-zscore", "w_zscore"),
     ("Weighted-none", "w_none"),
@@ -54,10 +55,8 @@ def load_run(path: Path) -> dict[str, list[str]]:
 
 
 def precision_at(ranked: list[str], grades: dict[str, int], k: int) -> float:
-    top = ranked[:k]
-    if not top:
-        return 0.0
-    return sum(1 for d in top if grades.get(d, 0) >= 1) / len(top)
+    # The divisor is always k, as in trec_eval: missing positions are not relevant.
+    return sum(1 for d in ranked[:k] if grades.get(d, 0) >= 1) / k
 
 
 def average_precision(ranked: list[str], grades: dict[str, int]) -> float | None:
@@ -112,7 +111,7 @@ def main() -> None:
         ranked_by_qid = load_run(RUNS_DIR / f"{run_id}.run")
         p5s, p10s, aps, ndcgs, recalls = [], [], [], [], []
         for qid in QIDS:
-            ranked = ranked_by_qid[qid]
+            ranked = ranked_by_qid[qid][:CUTOFF]
             grades = qrels[qid]
             p5s.append(precision_at(ranked, grades, 5))
             p10s.append(precision_at(ranked, grades, 10))
@@ -125,7 +124,8 @@ def main() -> None:
               f"{fmt(row[4]):>9}{fmt(row[5]):>11}")
 
     print()
-    print("Full M3 judging pool is judged. Final numbers.")
+    print(f"Runs cut to depth {CUTOFF}. Python fallback: report the trec_eval numbers "
+          "from scripts/trec_eval_run.py.")
 
 
 if __name__ == "__main__":
