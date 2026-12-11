@@ -123,6 +123,30 @@
     </div>
     {% endif %}
 
+    {% if hyde_plot or hyde_review %}
+    <section class="panel search-card" aria-labelledby="hyde-title">
+      <div class="card-heading">
+        <div>
+          <h2 id="hyde-title">HyDE generated document</h2>
+          <p>Synthetic plot/review generated for this query and embedded for retrieval.</p>
+        </div>
+        <span class="pill">HyDE</span>
+      </div>
+      {% if hyde_plot %}
+      <div class="field">
+        <label>Hypothetical plot</label>
+        <p class="snippet">{{ hyde_plot }}</p>
+      </div>
+      {% endif %}
+      {% if hyde_review %}
+      <div class="field">
+        <label>Hypothetical review</label>
+        <p class="snippet">{{ hyde_review }}</p>
+      </div>
+      {% endif %}
+    </section>
+    {% endif %}
+
     {% if results is not none %}
     <section class="results-section" aria-labelledby="results-title">
       <div class="results-heading">

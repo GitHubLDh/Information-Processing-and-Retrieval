@@ -23,6 +23,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from search import lexical, registry  # noqa: E402
+from search.semantic import VECTOR_COLLECTION  # noqa: E402
 from search.solr import DEFAULT_COLLECTION, DEFAULT_SOLR_URI  # noqa: E402
 from search.snippet import make_snippet  # noqa: E402
 
@@ -30,6 +31,7 @@ app = Flask(__name__)
 
 SOLR_URI = os.getenv("PRI_SOLR_URI", DEFAULT_SOLR_URI)
 COLLECTION = os.getenv("PRI_SOLR_COLLECTION", DEFAULT_COLLECTION)
+VECTOR_COLLECTION_NAME = os.getenv("PRI_SOLR_VECTOR_COLLECTION", VECTOR_COLLECTION)
 PORT = int(os.getenv("PRI_WEB_PORT", "5000"))
 DEBUG = os.getenv("PRI_WEB_DEBUG", "").strip().lower() in {"1", "true", "yes", "on"}
 COLLECTION_PATH = ROOT / "data" / "final" / "collection.jsonl"
@@ -41,6 +43,7 @@ SYSTEM_LABELS = {
     "m2_b": "M2-B · plot + overview rerank",
     "m3_lexical": "M3-lexical · frozen Setup B",
     "semantic": "Semantic (P2)",
+    "hyde": "HyDE · hypothetical document semantic",
     "hybrid": "Hybrid (P3)",
 }
 SOURCE_LABELS = {"story": "Plot / story", "reviews": "Review text"}
@@ -130,6 +133,8 @@ def base_context(**extra: object) -> dict[str, object]:
         "latency_ms": None,
         "error": None,
         "message": None,
+        "hyde_plot": None,
+        "hyde_review": None,
     }
     context.update(extra)
     return context
@@ -180,18 +185,20 @@ def search() -> tuple[str, int] | str:
     if not registry.is_implemented(system):
         context["message"] = (
             f"{system!r} is registered but has no backend yet (pending P2/P3). "
-            "Try M2-A, M2-B or M3-lexical in the meantime."
+            "Try M2-A, M2-B, M3-lexical, or HyDE in the meantime."
         )
         return render_template("index.html", **context)
 
     need = build_need(q, system, source)
+    collection = VECTOR_COLLECTION_NAME if system == "hyde" else COLLECTION
     started = time.perf_counter()
     try:
         response = registry.search_response(
-            need, system, uri=SOLR_URI, collection=COLLECTION
+            need, system, uri=SOLR_URI, collection=collection
         )
     except requests.RequestException as exc:
-        context["error"] = f"Could not reach Solr at {SOLR_URI}/{COLLECTION}: {exc}"
+        service = "Solr/Ollama" if system == "hyde" else "Solr"
+        context["error"] = f"Could not reach {service}: {exc}"
         return render_template("index.html", **context), 502
     except (ValueError, RuntimeError, KeyError) as exc:
         context["error"] = f"Search failed: {exc}"
@@ -223,6 +230,8 @@ def search() -> tuple[str, int] | str:
         results=results,
         num_found=response.num_found,
         latency_ms=round(latency_ms, 1),
+        hyde_plot=response.query_params.get("hyde_plot"),
+        hyde_review=response.query_params.get("hyde_review"),
     )
     return render_template("index.html", **context)
 

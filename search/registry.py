@@ -9,7 +9,9 @@ from __future__ import annotations
 from functools import partial
 
 from . import lexical
+from .hyde import run_hyde as _run_hyde
 from .result import Result, SearchResponse
+from .semantic import VECTOR_COLLECTION
 from .solr import DEFAULT_COLLECTION, DEFAULT_SOLR_URI
 
 STUBS = {"semantic", "hybrid"}
@@ -35,11 +37,28 @@ def hybrid(
     raise NotImplementedError("hybrid retrieval is not registered yet (P2/P3)")
 
 
+def hyde(
+    need: dict,
+    *,
+    uri: str = DEFAULT_SOLR_URI,
+    collection: str = VECTOR_COLLECTION,
+) -> SearchResponse:
+    """HyDE: semantic search using a generated hypothetical document."""
+    try:
+        return _run_hyde(need, uri=uri, collection=collection)
+    except FileNotFoundError as exc:
+        raise ValueError(
+            "HyDE documents not found. Generate queries/hyde/hypothetical_documents.jsonl "
+            "with scripts/hyde_generate.py first."
+        ) from exc
+
+
 SYSTEMS = {
     "m2_a": partial(lexical.run_lexical, system="m2_a"),
     "m2_b": partial(lexical.run_lexical, system="m2_b"),
     "m3_lexical": partial(lexical.run_lexical, system="m3_lexical"),
     "semantic": semantic,
+    "hyde": hyde,
     "hybrid": hybrid,
 }
 

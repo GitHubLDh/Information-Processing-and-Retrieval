@@ -8,6 +8,7 @@ generated hypothetical document instead of the raw information need.
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 
 from .result import SearchResponse
@@ -26,6 +27,9 @@ from .semantic import (
 from .solr import DEFAULT_SOLR_URI
 
 HYDE_DOCS = Path("queries/hyde/hypothetical_documents.jsonl")
+DEFAULT_OLLAMA_URL = os.getenv("PRI_OLLAMA_URL", "http://localhost:11434")
+DEFAULT_HYDE_MODEL = os.getenv("PRI_HYDE_MODEL", "llama3.1:8b")
+DEFAULT_HYDE_TIMEOUT = float(os.getenv("PRI_HYDE_TIMEOUT", "600"))
 _hyde_cache: dict[Path, dict[str, dict[str, str]]] = {}
 
 
@@ -37,6 +41,9 @@ def load_hyde_docs(path: Path | str = HYDE_DOCS) -> dict[str, dict[str, str]]:
         return cached
 
     docs: dict[str, dict[str, str]] = {}
+    if not path.exists():
+        _hyde_cache[path] = docs
+        return docs
     with path.open(encoding="utf-8") as handle:
         for line in handle:
             if not line.strip():
@@ -52,15 +59,52 @@ def load_hyde_docs(path: Path | str = HYDE_DOCS) -> dict[str, dict[str, str]]:
     return docs
 
 
-def hyde_query_text(need: dict, *, docs: dict[str, dict[str, str]] | None = None) -> str:
-    """Build the HyDE query text from the generated documents for a need."""
+def generate_hypothetical(
+    need: dict,
+    *,
+    model: str = DEFAULT_HYDE_MODEL,
+    ollama_url: str = DEFAULT_OLLAMA_URL,
+    timeout: float = DEFAULT_HYDE_TIMEOUT,
+) -> dict[str, str]:
+    """Generate a hypothetical plot/review for an arbitrary need via Ollama."""
+    from scripts.hyde_generate import generate
+
+    qid = str(need.get("qid") or "WEB")
+    text = str(need.get("need") or "").strip()
+    if not text:
+        raise ValueError("need text is empty")
+    print(f"[hyde] generating hypothetical document via Ollama ({model} @ {ollama_url}) for {qid}: {text[:120]}")
+    texts = generate(qid, text, model=model, ollama_url=ollama_url, timeout=timeout)
+    print(f"[hyde] generated hypothetical document for {qid}")
+    return texts
+
+
+def resolve_hypothetical(
+    need: dict,
+    *,
+    docs: dict[str, dict[str, str]] | None = None,
+    model: str = DEFAULT_HYDE_MODEL,
+    ollama_url: str = DEFAULT_OLLAMA_URL,
+    timeout: float = DEFAULT_HYDE_TIMEOUT,
+) -> dict[str, str]:
+    """Use a precomputed HyDE doc when available, else generate one via Ollama."""
     qid = need.get("qid")
-    if not isinstance(qid, str) or not qid:
-        raise ValueError("need must include a qid for HyDE lookup")
     records = load_hyde_docs() if docs is None else docs
-    record = records.get(qid)
-    if record is None:
-        raise ValueError(f"no HyDE document found for {qid}")
+    if isinstance(qid, str) and qid in records:
+        return records[qid]
+    return generate_hypothetical(need, model=model, ollama_url=ollama_url, timeout=timeout)
+
+
+def hyde_query_text(
+    need: dict,
+    *,
+    docs: dict[str, dict[str, str]] | None = None,
+    model: str = DEFAULT_HYDE_MODEL,
+    ollama_url: str = DEFAULT_OLLAMA_URL,
+    timeout: float = DEFAULT_HYDE_TIMEOUT,
+) -> str:
+    """Build the HyDE query text from a precomputed or generated document."""
+    record = resolve_hypothetical(need, docs=docs, model=model, ollama_url=ollama_url, timeout=timeout)
 
     source = need.get("source", "story")
     if source == "reviews":
@@ -80,15 +124,24 @@ def run_hyde(
     topk: int = DEFAULT_TOPK,
     limit: int | None = 100,
     source: str = "both",
+    model: str = DEFAULT_HYDE_MODEL,
+    ollama_url: str = DEFAULT_OLLAMA_URL,
+    timeout: float = DEFAULT_HYDE_TIMEOUT,
 ) -> SearchResponse:
-    """Search passage vectors using a generated hypothetical document."""
+    """Search passage vectors using a hypothetical document."""
     if pooling not in POOLING:
         raise ValueError(f"unknown pooling method {pooling!r}; expected one of {POOLING}")
     if source not in ("both", "plot", "review"):
         raise ValueError(f"unknown source {source!r}; expected both, plot or review")
 
     docs = load_hyde_docs() if hyde_docs is None else hyde_docs
-    hyde_text = hyde_query_text(need, docs=docs)
+    record = resolve_hypothetical(need, docs=docs, model=model, ollama_url=ollama_url, timeout=timeout)
+    source_for_text = need.get("source", "story")
+    if source_for_text == "reviews":
+        parts = [record["review"], record["plot"]]
+    else:
+        parts = [record["plot"], record["review"]]
+    hyde_text = "\n\n".join(part.strip() for part in parts if part.strip())
     vector = encode_query(hyde_text)
     movie_ids = resolve_filters(need, uri)
     if movie_ids is not None and not movie_ids:
@@ -115,4 +168,8 @@ def run_hyde(
     saved["hyde"] = True
     saved["hyde_qid"] = need.get("qid")
     saved["hyde_query"] = hyde_text
+    saved["hyde_plot"] = record.get("plot")
+    saved["hyde_review"] = record.get("review")
+    saved["hyde_model"] = model
+    saved["hyde_ollama_url"] = ollama_url
     return SearchResponse(results=results, query_params=saved, num_found=payload["response"].get("numFound"))
