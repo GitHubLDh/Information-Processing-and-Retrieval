@@ -1,7 +1,44 @@
-# Individual exploration — rubric-based query rewriting
+# Individual exploration — query rewriting
 
 **Question.** Do vague, thematic information needs retrieve better once they are
-expanded or rewritten with words from the need rubric?
+expanded or rewritten with related terms?
+
+**Short answer (current).** The static rubric rewrite was a useful controlled
+experiment, but it was not automated: it used hand-selected terms for the five
+official needs. To address that, the codebase now includes an automatic
+WordNet-based rewrite that works for any query text at runtime. The automatic
+mode must be evaluated with trec_eval on the same benchmark before adopting it.
+
+## Feedback and follow-up
+
+Professor feedback: the rewrite step must be automated, because a static
+per-need rewrite is not a real search feature.
+
+Clarification: the static rubric rewrite did **not** use qrels or judged
+documents. It used `INFORMATION_NEEDS` criteria/vocabulary in `eval/common.py`,
+and qrels were used only after runs for evaluation. The problem was that it was
+manually defined for Q1–Q5.
+
+## Automatic WordNet rewriting (implemented)
+
+- Code: `search/rewrite.py`, registered as `m3_rewrite_wordnet` in
+  `search/registry.py`.
+- Input: any query text (`need`) and source (`story`/`reviews`).
+- Method: extract content keywords from the query, look up WordNet
+  synonyms/related lemmas, filter generic/noisy terms, dedupe/cap expansions,
+  and add them as low-weight Solr `bq` clauses.
+- Solr shape (unchanged baseline/rerank): original query remains `$text`;
+  expansions are passed as local `rw`.
+  - story: `q={!edismax v=$text bq=$rw}`
+  - reviews: `childq={!edismax v=$text bq=$rw}`
+- Safety: no qrels/judged documents are read by the rewriter. Expansion comes
+  only from the query text plus WordNet.
+- Runtime dependency: `nltk` and WordNet data (`wordnet`, `omw-1.4`).
+
+## Static rubric rewrite (historical experiment)
+
+The first experiment below remains useful as a manual upper-bound/control, but it
+is **not** the default solution because it is static.
 
 **Short answer.** Only partly. The rewrite helps the two review-based needs on
 AP and pooled recall, but it does not improve graded top-10 quality overall and
@@ -110,14 +147,23 @@ docker run --rm -d --name pri-mm2-lab -p 127.0.0.1:18984:8983 \
   -e SOLR_HEAP=768m solr:10.0.0 solr-precreate movies
 # apply solr/schema.json and upload data/final/solr_documents.json
 
-# Generate queries/rewrites/Q*.json from queries/m3 + eval/common, then run both modes
-python3 scripts/rewrite_experiment.py --write-configs --mode both \
+# Static rubric experiment (historical/manual)
+python3 scripts/rewrite_experiment.py --write-configs --mode rubric
+python3 scripts/rewrite_experiment.py --mode both \
   --uri http://127.0.0.1:18984/solr
 python3 scripts/trec_eval_run.py runs/M3_BASE.run runs/rewrite_none.run \
   runs/rewrite_rubric.run --per-query
+
+# Automatic WordNet experiment (for any query; requires nltk + WordNet data)
+python3 scripts/rewrite_experiment.py --mode auto --runs runs \
+  --uri http://127.0.0.1:18984/solr
+python3 scripts/trec_eval_run.py runs/M3_BASE.run runs/rewrite_wordnet.run --per-query
 ```
 
 Saved runs: `runs/rewrite_none.run`, `runs/rewrite_rubric.run` and their
-`_Q*.json` files. All reported numbers trace to those runs and
-`eval/data/qrels.csv`. The aggregate comparison, new judgment candidates and
-LaTeX-ready text for P4 are in [p1_handoff.md](p1_handoff.md).
+`_Q*.json` files for the static experiment. Automatic runs are saved as
+`runs/rewrite_wordnet.run` / `runs/rewrite_wordnet_Q*.json`. All reported
+numbers trace to saved runs and qrels. New unjudged candidates should be judged
+in a separate qrels copy (not the frozen shared `eval/data/qrels.csv`) before
+updating official metrics. The aggregate comparison and handoff remain in
+[p1_handoff.md](p1_handoff.md).
