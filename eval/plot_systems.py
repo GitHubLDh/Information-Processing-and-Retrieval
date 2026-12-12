@@ -123,8 +123,16 @@ def pr_curves(rows: list[dict], labels: dict[str, str], out: Path) -> None:
     plt.close(fig)
 
 
-def rerank_cost(rows: list[dict], out: Path) -> None:
-    """nDCG@10 against rerank time; hue = first stage, marker/dash = model."""
+def first_stage_seconds(path: Path) -> dict[str, float]:
+    """Measured first-stage time per query (scripts/time_first_stage.py), 0 if missing."""
+    if not path.exists():
+        return {"B": 0.0, "w_minmax": 0.0}
+    mean = next(r for r in load(path) if r["qid"] == "mean")
+    return {"B": float(mean["lexical_ms"]) / 1000, "w_minmax": float(mean["hybrid_ms"]) / 1000}
+
+
+def rerank_cost(rows: list[dict], first: dict[str, float], out: Path) -> None:
+    """nDCG@10 against total time per query; hue = first stage, marker/dash = model."""
     means = {r["system"]: r for r in rows if r["qid"] == "mean"}
     stages = [("B", "CE_B", "CE12_B", SERIES[0], "First stage B"),
               ("w_minmax", "CE_W", "CE12_W", SERIES[1], "First stage hybrid")]
@@ -134,12 +142,13 @@ def rerank_cost(rows: list[dict], out: Path) -> None:
     for base, l6, l12, colour, stage in stages:
         for tag, model, dash, marker in models:
             prefix = l12 if tag else l6
-            points = [(0.0, float(means[base]["nDCG@10"]))]
+            points = [(first[base], float(means[base]["nDCG@10"]))]
             depths = []
             for depth in (20, 50, 100):
                 row = means.get(f"{prefix}{depth}")
                 if row and row["latency_ms"]:
-                    points.append((float(row["latency_ms"]) / 1000, float(row["nDCG@10"])))
+                    points.append((first[base] + float(row["latency_ms"]) / 1000,
+                                   float(row["nDCG@10"])))
                     depths.append(depth)
             if len(points) == 1:
                 continue
@@ -157,7 +166,7 @@ def rerank_cost(rows: list[dict], out: Path) -> None:
     ax.axhline(float(means["w_minmax"]["nDCG@10"]), color=TEXT_2, lw=0.6, ls=":")
     ax.text(longest / 2, float(means["w_minmax"]["nDCG@10"]) + 0.003, "hybrid, no rerank",
             fontsize=6.2, color=TEXT_2, va="bottom", ha="center")
-    ax.set_xlabel("Rerank time per query (s, CPU)")
+    ax.set_xlabel("Time per query, first stage + rerank (s, CPU)")
     ax.set_ylabel("nDCG@10")
     ax.set_xlim(-0.5, longest + 1.5)
     low = ax.get_ylim()[0]
@@ -188,7 +197,8 @@ def main() -> None:
     labels = {r["system"]: r["label"] for r in systems if r["table"] == "headline"}
     heatmap(systems, args.out / "systems_heatmap.pdf")
     pr_curves(load(args.out / "systems_pr.csv"), labels, args.out / "systems_pr.pdf")
-    rerank_cost(systems, args.out / "rerank_cost.pdf")
+    rerank_cost(systems, first_stage_seconds(args.out / "first_stage_latency.csv"),
+                args.out / "rerank_cost.pdf")
     for name in ("systems_heatmap.pdf", "systems_pr.pdf", "rerank_cost.pdf"):
         print(f"wrote {args.out / name}")
 
