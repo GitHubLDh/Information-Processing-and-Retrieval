@@ -37,13 +37,17 @@ python3 web/app.py
   clickable examples.
 - `/search?q=...&system=...&source=...` calls
   `registry.search_response()` with the selected system.
-- Systems: `M2-A`, `M2-B`, `M3-lexical`, `semantic` and `hybrid`. The last two
-  are registered stubs, so the page shows a "pending P2/P3" message instead of
+- Systems: `M2-A`, `M2-B`, `M3-lexical`, `M3-rewrite` (automatic WordNet
+  expansion), `semantic`, `HyDE` and `hybrid`. The semantic/hybrid entries are
+  registered stubs, so the page shows a "pending P2/P3" message instead of
   raising a 500.
 - `source=story` searches `plot`; `source=reviews` uses the parent/child review
   join. Review needs such as Q1/Q2 should use the latter.
 - `M3-lexical` uses the current frozen M3 baseline: Setup B's Solr parameters,
   including the top-20 overview rerank for story needs.
+- `M3-rewrite` keeps the same baseline and adds low-weight WordNet-derived
+  `bq` clauses at query time (automatic; no qrels/judged docs). It requires
+  `nltk` and the WordNet corpus.
 - Results show rank, poster thumbnail, title, year, score, matched field, a
   roughly 240-character snippet centred on the first matching query term, and
   a Wikipedia link when the movie has one. The page also shows Solr's
