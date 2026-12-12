@@ -43,9 +43,9 @@ SYSTEM_LABELS = {
     "m2_b": "M2-B · plot + overview rerank",
     "m3_lexical": "M3-lexical · frozen Setup B",
     "m3_rewrite_wordnet": "M3-rewrite · automatic WordNet boost",
-    "semantic": "Semantic (P2)",
+    "semantic": "Semantic · passage vectors",
     "hyde": "HyDE · hypothetical document semantic",
-    "hybrid": "Hybrid (P3)",
+    "hybrid": "Hybrid · M2-B + semantic, weighted",
 }
 SOURCE_LABELS = {"story": "Plot / story", "reviews": "Review text"}
 
@@ -189,7 +189,7 @@ def search() -> tuple[str, int] | str:
     if not registry.is_implemented(system):
         context["message"] = (
             f"{system!r} is registered but has no backend yet (pending P2/P3). "
-            "Try M2-A, M2-B, M3-lexical, M3-rewrite, or HyDE in the meantime."
+            "Try another system in the meantime."
         )
         return render_template("index.html", **context)
 
@@ -240,5 +240,22 @@ def search() -> tuple[str, int] | str:
     return render_template("index.html", **context)
 
 
+def warm_up_embedding_model() -> None:
+    """Load the sentence-transformer in the background at start-up.
+
+    Semantic, hybrid and HyDE need it; loading it takes several seconds, which
+    would otherwise land on the first search.
+    """
+    from search.semantic import load_model
+
+    try:
+        load_model()
+    except RuntimeError as exc:  # sentence-transformers missing: those systems report it
+        print(f"embedding model not loaded: {exc}")
+
+
 if __name__ == "__main__":
+    import threading
+
+    threading.Thread(target=warm_up_embedding_model, daemon=True).start()
     app.run(host="127.0.0.1", port=PORT, debug=DEBUG)

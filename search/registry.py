@@ -1,7 +1,9 @@
 """Registry of retrieval systems used by runners and the search page.
 
-P2 and P3 implement the ``semantic`` and ``hybrid`` stubs with the same
-``(need, *, uri, collection) -> SearchResponse`` signature, then add them here.
+Every backend has the same ``(need, *, uri, collection) -> SearchResponse``
+signature. ``collection`` is the core the caller would query; the semantic
+and hybrid backends read the passage vectors from ``movies_vec`` themselves
+and use ``collection`` as the keyword core.
 """
 
 from __future__ import annotations
@@ -10,12 +12,13 @@ from functools import partial
 
 from . import lexical
 from . import rewrite
+from .hybrid import run_hybrid
 from .hyde import run_hyde as _run_hyde
 from .result import Result, SearchResponse
-from .semantic import VECTOR_COLLECTION
+from .semantic import VECTOR_COLLECTION, run_semantic
 from .solr import DEFAULT_COLLECTION, DEFAULT_SOLR_URI
 
-STUBS = {"semantic", "hybrid"}
+STUBS: set[str] = set()
 
 
 def semantic(
@@ -24,8 +27,8 @@ def semantic(
     uri: str = DEFAULT_SOLR_URI,
     collection: str = DEFAULT_COLLECTION,
 ) -> SearchResponse:
-    """P2: encode the need and run KNN against the vector field."""
-    raise NotImplementedError("semantic retrieval is not registered yet (P2/P3)")
+    """Passage-vector KNN search; a film scores as its best passage (runs/semantic.run)."""
+    return run_semantic(need, uri=uri, collection=VECTOR_COLLECTION)
 
 
 def hybrid(
@@ -34,8 +37,8 @@ def hybrid(
     uri: str = DEFAULT_SOLR_URI,
     collection: str = DEFAULT_COLLECTION,
 ) -> SearchResponse:
-    """P3: combine the lexical and semantic rankings."""
-    raise NotImplementedError("hybrid retrieval is not registered yet (P2/P3)")
+    """Setup B + semantic, min-max weighted fusion (runs/w_minmax.run)."""
+    return run_hybrid(need, uri=uri, collection=collection)
 
 
 def hyde(
