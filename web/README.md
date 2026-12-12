@@ -34,7 +34,8 @@ python3 web/app.py
 ## What the page does
 
 - `/` shows the query form, system dropdown and the five saved M3 needs as
-  clickable examples.
+  clickable examples. The hybrid is selected by default, as the best system in the
+  evaluation.
 - `/search?q=...&system=...&source=...` calls
   `registry.search_response()` with the selected system.
 - Systems, as named in the dropdown: four keyword ones (plot only = M2-A;
