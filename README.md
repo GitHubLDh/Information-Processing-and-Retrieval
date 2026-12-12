@@ -200,9 +200,10 @@ workflow and options.
 python3 web/app.py
 ```
 
-Open <http://127.0.0.1:5000/>. The page runs every system: M2-A, M2-B,
-M3-lexical, the WordNet rewrite, semantic, HyDE, the hybrid (the best system
-in the evaluation) and the hybrid reranked by a cross-encoder. Semantic and hybrid need the vector core; HyDE on a new query
+Open <http://127.0.0.1:5000/>. The page runs every system: four keyword ones
+(M2-A, M2-B, the M3 baseline and its WordNet rewrite), semantic embedding
+search, HyDE, the keyword + semantic hybrid (the best system in the
+evaluation) and the hybrid reranked by a cross-encoder. Semantic and hybrid need the vector core; HyDE on a new query
 needs the Ollama container. See [web/README.md](web/README.md) for Solr overrides
 and details.
 

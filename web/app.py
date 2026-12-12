@@ -39,14 +39,14 @@ MOVIES_CSV_PATH = ROOT / "data" / "interim" / "movies_clean.csv"
 POSTER_BASE_URL = "https://image.tmdb.org/t/p/w185"
 
 SYSTEM_LABELS = {
-    "m2_a": "M2-A · plot only",
-    "m2_b": "M2-B · plot + overview rerank",
-    "m3_lexical": "M3-lexical · frozen Setup B",
-    "m3_rewrite_wordnet": "M3-rewrite · automatic WordNet boost",
-    "semantic": "Semantic · passage vectors",
-    "hyde": "HyDE · hypothetical document semantic",
-    "hybrid": "Hybrid · M2-B + semantic, weighted",
-    "hybrid_ce": "Hybrid + cross-encoder · rerank top 20 (slow)",
+    "m2_a": "Keyword · plot only (M2-A)",
+    "m2_b": "Keyword · plot + overview rerank (M2-B)",
+    "m3_lexical": "Keyword · M3 baseline (same as M2-B)",
+    "m3_rewrite_wordnet": "Keyword · M3 + WordNet synonyms",
+    "semantic": "Semantic · embedding search",
+    "hyde": "Semantic · HyDE (LLM-written plot)",
+    "hybrid": "Hybrid · keyword + semantic (best)",
+    "hybrid_ce": "Hybrid · + cross-encoder rerank (slow)",
 }
 SOURCE_LABELS = {"story": "Plot / story", "reviews": "Review text"}
 
