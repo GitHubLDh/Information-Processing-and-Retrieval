@@ -97,7 +97,14 @@ docs/           experiment notes, M3 logs and the P1-to-P4 handoff
 python3 -m pip install requests pandas beautifulsoup4 jsonschema flask
 ```
 
-`matplotlib` is only needed for the optional EDA charts.
+`matplotlib` is only needed for the optional EDA charts. For the automatic
+WordNet query-rewriting experiment, also install `nltk` and download the WordNet
+data:
+
+```bash
+python3 -m pip install nltk
+python3 -m nltk.downloader wordnet omw-1.4
+```
 
 ## Running the project
 
