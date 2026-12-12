@@ -105,6 +105,16 @@ Times are means per query on a laptop CPU. The first stage is measured by `scrip
 | Hybrid + MiniLM-L-12 CE@50 | 0.880 | 0.800 | 0.368 | 0.683 | 0.459 | 0.900 | 0.29 | 14.5 | 14.8 | 0 |
 | Hybrid + MiniLM-L-12 CE@100 | 0.880 | 0.760 | 0.358 | 0.669 | 0.450 | 0.900 | 0.29 | 25.7 | 26.0 | 0 |
 
+## Relevance of the top 10 (R relevant, N not, ? unjudged)
+
+| Need | Setup B | Semantic | Hybrid | Hybrid+CE |
+|---|---|---|---|---|
+| Q1 | `RRRRNRRRRN` | `RRRNNRNRRR` | `RNRRRRRRRR` | `RRRRRRRRNR` |
+| Q2 | `RRRRRRRRNR` | `RNRNNNNRNN` | `RRRRRNRNRR` | `RRRRRNNRRN` |
+| Q3 | `RRRRNNRRRN` | `RRRRRRRRRR` | `RRRRRRNRRR` | `RRRRRNRRRR` |
+| Q4 | `RRRRRRRRRN` | `RRNNRNRNNN` | `RRRRNRNRRR` | `RRRRNRRNRR` |
+| Q5 | `RNRRRRNRNN` | `NNNNNNRRRN` | `RRRRRNNNNR` | `RNRRRRNRRN` |
+
 ## Ablations (pooled and cut to depth 10: only rank-10 measures are meaningful)
 
 | System | P@5 | P@10 | nDCG@10 | MRR@10 | unjudged |

@@ -39,15 +39,17 @@ MOVIES_CSV_PATH = ROOT / "data" / "interim" / "movies_clean.csv"
 POSTER_BASE_URL = "https://image.tmdb.org/t/p/w185"
 
 SYSTEM_LABELS = {
-    "m2_a": "Keyword · plot only (M2-A)",
-    "m2_b": "Keyword · plot + overview rerank (M2-B)",
-    "m3_lexical": "Keyword · M3 baseline (same as M2-B)",
-    "m3_rewrite_wordnet": "Keyword · M3 + WordNet synonyms",
+    "m2_a": "M2-A · plot only",
+    "m2_b": "M2-B · plot + overview rerank",
+    "m3_lexical": "M3-lexical · frozen Setup B",
+    "m3_rewrite_wordnet": "M3-rewrite · automatic WordNet boost",
     "semantic": "Semantic · embedding search",
     "hyde": "Semantic · HyDE (LLM-written plot)",
-    "hybrid": "Hybrid · keyword + semantic (best)",
-    "hybrid_ce": "Hybrid · + cross-encoder rerank (slow)",
+    "hybrid": "Hybrid · M2-B + semantic",
+    "hybrid_ce": "Hybrid · + cross-encoder rerank",
 }
+# The best system in the Milestone 3 evaluation, so a first search shows it.
+DEFAULT_SYSTEM = "hybrid"
 SOURCE_LABELS = {"story": "Plot / story", "reviews": "Review text"}
 
 
@@ -128,7 +130,7 @@ def base_context(**extra: object) -> dict[str, object]:
         "source_labels": SOURCE_LABELS,
         "examples": example_needs(),
         "q": "",
-        "selected_system": "m2_b",
+        "selected_system": DEFAULT_SYSTEM,
         "selected_source": "story",
         "results": None,
         "num_found": None,
@@ -171,7 +173,7 @@ def index() -> str:
 def search() -> tuple[str, int] | str:
     q = request.args.get("q", "").strip()
     qid = request.args.get("qid", "WEB").strip() or "WEB"
-    system = request.args.get("system", "m2_b")
+    system = request.args.get("system", DEFAULT_SYSTEM)
     source = request.args.get("source", "story")
     if source not in SOURCE_LABELS:
         source = "story"

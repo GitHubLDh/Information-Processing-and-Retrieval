@@ -147,7 +147,7 @@ We highlight the following main contributions:
     reviews, together contributing nearly 99{,}000 unique word forms;
   \item a Solr parent/child index and two query configurations that provide a reusable
     basis for pooling, relevance judgments, and later semantic retrieval;
-  \item a blind, pooled judgment set of 461 pairs and one evaluation script under
+  \item a pooled judgment set of 461 pairs and one evaluation script under
     which lexical, semantic, hybrid, rewritten and reranked systems are compared.
 \end{itemize}
 
@@ -924,7 +924,11 @@ retrievable, which no amount of reranking can repair.
 Reranking improves order but never extends the retrieved set
 (Section~\ref{sec:evaluation}), and lexical matching fails when a film and a
 need share no vocabulary: \textit{Interstellar}'s plot never uses
-\textit{stranded}, \textit{astronaut} or \textit{survive}.
+\textit{stranded}, \textit{astronaut} or \textit{survive}. Our hypothesis for
+Milestone~3 is that combining lexical and semantic retrieval raises recall
+without losing Setup~B's early precision: semantic search should reach films
+described in other words, while the lexical ranking keeps the exact-term
+matches at the top.
 
 We embed the collection with \texttt{all-MiniLM-L6-v2}, a sentence-transformer
 model mapping text to vectors comparable by cosine similarity~\cite{sbert}, and
@@ -941,13 +945,17 @@ scores nDCG@10 0.329, best-passage scoring 0.499 and one averaged passage
 vector 0.563; min-max and raw-score fusion are nearly tied (0.732 and 0.730),
 ahead of z-score scaling (0.674) and rank fusion (0.609).
 
-\section{Milestone 3 Evaluation}
+\section{Evaluation}
 \label{sec:m3-eval}
 
 \textbf{Method.} Judging follows Section~\ref{sec:evaluation}: one 0/1/2
 grade per need--film pair. The pool is the union of every headline system's
 top 20 (Table~\ref{tab:systems}) and the ablations' top 10, shuffled and shown
-without system or rank; it holds 461 judged pairs, 192 of them relevant. All
+without system or rank; it holds 461 judged pairs, 192 of them relevant.
+The five information needs of Section~\ref{sec:needs} are unchanged from
+Milestone~2, wording, filters and relevance criteria included, so every new
+system answers the same requests as Setups~A and~B and the comparison
+isolates the retrieval method. All
 runs are scored by \path{scripts/trec_eval_run.py} (trec\_eval 10.0,
 rel~$\geq$~1, graded nDCG, pooled Recall@20), each cut to its own rank 20.
 Every run is fully judged in its top 20. The larger pool lowers Setup~B's MAP
@@ -964,10 +972,56 @@ MRR@10, where both are perfect, with its largest gain in recall (0.431 against
 semantic retrieval wins the paraphrased Q3 (nDCG@10 0.928) but is the worst
 on the term-specific Q4 and Q5, while lexical retrieval wins the review need
 Q2. No system wins every need; the hybrid is best on Q5 and second on Q3,
-which is why it leads on average.
+which is why it leads on average. The hypothesis holds: the hybrid raises
+Recall@20 over Setup~B while also raising P@5 (0.880 to 0.920) and P@10 (0.780
+to 0.800).
 
-Rubric query rewriting raises MAP (0.351) and recall (0.412) on the review
-needs but not ranking quality (nDCG@10 0.713). HyDE~\cite{hyde} is the weakest
+Table~\ref{tab:relevance-strings} shows the judgements behind these measures,
+rank by rank. Semantic retrieval returns ten relevant films in a row for Q3
+but opens Q5 with six non-relevant ones, De Niro crime films that are not
+about a Mafia family, such as \textit{Taxi Driver} and \textit{Heat};
+the hybrid keeps Setup~B's strong start on Q5 and semantic retrieval's run on
+Q3. The precision-recall curves (Figure~\ref{fig:systems-pr}) show the same:
+the hybrid matches Setup~B at the top (1.00 and 0.98 at recall 0 and 0.1) and
+stays above it through the middle of the curve, 0.89 against 0.71 at recall
+0.2 and 0.37 against 0.17 at 0.4, while semantic retrieval alone is below both
+from the first rank.
+
+\input{../eval/output/relevance_strings_table.tex}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{../eval/output/systems_pr.pdf}
+  \caption{Interpolated precision-recall curves on the Milestone~3 pool
+  (trec\_eval \texttt{iprec\_at\_recall}, each run cut to rank 20, mean of
+  the five needs). Recall is pooled recall.}
+  \Description{Four precision-recall curves. Setup B and the hybrid both
+  start at precision 1.0; at recall 0.2 the hybrid is at 0.89 and Setup B at
+  0.71, at recall 0.4 the hybrid is at 0.37 and Setup B at 0.17. Semantic
+  retrieval starts at 0.88 and stays below both. Setup B with cross-encoder
+  reranking of its top 100 is above Setup B up to recall 0.3 and level with
+  it afterwards.}
+  \label{fig:systems-pr}
+\end{figure}
+
+\textbf{Iterating on the lexical system.} Before adding semantic retrieval, we
+revisited Setup~B's weak spots, one isolated change at a time, scored on this
+pool (Setup~B: nDCG@10 0.715). Requiring two matching terms (\texttt{mm=2})
+instead of one raises nDCG@10 to 0.727 but lowers P@5 (0.880 to 0.840) and
+MAP; requiring 70\% of the terms leaves almost nothing to retrieve (0.138). A
+phrase-proximity boost (\texttt{pf}, \texttt{ps=2}) returns identical
+rankings. Weighting overview and title twice as much as the plot in the first
+stage halves Q3's nDCG@10 (0.658 to 0.367), the displacement already seen in
+Section~\ref{sec:evaluation}. Summing a film's matching reviews instead of
+keeping its best (\texttt{score=total}) favours films with many reviews
+(0.619), and averaging them favours films with only one (0.512; both still
+have a few unjudged films in their top 10). None was a clear gain, so Setup~B
+remains the lexical system of Milestone~3, and further lexical changes act on
+the query rather than on the configuration.
+
+\textbf{Query rewriting and HyDE.} Rubric query rewriting raises MAP (0.351)
+and recall (0.412) on the review needs but not ranking quality (nDCG@10
+0.713). HyDE~\cite{hyde} is the weakest
 system (0.281): the story Llama~3.1 writes for each need adds invented
 details, such as a small-town setting for Q4 (0.037), that the search matches
 instead of the premise.
@@ -1000,6 +1054,24 @@ hybrid answers in 0.29\,s and Setup~B in 0.02\,s; reranking the hybrid takes
 nDCG@10, so it is not worth it for the best system.
 
 \input{../eval/output/rerank_table.tex}
+
+\section{Search Interface}
+\label{sec:interface}
+
+A Flask search page (\path{web/app.py}) runs the main systems through the
+same retrieval code as the evaluation runs: Setups~A and~B, WordNet query
+expansion, semantic search, HyDE, the weighted hybrid and the hybrid reranked
+by the cross-encoder. The user writes a need as a sentence, or picks one of the
+five as an example, chooses a system (the hybrid by default) and, for the
+keyword systems, whether to search plots or reviews. Each result shows its
+poster, title, year and score, the field that matched it (for the hybrid:
+lexical, semantic or both), a plot snippet around the first matching query
+term, and a link to its Wikipedia article. HyDE also shows the
+plot and review it generated, and every search reports its number of matches
+and its latency, which makes the cost differences of
+Section~\ref{sec:m3-eval} visible. Free-text searches omit the genre and cast
+filters of the evaluation needs, so the page demonstrates the systems rather
+than evaluating them.
 
 \section{Conclusions and Future Work}
 This paper described a reproducible pipeline for building a movie collection for vague,
