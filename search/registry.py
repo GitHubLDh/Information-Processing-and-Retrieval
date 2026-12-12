@@ -9,6 +9,7 @@ from __future__ import annotations
 from functools import partial
 
 from . import lexical
+from . import rewrite
 from .hyde import run_hyde as _run_hyde
 from .result import Result, SearchResponse
 from .semantic import VECTOR_COLLECTION
@@ -53,10 +54,30 @@ def hyde(
         ) from exc
 
 
+def m3_rewrite_wordnet(
+    need: dict,
+    *,
+    uri: str = DEFAULT_SOLR_URI,
+    collection: str = DEFAULT_COLLECTION,
+) -> SearchResponse:
+    """M3 lexical retrieval with automatic WordNet query expansion."""
+    rewritten = rewrite.rewrite_need(need)
+    if "params" not in rewritten:
+        rewritten["params"] = dict(lexical.query_params(rewritten, "B"))
+        rewritten = rewrite.rewrite_need(rewritten)
+    response = lexical.run_lexical(rewritten, "m3_lexical", uri=uri, collection=collection)
+    return SearchResponse(
+        results=response.results,
+        query_params=response.query_params,
+        num_found=response.num_found,
+    )
+
+
 SYSTEMS = {
     "m2_a": partial(lexical.run_lexical, system="m2_a"),
     "m2_b": partial(lexical.run_lexical, system="m2_b"),
     "m3_lexical": partial(lexical.run_lexical, system="m3_lexical"),
+    "m3_rewrite_wordnet": m3_rewrite_wordnet,
     "semantic": semantic,
     "hyde": hyde,
     "hybrid": hybrid,

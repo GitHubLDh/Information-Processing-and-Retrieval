@@ -42,6 +42,7 @@ SYSTEM_LABELS = {
     "m2_a": "M2-A · plot only",
     "m2_b": "M2-B · plot + overview rerank",
     "m3_lexical": "M3-lexical · frozen Setup B",
+    "m3_rewrite_wordnet": "M3-rewrite · automatic WordNet boost",
     "semantic": "Semantic (P2)",
     "hyde": "HyDE · hypothetical document semantic",
     "hybrid": "Hybrid (P3)",
@@ -145,7 +146,9 @@ def build_need(text: str, system: str, source: str, qid: str = "WEB") -> dict[st
 
     M2-A/M2-B build their params through the same frozen builders as the
     runner. M3-lexical uses the current M3 baseline: Setup B's parameters,
-    including the top-20 overview rerank for story needs.
+    including the top-20 overview rerank for story needs. The automatic WordNet
+    rewrite system uses the same baseline params and adds low-weight expansion
+    clauses at search time.
     """
     need: dict[str, object] = {
         "qid": qid or "WEB",
@@ -153,7 +156,7 @@ def build_need(text: str, system: str, source: str, qid: str = "WEB") -> dict[st
         "source": source,
         "filters": [],
     }
-    if system == "m3_lexical":
+    if system in {"m3_lexical", "m3_rewrite_wordnet"}:
         need["params"] = dict(lexical.query_params(need, "B"))
     return need
 
@@ -186,7 +189,7 @@ def search() -> tuple[str, int] | str:
     if not registry.is_implemented(system):
         context["message"] = (
             f"{system!r} is registered but has no backend yet (pending P2/P3). "
-            "Try M2-A, M2-B, M3-lexical, or HyDE in the meantime."
+            "Try M2-A, M2-B, M3-lexical, M3-rewrite, or HyDE in the meantime."
         )
         return render_template("index.html", **context)
 

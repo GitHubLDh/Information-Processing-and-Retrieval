@@ -20,7 +20,8 @@ The goal is a document collection suitable for text-based search, where each doc
 - The natural-language A/B runs use the same needs and constraints. See the [retrieval experiments](docs/query_specification.md) and [current judgment coverage and results](eval/output/results.md).
 - [x] M3 lexical runner, config format and rejected-variant experiments (P1)
 - [x] Flask search page over the shared registry; semantic/hybrid degrade gracefully (P1)
-- [x] Rubric-based query rewriting experiment (P1)
+- [x] Rubric-based query rewriting experiment (P1, static/manual baseline)
+- [x] Automatic WordNet query rewriting system/workflow (P1, for arbitrary queries)
 - [ ] Semantic retrieval and vector field (Milestone 3, P2)
 - [ ] Query encoding and hybrid retrieval (Milestone 3, P3)
 - [ ] Final multi-system evaluation and report (Milestone 3, P4)
@@ -28,7 +29,9 @@ The goal is a document collection suitable for text-based search, where each doc
 P1 details: [M3 lexical changes](docs/m3_lexical.md),
 [query rewriting](docs/query_rewriting.md), [P1 handoff](docs/p1_handoff.md),
 and the [Flask page](web/README.md). The final M3 lexical system is frozen M2
-Setup B; no lexical change was adopted.
+Setup B; no lexical change was adopted. Query rewriting now has an automatic
+WordNet mode for arbitrary queries (`m3_rewrite_wordnet`); the old rubric
+rewrite is kept as a static historical experiment.
 
 ## Milestones
 
@@ -97,7 +100,14 @@ docs/           experiment notes, M3 logs and the P1-to-P4 handoff
 python3 -m pip install requests pandas beautifulsoup4 jsonschema flask
 ```
 
-`matplotlib` is only needed for the optional EDA charts.
+`matplotlib` is only needed for the optional EDA charts. For the automatic
+WordNet query-rewriting experiment, also install `nltk` and download the WordNet
+data:
+
+```bash
+python3 -m pip install nltk
+python3 -m nltk.downloader wordnet omw-1.4
+```
 
 ## Running the project
 

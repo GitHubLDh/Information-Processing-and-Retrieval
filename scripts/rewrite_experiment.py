@@ -1,15 +1,22 @@
 #!/usr/bin/env python3
-"""Run the rubric-based query rewriting experiment and compare with M3_BASE.
+"""Run query rewriting experiments and compare with M3_BASE.
 
-The rewrite clauses come only from the information-need rubric vocabulary in
-``eval/common.py`` (plus short phrases paraphrasing that vocabulary). No judged
-document text and no relevance grades are used to construct them; qrels are
-loaded only after the runs, to measure the result.
+Modes:
+- ``none``: control (M3 baseline params, no rewrite boosts).
+- ``rubric``: static rubric-vocabulary rewrite (manual/historical experiment).
+- ``auto``: automatic WordNet rewrite generated from query text at runtime.
+
+The rubric mode uses only the information-need rubric vocabulary in
+``eval/common.py``. The auto mode uses WordNet expansion from query text only.
+Neither mode reads judged documents or qrels to build rewrites; qrels are
+loaded only after runs to measure them.
 
 Usage:
     python3 scripts/rewrite_experiment.py --write-configs \
         --uri http://127.0.0.1:18984/solr
     python3 scripts/rewrite_experiment.py --mode rubric \
+        --uri http://127.0.0.1:18984/solr
+    python3 scripts/rewrite_experiment.py --mode auto --runs runs \
         --uri http://127.0.0.1:18984/solr
 """
 
@@ -35,13 +42,16 @@ import common  # noqa: E402
 from run_system import validate_config  # noqa: E402
 from trec_eval_run import evaluate_run as evaluate_with_trec_eval, write_qrels  # noqa: E402
 from search import Result, registry, write_run  # noqa: E402
+from search import rewrite as auto_rewrite  # noqa: E402
 from search.solr import DEFAULT_COLLECTION, DEFAULT_SOLR_URI  # noqa: E402
 
 CONFIG_DIR = ROOT / "queries" / "rewrites"
+AUTO_CONFIG_DIR = ROOT / "queries" / "rewrites_wordnet"
 BASE_CONFIG_DIR = ROOT / "queries" / "m3"
 BASELINE_RUN = ROOT / "runs" / "M3_BASE.run"
 QRELS = ROOT / "eval" / "data" / "qrels.csv"
-RUN_IDS = {"none": "rewrite_none", "rubric": "rewrite_rubric"}
+RUN_IDS = {"none": "rewrite_none", "rubric": "rewrite_rubric", "auto": "rewrite_wordnet"}
+SYSTEM_BY_MODE = {"none": "m3_lexical", "rubric": "m3_lexical", "auto": "m3_rewrite_wordnet"}
 
 # Short phrases are paraphrases of the rubric criteria; every clause also
 # contains at least one term from INFORMATION_NEEDS[qid]["review_terms"/"plot_terms"].
@@ -94,39 +104,50 @@ def validate_rewrite_terms(qid: str, terms: list[tuple[str, float]]) -> None:
             raise ValueError(f"{qid}: {term!r} is not grounded in the need vocabulary")
 
 
-def build_configs() -> list[dict]:
+def build_configs(mode: str = "rubric") -> list[dict]:
     """Generate rewrite configs from the frozen M3 baseline configs."""
-    CONFIG_DIR.mkdir(parents=True, exist_ok=True)
+    if mode not in {"rubric", "auto"}:
+        raise ValueError(f"unsupported config mode {mode!r}")
+
+    config_dir = CONFIG_DIR if mode == "rubric" else AUTO_CONFIG_DIR
+    config_dir.mkdir(parents=True, exist_ok=True)
     configs: list[dict] = []
     for path in sorted(BASE_CONFIG_DIR.glob("Q*.json")):
         baseline = json.loads(path.read_text(encoding="utf-8"))
         qid = baseline["qid"]
-        terms = REWRITE_TERMS[qid]
-        validate_rewrite_terms(qid, terms)
 
-        field = "review_text" if baseline["source"] == "reviews" else "plot"
-        clauses = [f"{field}:{term}^{weight:.1f}" for term, weight in terms]
-        params = deepcopy(baseline["params"])
-        params["rw"] = clauses
-        if baseline["source"] == "reviews":
-            params["childq"] = "{!edismax v=$text bq=$rw}"
+        if mode == "rubric":
+            terms = REWRITE_TERMS[qid]
+            validate_rewrite_terms(qid, terms)
+            field = "review_text" if baseline["source"] == "reviews" else "plot"
+            clauses = [f"{field}:{term}^{weight:.1f}" for term, weight in terms]
+            params = deepcopy(baseline["params"])
+            params["rw"] = clauses
+            if baseline["source"] == "reviews":
+                params["childq"] = "{!edismax v=$text bq=$rw}"
+            else:
+                params["q"] = "{!edismax v=$text bq=$rw}"
+            config = {
+                "qid": qid,
+                "need": baseline["need"],
+                "source": baseline["source"],
+                "filters": deepcopy(baseline["filters"]),
+                "rewrite": {
+                    "mode": "rubric",
+                    "field": field,
+                    "clauses": clauses,
+                    "evidence": "eval/common.py INFORMATION_NEEDS vocabulary/criteria only",
+                },
+                "params": params,
+            }
         else:
-            params["q"] = "{!edismax v=$text bq=$rw}"
+            config = auto_rewrite.rewrite_need(deepcopy(baseline))
+            config.setdefault("rewrite", {})
+            config["rewrite"]["mode"] = "wordnet_auto"
+            config["rewrite"]["evidence"] = "automatic WordNet expansion from query text only"
+            validate_config(config)
 
-        config = {
-            "qid": qid,
-            "need": baseline["need"],
-            "source": baseline["source"],
-            "filters": deepcopy(baseline["filters"]),
-            "rewrite": {
-                "mode": "rubric",
-                "field": field,
-                "clauses": clauses,
-                "evidence": "eval/common.py INFORMATION_NEEDS vocabulary/criteria only",
-            },
-            "params": params,
-        }
-        out_path = CONFIG_DIR / path.name
+        out_path = config_dir / path.name
         out_path.write_text(
             json.dumps(config, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
         )
@@ -144,6 +165,18 @@ def load_configs(config_dir: Path) -> list[dict]:
     if {config["qid"] for config in configs} != set(common.QIDS):
         raise ValueError(f"{config_dir}: expected Q1–Q5 rewrite configs")
     return configs
+
+
+def default_configs_for_mode(mode: str) -> list[dict]:
+    """Load baseline configs and apply the requested rewrite mode."""
+    configs = load_configs(BASE_CONFIG_DIR)
+    if mode == "none":
+        return [strip_rewrite(config) for config in configs]
+    if mode == "rubric":
+        return load_configs(CONFIG_DIR)
+    if mode == "auto":
+        return [auto_rewrite.rewrite_need(deepcopy(config)) for config in configs]
+    raise ValueError(f"unknown mode {mode!r}")
 
 
 def strip_rewrite(config: dict) -> dict:
@@ -173,22 +206,29 @@ def run_mode(
 
     for config in configs:
         qid = config["qid"]
-        need = config if mode == "rubric" else strip_rewrite(config)
+        if mode == "rubric":
+            need = config
+        elif mode == "auto":
+            need = auto_rewrite.rewrite_need(deepcopy(config))
+        else:
+            need = strip_rewrite(config)
+        system = SYSTEM_BY_MODE[mode]
+
         started = time.perf_counter()
         response = registry.search_response(
-            need, "m3_lexical", uri=args.uri, collection=args.collection
+            need, system, uri=args.uri, collection=args.collection
         )
         latency_ms = (time.perf_counter() - started) * 1000
         rankings[qid] = response.results
         latencies[qid] = latency_ms
 
         output = {
-            "system": "m3_lexical",
+            "system": system,
             "setup": run_id,
             "qid": qid,
             "need": need["need"],
             "rewrite_mode": mode,
-            "rewrite_clauses": config.get("rewrite", {}).get("clauses", []),
+            "rewrite_clauses": need.get("rewrite", {}).get("clauses", config.get("rewrite", {}).get("clauses", [])),
             "endpoint": f"{args.uri.rstrip('/')}/{args.collection}/select",
             "num_found": response.num_found,
             "query_params": response.query_params,
@@ -276,20 +316,22 @@ def same_rankings(left: Path, right: Path) -> bool:
 def print_report(results: dict[str, dict], latencies: dict[str, dict[str, float]]) -> None:
     names = ("P@5", "P@10", "AP", "nDCG@10", "Recall@20", "MRR@10")
     print(f"\n{'system':<14}" + "".join(f"{name:>11}" for name in names))
-    for label in ("baseline", "none", "rubric"):
+    for label in ("baseline", "none", "rubric", "auto"):
         if label not in results:
             continue
         mean = results[label]["mean"]
         print(f"{label:<14}" + "".join(f"{mean[name]:>11.3f}" for name in names))
 
-    if "baseline" in results and "rubric" in results:
-        print("\nPer need (baseline -> rubric):")
+    for mode in ("rubric", "auto"):
+        if "baseline" not in results or mode not in results:
+            continue
+        print(f"\nPer need (baseline -> {mode}):")
         for label, name in (("P@10", "P@10"), ("AP", "AP"),
                             ("nDCG@10", "nDCG@10"), ("Recall@20", "Recall@20")):
             print(f"\n{label}:")
             for qid in common.QIDS:
                 before = results["baseline"]["per_query"][qid][name]
-                after = results["rubric"]["per_query"][qid][name]
+                after = results[mode]["per_query"][qid][name]
                 print(f"  {qid}: {before:.3f} -> {after:.3f} ({after - before:+.3f})")
 
     print("\nMean latency (ms):")
@@ -299,7 +341,12 @@ def print_report(results: dict[str, dict], latencies: dict[str, dict[str, float]
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--mode", choices=("none", "rubric", "both"), default="both")
+    parser.add_argument(
+        "--mode",
+        choices=("none", "rubric", "auto", "both", "all"),
+        default="both",
+        help="both = none+rubric (historical default); all = none+rubric+auto",
+    )
     parser.add_argument("--configs", type=Path, default=CONFIG_DIR)
     parser.add_argument("--runs", type=Path, default=ROOT / "runs")
     parser.add_argument("--baseline", type=Path, default=BASELINE_RUN)
@@ -309,20 +356,30 @@ def main() -> int:
     parser.add_argument(
         "--write-configs",
         action="store_true",
-        help="regenerate queries/rewrites from queries/m3 + eval/common vocabulary",
+        help="regenerate rewrite config files from queries/m3 (rubric or auto mode)",
     )
     args = parser.parse_args()
 
     if args.write_configs:
-        configs = build_configs()
-    else:
+        if args.mode not in {"rubric", "auto"}:
+            parser.error("--write-configs requires --mode rubric or --mode auto")
+        configs = build_configs(args.mode)
+    elif args.mode == "rubric" and args.configs.exists():
         configs = load_configs(args.configs)
+    else:
+        configs = load_configs(BASE_CONFIG_DIR)
 
+    selected = {
+        "none": ["none"],
+        "rubric": ["rubric"],
+        "auto": ["auto"],
+        "both": ["none", "rubric"],
+        "all": ["none", "rubric", "auto"],
+    }[args.mode]
     result_paths: dict[str, Path] = {}
     latencies: dict[str, dict[str, float]] = {}
-    for mode in ("none", "rubric"):
-        if args.mode in {mode, "both"}:
-            result_paths[mode], latencies[mode] = run_mode(mode, configs, args)
+    for mode in selected:
+        result_paths[mode], latencies[mode] = run_mode(mode, configs, args)
 
     if "none" in result_paths and args.baseline.exists():
         reproduced = same_rankings(result_paths["none"], args.baseline)
