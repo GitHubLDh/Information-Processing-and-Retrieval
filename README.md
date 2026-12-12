@@ -91,7 +91,8 @@ docs/           experiment notes, M3 logs and the P1-to-P4 handoff
 
 - Python 3.10+
 - `trec_eval` v10.0 on PATH to reproduce the current evaluation
-- Docker Desktop / Docker Engine (for Solr)
+- Docker Desktop / Docker Engine (for Solr, and optionally Ollama for HyDE: no
+  Ollama install is needed on the host)
 - `curl`, `jq` (Solr startup/verification)
 - `latexmk` with `pdflatex` (report build)
 - Python packages:
@@ -99,6 +100,9 @@ docs/           experiment notes, M3 logs and the P1-to-P4 handoff
 ```bash
 python3 -m pip install requests pandas beautifulsoup4 jsonschema flask
 ```
+
+Semantic search, the hybrid, HyDE and cross-encoder reranking also need
+`sentence-transformers` (`python3 -m pip install sentence-transformers`).
 
 `matplotlib` is only needed for the optional EDA charts. For the automatic
 WordNet query-rewriting experiment, also install `nltk` and download the WordNet
@@ -139,6 +143,27 @@ python3 scripts/verify_index.py
 `startup.sh` recreates the `solr_pri` container and wipes/reindexes the `movies`
 core, so do not run it while an index you need is already loaded.
 
+Semantic search and the hybrid also need the passage vector core. Building it
+embeds about 56,000 passages, which takes roughly 20 minutes on a laptop CPU:
+
+```bash
+bash solr/vector_startup.sh
+python3 scripts/chunk_text.py
+python3 scripts/embed_chunks.py
+python3 scripts/index_vectors.py
+```
+
+Optional, only for HyDE on a new query typed into the search page (the five
+evaluation needs use the hypothetical documents saved in `queries/hyde/`):
+
+```bash
+bash solr/ollama_startup.sh
+```
+
+This runs Ollama in a Docker container (`ollama_pri`, port 11434) and downloads
+`llama3.1:8b` once into a Docker volume (about 5 GB). On a CPU, generating the
+hypothetical plot and review takes one to a few minutes per new query.
+
 ### 3. Run retrieval
 
 ```bash
@@ -175,9 +200,11 @@ workflow and options.
 python3 web/app.py
 ```
 
-Open <http://127.0.0.1:5000/>. The page lets you compare M2-A, M2-B and
-M3-lexical; semantic/hybrid show a pending state until P2/P3 land. See
-[web/README.md](web/README.md) for Solr overrides and details.
+Open <http://127.0.0.1:5000/>. The page runs every system: M2-A, M2-B,
+M3-lexical, the WordNet rewrite, semantic, HyDE and the hybrid (the best system
+in the evaluation). Semantic and hybrid need the vector core; HyDE on a new query
+needs the Ollama container. See [web/README.md](web/README.md) for Solr overrides
+and details.
 
 ### 6. Build the report
 
