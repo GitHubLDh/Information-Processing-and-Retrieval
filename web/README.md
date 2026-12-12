@@ -37,8 +37,11 @@ python3 web/app.py
   clickable examples.
 - `/search?q=...&system=...&source=...` calls
   `registry.search_response()` with the selected system.
-- Systems: `M2-A`, `M2-B`, `M3-lexical`, `M3-rewrite` (automatic WordNet
-  expansion), `semantic`, `HyDE`, `hybrid` and `hybrid + cross-encoder`.
+- Systems, as named in the dropdown: four keyword ones (plot only = M2-A;
+  plot + overview rerank = M2-B; the M3 baseline, which is the same as M2-B;
+  the M3 baseline + WordNet synonyms), two semantic ones (embedding search;
+  HyDE) and two hybrids (keyword + semantic, the best in the evaluation; the
+  same reranked by a cross-encoder).
 - `semantic` searches the passage vectors in the `movies_vec` core and scores a
   film by its best passage (the evaluated `runs/semantic.run`). `hybrid` merges
   M2-B's ranking (top 100) with the semantic one by min-max weighted fusion,
