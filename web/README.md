@@ -38,7 +38,7 @@ python3 web/app.py
 - `/search?q=...&system=...&source=...` calls
   `registry.search_response()` with the selected system.
 - Systems: `M2-A`, `M2-B`, `M3-lexical`, `M3-rewrite` (automatic WordNet
-  expansion), `semantic`, `HyDE` and `hybrid`.
+  expansion), `semantic`, `HyDE`, `hybrid` and `hybrid + cross-encoder`.
 - `semantic` searches the passage vectors in the `movies_vec` core and scores a
   film by its best passage (the evaluated `runs/semantic.run`). `hybrid` merges
   M2-B's ranking (top 100) with the semantic one by min-max weighted fusion,
@@ -49,6 +49,12 @@ python3 web/app.py
   `sentence-transformers`; the page loads the embedding model at start-up so
   the first search does not wait for it. A hybrid result's matched field says
   which search found it: `lexical`, `semantic` or `lexical+semantic`.
+- `hybrid + cross-encoder` reranks the hybrid's top 20 with
+  `cross-encoder/ms-marco-MiniLM-L-6-v2`, reusing the code that produced
+  `runs/CE_W20.run` (same order for the five evaluation needs). It takes about
+  3-7 s per query on a CPU and, in the evaluation, ranks slightly worse than the
+  plain hybrid: it is there to compare. Reranked results show `cross-encoder` as
+  their matched field and the passage the model scored highest as the snippet.
 - `HyDE` uses the saved hypothetical documents for the five example needs. A new
   query asks Ollama to write one first, which needs `bash solr/ollama_startup.sh`
   (Ollama in Docker) and takes one to a few minutes on a CPU.

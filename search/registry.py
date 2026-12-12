@@ -13,6 +13,7 @@ from functools import partial
 from . import lexical
 from . import rewrite
 from .hybrid import run_hybrid
+from .rerank import run_hybrid_cross_encoder
 from .hyde import run_hyde as _run_hyde
 from .result import Result, SearchResponse
 from .semantic import VECTOR_COLLECTION, run_semantic
@@ -39,6 +40,16 @@ def hybrid(
 ) -> SearchResponse:
     """Setup B + semantic, min-max weighted fusion (runs/w_minmax.run)."""
     return run_hybrid(need, uri=uri, collection=collection)
+
+
+def hybrid_cross_encoder(
+    need: dict,
+    *,
+    uri: str = DEFAULT_SOLR_URI,
+    collection: str = DEFAULT_COLLECTION,
+) -> SearchResponse:
+    """The hybrid with its top 20 reranked by a cross-encoder (runs/CE_W20.run)."""
+    return run_hybrid_cross_encoder(need, uri=uri, collection=collection)
 
 
 def hyde(
@@ -84,6 +95,7 @@ SYSTEMS = {
     "semantic": semantic,
     "hyde": hyde,
     "hybrid": hybrid,
+    "hybrid_ce": hybrid_cross_encoder,
 }
 
 
