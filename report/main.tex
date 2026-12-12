@@ -354,7 +354,7 @@ vocabulary limits the discriminative power of review-based queries: terms such a
 more on the smaller set of evaluative terms and on phrase and field weighting than on
 topic-specific vocabulary. This is a property of the source rather than a preprocessing
 artefact, and it motivates the Milestone 2 phrase-boosting experiment and the semantic retrieval
-planned as future work.
+of Section~\ref{sec:semantic}.
 
 \begin{figure}[htbp]
   \centering
@@ -575,7 +575,7 @@ at least one review (58.1\%), so their recall is bounded by coverage rather than
 query quality. Plot-based needs depend on Wikipedia coverage and on the 50-word
 filter, which excluded 3{,}605 of the 9{,}709 valid TMDB identifiers. The index is
 lexical: a query must share vocabulary with the plot or review text, which motivates
-the semantic retrieval planned as future work.
+the semantic retrieval of Section~\ref{sec:semantic}.
 
 
 % Person 1 report section.
@@ -951,7 +951,8 @@ comparable to the frozen-pool values reported earlier.
 baseline on an expanded judged pool (all top-20 results from both runs judged;
 trec\_eval v10.0, depth 20).}
 \label{tab:rewrite-wordnet}
-\small
+\footnotesize
+\setlength{\tabcolsep}{3pt}
 \begin{tabular}{lrrrrrr}
 \hline
 System & P@5 & P@10 & AP & nDCG@10 & Recall@20 & MRR@10 \\
@@ -1011,7 +1012,7 @@ scores nDCG@10 0.329, best-passage scoring 0.499 and one averaged passage
 vector 0.563; min-max and raw-score fusion are nearly tied (0.732 and 0.730),
 ahead of z-score scaling (0.674) and rank fusion (0.609).
 
-\section{Evaluation}
+\section{Final Evaluation}
 \label{sec:m3-eval}
 
 \textbf{Method.} Judging follows Section~\ref{sec:evaluation}: one 0/1/2
@@ -1055,20 +1056,6 @@ from the first rank.
 
 \input{../eval/output/relevance_strings_table.tex}
 
-\begin{figure}[t]
-  \centering
-  \includegraphics[width=\columnwidth]{../eval/output/systems_pr.pdf}
-  \caption{Interpolated precision-recall curves on the Milestone~3 pool
-  (trec\_eval \texttt{iprec\_at\_recall}, each run cut to rank 20, mean of
-  the five needs). Recall is pooled recall.}
-  \Description{Four precision-recall curves. Setup B and the hybrid both
-  start at precision 1.0; at recall 0.2 the hybrid is at 0.89 and Setup B at
-  0.71, at recall 0.4 the hybrid is at 0.37 and Setup B at 0.17. Semantic
-  retrieval starts at 0.88 and stays below both. Setup B with cross-encoder
-  reranking of its top 100 is above Setup B up to recall 0.3 and level with
-  it afterwards.}
-  \label{fig:systems-pr}
-\end{figure}
 
 \textbf{Iterating on the lexical system.} Before adding semantic retrieval, we
 revisited Setup~B's weak spots, one isolated change at a time, scored on this
@@ -1103,6 +1090,21 @@ instead of the premise.
   \label{fig:systems-heatmap}
 \end{figure}
 
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{../eval/output/systems_pr.pdf}
+  \caption{Interpolated precision-recall curves on the Milestone~3 pool
+  (trec\_eval \texttt{iprec\_at\_recall}, each run cut to rank 20, mean of
+  the five needs). Recall is pooled recall.}
+  \Description{Four precision-recall curves. Setup B and the hybrid both
+  start at precision 1.0; at recall 0.2 the hybrid is at 0.89 and Setup B at
+  0.71, at recall 0.4 the hybrid is at 0.37 and Setup B at 0.17. Semantic
+  retrieval starts at 0.88 and stays below both. Setup B with cross-encoder
+  reranking of its top 100 is above Setup B up to recall 0.3 and level with
+  it afterwards.}
+  \label{fig:systems-pr}
+\end{figure}
+
 \textbf{Cross-encoder reranking.} We rerank the top $k$ of Setup~B and of the
 hybrid with \texttt{ms-marco-MiniLM-L-6-v2}~\cite{monobert,minilm,msmarco},
 scoring each film by its best 150-word passage, and repeat with the
@@ -1120,6 +1122,26 @@ hybrid answers in 0.29\,s and Setup~B in 0.02\,s; reranking the hybrid takes
 nDCG@10, so it is not worth it for the best system.
 
 \input{../eval/output/rerank_table.tex}
+
+\textbf{Combining the best strategies.} Each exploration was evaluated on its
+own, and the results select what a combined system should keep. Passage-level
+semantic retrieval with weighted fusion is the best configuration and forms
+the backbone. HyDE is the weakest system, and the hybrid + cross-encoder
+combination, evaluated above, lowers the hybrid's nDCG@10 to 0.716 at 13 to 90
+times the cost, so both are left out; reranking
+only the review needs is no alternative, since it helps Q1 but hurts Q2. That
+leaves WordNet rewriting, so we built and evaluated the combination: the
+hybrid with the WordNet-expanded Setup~B as its lexical half
+(\path{scripts/combined_system.py}). It does not improve on the hybrid
+(Table~\ref{tab:systems}: nDCG@10 0.719 against 0.732, Recall@20 0.426 against
+0.431). Its top 20 gains one relevant film on Q4 and loses one on Q2 and on
+Q3, and the expansions explain why: next to useful synonyms
+(\textit{spaceman}, \textit{maroon}, \textit{slaying}), WordNet adds wrong
+senses (\textit{fable} for \textit{fiction}, \textit{serial publication} for
+\textit{serial}), while the useful synonyms find little that the semantic half
+does not already reach, because both approaches address the same vocabulary
+gap. The final system is therefore the weighted hybrid on its own: the
+explorations overlap rather than add up.
 
 \section{Search Interface}
 \label{sec:interface}
@@ -1164,7 +1186,7 @@ reach. Semantic retrieval addresses exactly this: on the Milestone~3 pool,
 weighted fusion of lexical and semantic rankings is the best system (nDCG@10
 0.732, Recall@20 0.431, against Setup~B's 0.715 and 0.404), because the two
 fail on different needs. Query rewriting, HyDE and cross-encoder reranking do
-not improve on it.
+not improve on it, alone or combined with it.
 
 Three limits remain. Review-based needs stay bounded by coverage, since no
 representation can recover a review that was never written; closing that gap

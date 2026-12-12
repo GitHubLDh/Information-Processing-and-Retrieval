@@ -57,6 +57,7 @@ HEADLINE = [
     ("hyde", "HyDE", "semantic"),
     ("hybrid_rrf", "Hybrid, RRF", "hybrid"),
     ("w_minmax", "Hybrid, weighted", "hybrid"),
+    ("hybrid_wordnet", "Hybrid + WordNet", "hybrid"),
     ("CE_B20", "B + CE@20", "rerank"),
     ("CE_B100", "B + CE@100", "rerank"),
     ("CE_W20", "Hybrid + CE@20", "rerank"),

@@ -117,6 +117,16 @@ Ablation runs (`semantic_avg`, `semantic_sum`, `w_zscore`, `w_none`, `chunk_*`) 
 pooled to depth 10, so report P@5, P@10, nDCG@10 and MRR@10 for them, not
 MAP or Recall@20.
 
+### Combined system
+
+`scripts/combined_system.py` builds the hybrid with a WordNet-expanded lexical
+half (`runs/hybrid_wordnet.run`): it reruns the WordNet rewrite of Setup B to
+depth 100 (`runs/rewrite_wordnet100.run`, whose top 20 matches
+`runs/rewrite_wordnet.run`) and merges it with `runs/semantic.run` exactly as
+`runs/w_minmax.run` was made. It is pooled to depth 20 like the other
+headline systems and needs Solr with the keyword core plus `nltk` and the
+WordNet data.
+
 ### All-systems tables and plots
 
 `eval/compare_systems.py` scores every system with the same script and writes
