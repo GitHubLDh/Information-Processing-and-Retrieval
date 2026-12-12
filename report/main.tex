@@ -326,7 +326,9 @@ average review (239 words). They are narrative rather than evaluative: they rete
 events and characters, while reviews express opinions. They are also much longer than
 TMDB's own overview field, which is the main reason for adding Wikipedia: it supplies
 the long free text that the Kaggle data lacks. The final collection applies a 50-word
-minimum, so its plot lengths have a higher floor than these figures suggest.
+minimum because shorter plots usually restate the \texttt{overview} and provide
+too little narrative context for thematic matching, so its plot lengths have a
+higher floor than these figures suggest.
 
 \subsection{Reviews}
 Of 9{,}710 cleaned movies, 6{,}013 (62\%) have zero reviews after cleaning; review
@@ -500,8 +502,10 @@ checks that the indexed parent and child counts match the collection.
 
 Table~\ref{tab:index-fields} summarizes the indexing roles. Free-text fields use
 \texttt{textFoldLower}: StandardTokenizer, ASCIIFolding, LowerCase, English
-stopwords, and KStem. This chain applies identically at indexing and query time.
-The analyzer makes search case- and accent-insensitive
+stopwords, and KStem. The chain is attached to the field type, so it runs at both
+stages: it normalizes stored values when documents are indexed and applies the
+same steps to the query string at retrieval time. This is what makes the two
+stages agree. The analyzer makes search case- and accent-insensitive
 (\textit{Amélie} $\rightarrow$ \textit{amelie}), removes stopwords
 (\textit{the}, \textit{and}), and stems some variants
 (\textit{investigating} $\rightarrow$ \textit{investigate}). Language and status
@@ -509,8 +513,11 @@ are exact \texttt{string} fields; year, runtime, ratings, budget, and revenue ar
 numeric; release and review dates use \texttt{pdate}. \texttt{crew\_roles.job} is
 deliberately display-only: indexing job words would make ``a movie about a
 producer'' return films with the most producer credits. Exact docValues queries
-remain possible (\texttt{crew\_roles.job:Producer}), but these fields do not
-contribute to full-text relevance. \texttt{cast.character} is searchable because users remember
+remain possible (\texttt{crew\_roles.job:Producer}), and the numeric fields
+support range filters, but neither the exact nor the display-only group
+contributes to full-text relevance; free-text matching is confined to the
+full-text row of Table~\ref{tab:index-fields}.
+\texttt{cast.character} is searchable because users remember
 characters, not only actors.
 
 
@@ -619,9 +626,10 @@ is useful for displaying the matching review, but relevance is judged at the
 movie level, so the response carries parent fields only.
 
 Listing~\ref{lst:setup-a} is the complete Q1 request, as saved by the runner
-in \path{runs/A_Q1.json}. Story needs drop the block join and the
-\texttt{childq} parameter: \texttt{q} becomes \texttt{\{!edismax v=\$text\}}
-and \texttt{qf} becomes \texttt{plot}, with every other parameter identical.
+in \path{runs/A_Q1.json}. Listing~\ref{lst:setup-a-story} is the corresponding
+Q3 request: story needs drop the block join and the \texttt{childq} parameter,
+set \texttt{q} to \texttt{\{!edismax v=\$text\}}, and use
+\texttt{qf=plot}; every other parameter is identical.
 
 \begin{lstlisting}[caption={Setup A request for Q1 (JSON parameters sent to /select).},label={lst:setup-a}]
 {
@@ -632,6 +640,20 @@ and \texttt{qf} becomes \texttt{plot}, with every other parameter identical.
   "mm": "1",
   "q.op": "OR",
   "fq": ["doc_type:movie", "genres:comedy"],
+  "fl": "movie_id,id,title,score,overview,year",
+  "rows": 20,
+  "wt": "json"
+}
+\end{lstlisting}
+
+\begin{lstlisting}[caption={Setup A request for Q3 (story needs).},label={lst:setup-a-story}]
+{
+  "q": "{!edismax v=$text}",
+  "text": "In this science fiction film, astronauts are stranded far from Earth and struggle to survive or return home.",
+  "qf": "plot",
+  "mm": "1",
+  "q.op": "OR",
+  "fq": ["doc_type:movie", "genres:\"science fiction\""],
   "fl": "movie_id,id,title,score,overview,year",
   "rows": 20,
   "wt": "json"
@@ -897,6 +919,50 @@ confirms the structural ceiling rather than a mix of per-need gains and losses.
 
 \input{../eval/output/results_per_query_table.tex}
 
+\subsection{Automatic WordNet query rewriting}
+\label{sec:query-rewriting}
+
+We also evaluated an automatic WordNet-based query rewriting mode as an
+individual lexical exploration. For any input query, the system extracts content
+keywords, looks up WordNet synonyms and related lemmas, filters generic or noisy
+expansions, and adds a small capped set of low-weight boost clauses. The original
+query remains the primary \texttt{v=\$text} eDisMax query; expansions are passed
+as local \texttt{bq=\$rw} clauses (\texttt{q=\{!edismax v=\$text bq=\$rw\}} for
+story needs, \texttt{childq=\{!edismax v=\$text bq=\$rw\}} for review needs).
+The frozen Setup~B lexical configuration and reranker are unchanged, and no
+relevance judgments are used to generate expansions.
+
+Table~\ref{tab:rewrite-wordnet} reports this comparison on an expanded judged
+pool where all top-20 results from both runs were judged. Because this pool
+contains additional relevance judgments, its absolute values are not directly
+comparable to the frozen-pool values reported earlier.
+
+\begin{table}[!htbp]
+\centering
+\caption{Automatic WordNet rewriting compared with the frozen M3 lexical
+baseline on an expanded judged pool (all top-20 results from both runs judged;
+trec\_eval v10.0, depth 20).}
+\label{tab:rewrite-wordnet}
+\small
+\begin{tabular}{lrrrrrr}
+\hline
+System & P@5 & P@10 & AP & nDCG@10 & Recall@20 & MRR@10 \\
+\hline
+M3 baseline & 0.880 & 0.780 & 0.424 & 0.715 & 0.502 & 1.000 \\
+WordNet rewrite & 0.880 & 0.780 & 0.437 & 0.719 & 0.524 & 1.000 \\
+\hline
+\end{tabular}
+\end{table}
+
+The result is mixed: P@5, P@10, and MRR@10 are unchanged overall, while AP,
+nDCG@10, and pooled Recall@20 improve slightly (+0.013, +0.004, and +0.022). Per
+need, Q2--Q4 improve (largest on Q3: AP +0.035, nDCG@10 +0.030, Recall@20
++0.050), while Q1 and Q5 drop slightly (AP -0.003/-0.015, nDCG@10
+-0.003/-0.006); P@10 is unchanged for every need. With only five needs these
+differences are descriptive rather than statistically significant. The automatic
+WordNet rewrite makes query expansion available for arbitrary queries, but it is
+not adopted as a replacement for the frozen lexical baseline.
+
 \subsection{Limitations}
 
 Three limitations affect these results. The hand-written filters can exclude
@@ -904,7 +970,7 @@ relevant films: the Q3 and Q4 genre constraints drop films whose genre tags are
 incomplete, and Q5's exclusion of Russian organised crime also drops a plot that
 mentions several criminal organisations alongside the Italian-American one.
 Review-based needs are bounded by coverage rather than by ranking quality, since
-only 3{,}544 films (58.1\%) carry a review at all.Finally, both setups are
+only 3{,}544 films (58.1\%) carry a review at all. Finally, both setups are
 purely lexical: a need and a film must share vocabulary for the film to be
 retrievable, which no amount of reranking can repair.
 
