@@ -46,6 +46,7 @@ SYSTEM_LABELS = {
     "semantic": "Semantic · passage vectors",
     "hyde": "HyDE · hypothetical document semantic",
     "hybrid": "Hybrid · M2-B + semantic, weighted",
+    "hybrid_ce": "Hybrid + cross-encoder · rerank top 20 (slow)",
 }
 SOURCE_LABELS = {"story": "Plot / story", "reviews": "Review text"}
 
@@ -241,17 +242,22 @@ def search() -> tuple[str, int] | str:
 
 
 def warm_up_embedding_model() -> None:
-    """Load the sentence-transformer in the background at start-up.
+    """Load the models in the background at start-up.
 
-    Semantic, hybrid and HyDE need it; loading it takes several seconds, which
-    would otherwise land on the first search.
+    Semantic, hybrid and HyDE need the sentence-transformer, and the
+    cross-encoder system also its reranker and the film texts it reads;
+    loading them takes several seconds, which would otherwise land on the
+    first search.
     """
+    from search import rerank
     from search.semantic import load_model
 
     try:
         load_model()
-    except RuntimeError as exc:  # sentence-transformers missing: those systems report it
-        print(f"embedding model not loaded: {exc}")
+        rerank.load_model()
+        rerank._films()
+    except (RuntimeError, SystemExit, OSError) as exc:  # missing package or data: the systems report it
+        print(f"models not preloaded: {exc}")
 
 
 if __name__ == "__main__":
