@@ -33,7 +33,8 @@ eval/output/cross_encoder_rerank.md.
 
     python scripts/cross_encoder_rerank.py
     python scripts/cross_encoder_rerank.py --depths 20,100 --words 200 --overlap 40
-    python scripts/cross_encoder_rerank.py --first-stage runs/hybrid_rrf.run --tag HYB
+    python scripts/cross_encoder_rerank.py --first-stage runs/w_minmax.run --tag CE_W \
+        --report eval/output/cross_encoder_rerank_hybrid.md
     python scripts/cross_encoder_rerank.py --from-runs   # rebuild the report only
 
 --from-runs skips Solr and the model: it reads the saved runs (B100.run, or
@@ -239,8 +240,9 @@ def write_report(path: Path, args, tag: str, needs: dict, first: dict, after: di
                  evaluations: list[tuple[str, dict]], engine: str, qrels: dict, titles: dict) -> None:
     depths = args.depths
     deepest = f"{tag}{max(depths)}"
+    base = args.first_stage.stem if args.first_stage else "B"
     lines = [
-        "# Cross-encoder re-ranking of Setup B",
+        f"# Cross-encoder re-ranking of {'Setup B' if base == 'B' else base}",
         "",
         f"Model `{args.model}` (max {args.max_length} tokens), passages of {args.words} words "
         f"with {args.overlap} shared, film score = best passage. First stage: "
@@ -252,16 +254,17 @@ def write_report(path: Path, args, tag: str, needs: dict, first: dict, after: di
         *metrics_table(evaluations),
         "",
         f"Every run is cut to its top {TOP} before scoring, the depth the pools were judged to "
-        "(as in `scripts/trec_eval_run.py`), so B and B100 score the same. "
+        "(as in `scripts/trec_eval_run.py`)"
+        f"{', so B and B100 score the same' if base == 'B' else ''}. "
         "Unjudged films count as non-relevant (column `unjudged` below), which penalises any run "
         "that surfaces films the pools never saw.",
         "",
         "## Movement into the top 20",
         "",
-        "`promoted` lists the B ranks of relevant films that entered the top 20; "
-        "`dropped` the B ranks of relevant films that left it.",
+        f"`promoted` lists the {base} ranks of relevant films that entered the top 20; "
+        f"`dropped` the {base} ranks of relevant films that left it.",
         "",
-        "| run | need | relevant in top 20 (B -> after) | promoted from | dropped from | unjudged in top 20 |",
+        f"| run | need | relevant in top 20 ({base} -> after) | promoted from | dropped from | unjudged in top 20 |",
         "|---|---|---|---|---|---|",
     ]
     for depth in depths:
@@ -469,7 +472,7 @@ def main() -> int:
     qrels = common.load_qrels(args.qrels)
     evaluations = []
     engine = ""
-    compared = [] if args.first_stage else [args.runs / "B.run", args.runs / "B100.run"]
+    compared = [args.first_stage] if args.first_stage else [args.runs / "B.run", args.runs / "B100.run"]
     compared += [args.runs / f"{args.tag}{d}.run" for d in args.depths]
     for path in compared:
         if path.exists():

@@ -1,0 +1,917 @@
+{
+  "system": "cross_encoder_rerank",
+  "run_id": "CE_W100",
+  "qid": "Q2",
+  "need": "Reviewers describe a romantic comedy as predictable and clichéd, yet some find it genuinely heartwarming.",
+  "source": "reviews",
+  "model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+  "rerank_depth": 100,
+  "passage_words": 150,
+  "passage_overlap": 30,
+  "first_stage": "runs\\w_minmax.run",
+  "first_stage_ms": null,
+  "rerank_ms": 14233.283,
+  "pairs_scored": 737,
+  "results": [
+    {
+      "rank": 1,
+      "movie_id": 930094,
+      "title": "Red, White & Royal Blue",
+      "year": 2023,
+      "first_stage_rank": 18,
+      "score": 4.248803615570068,
+      "best_passage": "There are three things necessary to make a gay romantic comedy work: It needs to involve a readily recognizable gay relationship, it needs an undeniable sense of romance and it has to be funny. However, this heavily diluted, glacially paced piece of insipid celluloid fluff has none of the above, and it truly escapes me how many critics and viewers have found this utterly bland exercise to be heartwarming, charming and involving. In telling the somewhat far-fetched story of an alleged romance between a British prince and the son of an American president who start out as comically exaggerated adversaries but end up supposedly finding true love with one another, writer-director Matthew López subjects his audiences to an unconvincing relationship wholly lacking in chemistry and stemming from an improbable courtship, much of which arises from a string of all-too-convenient, less-than-discreet engagements that are otherwise supposedly impossible to arrange and coordinate."
+    },
+    {
+      "rank": 2,
+      "movie_id": 10096,
+      "title": "13 Going on 30",
+      "year": 2004,
+      "first_stage_rank": 4,
+      "score": 3.47946834564209,
+      "best_passage": "hits from the 80s that add to the film's nostalgic feel. The costumes and production design are also impressive, transporting the audience back in time. One of the drawbacks of the movie is its predictability. The plot is formulaic, and the audience can see the ending coming from a mile away. However, this is a common issue in romantic comedies, and the strong performances and charming characters make up for this flaw. Overall, \"13 Going on 30\" is an enjoyable and heartwarming romantic comedy that captures the essence of the 80s and delivers a great performance by Jennifer Garner. Despite its predictable plot, the movie's strengths in acting, music, and production design make it a must-watch for fans of the genre. I rate it 6 out of 10. Written and Reviewed by RSOliveira"
+    },
+    {
+      "rank": 3,
+      "movie_id": 843527,
+      "title": "The Idea of You",
+      "year": 2024,
+      "first_stage_rank": 1,
+      "score": 2.2560391426086426,
+      "best_passage": "the standout performer in this film. She has a remarkable ability to elevate even the most formulaic scripts, bringing nuance and depth to her character. Her performance is both heartfelt and engaging, making her character's journey compelling to watch. While the film includes many of the genre's typical elements, such as predictable plot points and moments of cheesy dialogue, it manages to use these conventions to its advantage. The familiar beats of the romantic drama are present but are handled with a light touch that makes them enjoyable rather than tiresome. This film is a pleasant surprise. It might not break new ground in the romantic drama genre, but it offers a heartwarming story with strong performances. It's an enjoyable movie to watch with your significant other, providing a comforting mix of romance, humor, and genuine emotion. If you're looking for a feel-good film that touches on themes of love and self-discovery, this one is definitely worth a watch."
+    },
+    {
+      "rank": 4,
+      "movie_id": 455207,
+      "title": "Crazy Rich Asians",
+      "year": 2018,
+      "first_stage_rank": 10,
+      "score": 1.4362578392028809,
+      "best_passage": "Crazy Rich Asians expends its expensive mahjong skills to produce a hilarious heartfelt insight into a familial cultural clash. Romantic comedies. The amalgamation of two genres that exercise the very worst tendencies of Hollywood’s mechanical repetitions. Modern romcoms follow the same formulaic narrative structure and embed the same interpretive clichés. Y’know what I’m talking about. Boy and girl fall desperately in love, something/someone comes between them, they fight, break-up and embrace each other again, to the accompaniment of Coldplay or Ed Sheeran, when they realise that “they are the one”. All the same mundane clichés that fail to exert the writing capacity to take those mechanisms and overload them with ferocious energy. Well, Chu’s adaptation of the eponymous best-selling novel battles that. He consumes the cliché-ridden narrative structure of a romcom and transforms it into a cultural depiction of Asian traditions, juxtaposing the values of American immigrants, whilst still bashing"
+    },
+    {
+      "rank": 5,
+      "movie_id": 884605,
+      "title": "No Hard Feelings",
+      "year": 2023,
+      "first_stage_rank": 2,
+      "score": 1.2038593292236328,
+      "best_passage": "the major problem with the movie: everyone is trying so hard to turn it into a wacky, racy comedy that they miss the actual heart of the story. The relationship between Maddie and Percy is somewhat charming, and the way they grow individually while together is actually heartwarming. All of that is overshadowed by the lame attempts to make it a raunchy, sexy, adult comedy. In struggling to be both, it succeeds at neither. “No Hard Feelings” is best when it stops trying to be something it’s not."
+    },
+    {
+      "rank": 6,
+      "movie_id": 82693,
+      "title": "Silver Linings Playbook",
+      "year": 2012,
+      "first_stage_rank": 24,
+      "score": 1.1950767040252686,
+      "best_passage": "good or possibly bad? I think so. Although I really like the film in general, I feel that the ending was a little cliché, and that the solution found is a little too conventional for a film that seems to want to give us something different from most romantic comedies we are used to. I also thought that there are some characters that end up not getting enough attention (Julia Styles, John Ortiz, in a subplot that gets very sketchy and underdeveloped). But these are points that end up not detracting from the film's value, criticisms and minor repairs. On a technical level, I would like to positively highlight the excellence of the cinematography, with the film taking advantage of the good filming locations in the city of Philadelphia, and the editing, which makes the film pleasant, giving it the right pace. Good sets and costumes (in particular what is"
+    },
+    {
+      "rank": 7,
+      "movie_id": 994108,
+      "title": "All of Us Strangers",
+      "year": 2023,
+      "first_stage_rank": 96,
+      "score": 0.26799434423446655,
+      "best_passage": "In a movie awards season that has had more misses than hits, it’s gratifying to see one that not only lives up to, but exceeds, its potential. Such is the case with writer-director Andrew Haigh’s latest offering, a heartwarming and heartbreaking story of love, reflection and healing all rolled into one. To say too much about the film would invariably lead to a plethora of spoilers, but suffice it to say that it tells a genuinely moving and touching tale of a 30-something gay Londoner (Andrew Scott) and his budding relationship with a mysterious new beau (Paul Mescal), an involvement very much influenced by the protagonist’s relationship with his own past, most notably his involvement with his parents (Jamie Bell, Claire Foy). This is one of those pictures that’s just about perfect in virtually every regard thanks to its stringent adherence to authenticity in the writing and the portrayals of"
+    },
+    {
+      "rank": 8,
+      "movie_id": 515248,
+      "title": "Someone Great",
+      "year": 2019,
+      "first_stage_rank": 15,
+      "score": 0.09745819121599197,
+      "best_passage": "I have often said in reviews that I can be a bit of an easy grader with romantic comedies. Perhaps because I write my own novels featuring witty characters flirting with romance, a film mostly has to just have witty leads and not insult my intelligence with the plot to gain a favorable overall response from me. This movie clears that admittedly low- to mid-height bar. Of course it also is required that the romantic leads have a chemistry together. This story seems original to me in that regard, as the main relationship seemed centers around the platonic love the three women feel for each other. They talk about men and obsess about men, but I felt like as long as they had each other they would be fine. So I was relieved the script didn’t opt for the low hanging fruit of having two of the woman seriously competing"
+    },
+    {
+      "rank": 9,
+      "movie_id": 10642,
+      "title": "Loser",
+      "year": 2000,
+      "first_stage_rank": 37,
+      "score": -0.23250937461853027,
+      "best_passage": "Jason Biggs and Mena Suvari in college in Lower Manhattan This is not a raunchy sex comedy like the “American Pie” flicks (thankfully), nor would I describe it as a romantic comedy, although there’s some of that; it’s really a college-oriented drama with some amusing touches, aka dramedy. Biggs is likable as the protagonist who’s coming-of-age as a young man whilst Suvari is, needless to say, winsome as the love interest. For anyone who condemns the movie for unpalatable elements, such as Dora foolishly sleeping with the charismatic professor (Greg Kinnear), it happens at every university. Let’s face it, most beautiful young women are taken advantage by some smooth-talking arrogant piece-of-sheet before (hopefully) learning their lesson. As for the three annoying frat boys who like to put roofies in the drinks of coeds (Zak Orth, Thomas Sadoski and Jimmi Simpson), these types exist in real life. They’re just slightly exaggerated"
+    },
+    {
+      "rank": 10,
+      "movie_id": 1064213,
+      "title": "Anora",
+      "year": 2024,
+      "first_stage_rank": 12,
+      "score": -0.3158626854419708,
+      "best_passage": "wonderfully inventive material here, but it only hits the mark about half the time. What’s more, much of the story (especially in the film’s first half) is predictable, almost clichéd, with some bits dragging on needlessly long. Indeed, I’m somewhat mystified as to what all the critical fuss is about, something perhaps best evidenced by the picture’s capture of the Palme d’Or at this year’s Cannes Film Festival, the event’s highest honor. I readily admit to being a fan of Baker’s work, having immensely enjoyed his previous efforts “Red Rocket” (2021), “The Florida Project” (2017) and “Tangerine” (2015). But I’m genuinely at a loss to understand the level of praise that’s been lavished on this release. It’s a capable film in a number of respects, but the filmmaker clearly has done better, and those prior offerings make better viewing options in my opinion. Don’t fall for all the hype here,"
+    },
+    {
+      "rank": 11,
+      "movie_id": 1824,
+      "title": "50 First Dates",
+      "year": 2004,
+      "first_stage_rank": 83,
+      "score": -0.4402662515640259,
+      "best_passage": "A harmless feel-good romantic comedy with Adam Sandler on usual form as a bit of a commitment-phobe. That is, until he meets \"Lucy\" (Drew Barrymore\") and he really thinks he has found true love. The snag is that she has some pretty serious short-term memory issues and so each time they meet, he has a sort of first date groundhog day to get through. This is a bit of a one joke movie, though some of the daily variations inject a little extra to the, sometimes laboured, prevailing theme. Decent enough performances from the leads - with a strong supporting cast (including Dan Ackroyd, Sean Astin & Rob Schneider) - make this a watchable, if forgettable rom-com."
+    },
+    {
+      "rank": 12,
+      "movie_id": 549053,
+      "title": "Last Christmas",
+      "year": 2019,
+      "first_stage_rank": 20,
+      "score": -0.48238658905029297,
+      "best_passage": "If you enjoy reading my Spoiler-Free reviews, please follow my blog @ https://www.msbreviews.com I'm not the biggest fan of straight-up romantic comedies (rom-coms). I don't think I absolutely love a film from this genre, and if I do, it probably doesn't solely belong to the rom-com's list (they could also be musicals, dramas, etc). Most of the times, I appreciate them enough to feel fulfilled. Very rarely, I feel totally disappointed or with a hate feeling towards one. Paul Feig delivered a couple of great comedies during his career (Bridesmaids, Spy), and the underrated/overlooked A Simple Favor, which I enjoyed very much. With Emma Thompson (Adelia) as both supporting actress and screenwriter, Emilia Clarke and Henry Golding as protagonists, Last Christmas grew on me in the week of its premiere, making me genuinely excited for its session. This Christmas' movie sort of falls in the middle. I don't exactly \"like\""
+    },
+    {
+      "rank": 13,
+      "movie_id": 256591,
+      "title": "Focus",
+      "year": 2015,
+      "first_stage_rank": 26,
+      "score": -0.6774812340736389,
+      "best_passage": "The romantic comedy is not bad. One can understand and believe the attraction between the two characters. Will Smith's character is hunky, clever, confident, successful and wealthy. Margot Robbie's character is gorgeous, sexy, vulnerable, clever and charming. But the major plot points in this boy finds girl, boy loses girl, boy wins girl back subplot seem contrived, while the intriguing aspect of their relationship (How can two con artists with a history of deceiving one another learn to trust one another?) isn't explored in a satisfactory manner. Instead we get a breakup for reasons that are never explained, a repeated gag involving a wallet, and a massive coincidence that leads the audience to believe one of them has a hidden agenda involving the other. The relationship between them works best when they are conning one another, but it needs resolution. Technically, the film is beautifully done. Cinematography, locations, wardrobe, make-up,"
+    },
+    {
+      "rank": 14,
+      "movie_id": 17130,
+      "title": "Crossroads",
+      "year": 2002,
+      "first_stage_rank": 57,
+      "score": -0.7193683385848999,
+      "best_passage": "this is where the film pretty much gives up trying to be a movie and goes into soap opera territory but is worse. What I actually find most baffling is that this film is supposed to be a \"romantic comedy\" film yet there was nothing in this film that was remotely funny. And Britney Spears thought she could have a good crack at movie acting, huh, I don't think so. Although I don't remember everything from the film since it was years ago since I last saw the film, but then again why would you want to remember an awful movie like this? Really bad movies such as this are best left buried away from the mind to be made forgotten forever."
+    },
+    {
+      "rank": 15,
+      "movie_id": 1136867,
+      "title": "Materialists",
+      "year": 2025,
+      "first_stage_rank": 21,
+      "score": -0.7304234504699707,
+      "best_passage": "Definitely not a Rom-Com. (And that's a good thing.) - Some false advertising with this one. There's romance, yes. There are a few laughs, yes. This, however, is not a romantic comedy. What it is is a two-hour philosophical journey on the themes of self-worth, value, and materialism through the lens of three very flawed characters. As a cynic, I appreciated that. With such beautiful principal actors it would be very easy to gin up a 90's or 00's type of rom-com, but this was exceedingly more thoughtful and interesting. If I have any complaint at all, it's the ending, which (IMHO) did not fit with the overall theme of the story and a little forced. But still, very good. 9/10 stars."
+    },
+    {
+      "rank": 16,
+      "movie_id": 987686,
+      "title": "A Family Affair",
+      "year": 2024,
+      "first_stage_rank": 9,
+      "score": -0.9261859059333801,
+      "best_passage": "cringe-worthy, moments that are heartwarming, and moments that are just plain cheesy. But overall, the film manages to strike a balance that makes it worth watching. It may not be a masterpiece, and it's unlikely to become a favorite that you'll revisit often, but if you're looking for something to pass the time, \"Family Love\" is worth a watch. It's not as bad as some may think, especially if you're a fan of romantic movies."
+    },
+    {
+      "rank": 17,
+      "movie_id": 251,
+      "title": "Ghost",
+      "year": 1990,
+      "first_stage_rank": 91,
+      "score": -0.9729868769645691,
+      "best_passage": "\"Ghost\" manages to successfully cut across a variety of genres, but unfortunately very few of them are used to particularly rewarding effect. The comedy doesn't even manage to raise the occasional chuckle, so there is a necessarily heavy reliance upon the romance. It undoubtedly soothes the heart broken amongst us to believe our loved ones are still dutifully watching over us with tender loving care and this film plays to that desire in people with a lot of help from The Righteous Brothers brilliantly singing the superb \"Unchained Melody\" on the soundtrack. This beautifully evocative song should be all it takes to do the job for incurably dewy eyed romantics all over the world, while the rest of us must content ourselves with a reasonably unchallenging motion picture experience hampered by some surprisingly mediorce visual effects."
+    },
+    {
+      "rank": 18,
+      "movie_id": 521007,
+      "title": "Superintelligence",
+      "year": 2020,
+      "first_stage_rank": 28,
+      "score": -1.0391191244125366,
+      "best_passage": "This was a fun movie to watch, which was, as far as I can see, all it promised to be. It didn’t try to squeeze into the canon of sophisticated sci-fi, though some reviews I read on another site seemed to suggest it was trying to do just that. This is basically a romantic comedy with a satirical look at our dependence upon technology thrown in, which I suspect hit too close to home for some people. I appreciated that film rarity, a woman who is not razor thin being a romantic lead, with a bonus of not even having her mention her weight once. Larger men are often romantic leads, but women, not so much. The more I see Melissa McCarthy the more I appreciate some subtleties of acting rather than just the comedic stuff. She has a good rapport with her co-star, and of course with the voice"
+    },
+    {
+      "rank": 19,
+      "movie_id": 758009,
+      "title": "Shotgun Wedding",
+      "year": 2022,
+      "first_stage_rank": 22,
+      "score": -1.0656622648239136,
+      "best_passage": "Shotgun Wedding was a bit of a surprise. The story is very generic, with a movie being released last year with a very similar overarching theme, but the dialogue and characters really save it. There are plenty of genuinely funny moments in the film that had me and my fiancé cracking up. Jennifer Lopez shines and Josh Duhamel is great, their chemistry was superb together. I did find some of the scenarios to be completely unbelievable, but that is part of the fun in these romantic comedy action movies. Overall, don’t expect anything grand, but if the audience is able to turn their mind off there is plenty of fun to be had with this film. Score: 54% Verdict: Average"
+    },
+    {
+      "rank": 20,
+      "movie_id": 38317,
+      "title": "Zookeeper",
+      "year": 2011,
+      "first_stage_rank": 47,
+      "score": -1.115027904510498,
+      "best_passage": "A shallow, mediocre film that can't be saved by its fleeting moments of humor. Zookeeper is about a low-confidence man who is looking for love and manages to keep messing things up. You'll be able to guess the plot within just a few minutes. ...and you'll be right, because it's incredibly predictable. The flick is filled with crass/lowbrow humor and physical comedy that mostly falls flat, but it does have the occasional bright spot that is genuinely funny. Still, it's overshadowed by many more moments where it's just trying too hard, the gag is too stupid, the character is too cringey, and so on. There are multiple characters that are outright annoying and the longer you watch and the more you encounter these characters the more the entire experience just ends up feeling like a chore. It doesn't offer much for adults, and there is enough lewd humor, cursing, and"
+    },
+    {
+      "rank": 21,
+      "movie_id": 776503,
+      "title": "CODA",
+      "year": 2021,
+      "first_stage_rank": 81,
+      "score": -1.2618811130523682,
+      "best_passage": "as supporting characters, but Troy Kotsur (Frank Rossi, father) and Eugenio Derbez (Bernardo Villalobos, music teacher) literally left me in tears with their heartfelt displays. I could feel the outstanding commitment to their roles, and I'm delighted that Bernardo Villalobos isn't just another stereotypical, cliche, hysterical choir adult. However, the biggest praise in my bag must go to powerful glue that holds everything together, elevating the whole film to a whole other level: Emilia Jones as the only hearing member of the family, Ruby Rossi. First of all, I love music, and Pentatonix is actually my favorite group (acapella or not), so hearing so many wonderful voices singing together would always be a massive plus for CODA in my review. Nevertheless, not only Jones' voice is sumptuously heartwarming, but her performance has everything an actor needs to receive acting nominations. I can't remember the last time I was fully invested"
+    },
+    {
+      "rank": 22,
+      "movie_id": 459992,
+      "title": "Long Shot",
+      "year": 2019,
+      "first_stage_rank": 58,
+      "score": -1.2637783288955688,
+      "best_passage": "forced, a large portion of the jokes land, and the best compliment I can give to this film: it took itself seriously, and it worked seamlessly. There’s a heartfelt message to transmit to the viewers, and it’s delivered in the most realistic possible way. The romance doesn’t seem far-fetched or born out of nowhere. Instead, it has a wonderful arc, filled with real-life relationship moral dilemmas and difficult decisions. Everything that any character says either makes sense or makes you laugh. The cast is brilliant as expected. Seth Rogen and Charlize Theron‘s chemistry is palpable, and it’s one of the reasons why the romance part of the movie works. They clearly had much fun on-set, and that’s visible on the big screen. Rogen provides most of the laughs, but he also proves that he can be dramatic if necessary. Theron is just impeccable. She simply can’t act a single line"
+    },
+    {
+      "rank": 23,
+      "movie_id": 6282,
+      "title": "Coyote Ugly",
+      "year": 2000,
+      "first_stage_rank": 16,
+      "score": -1.6447421312332153,
+      "best_passage": "An excuse to make a film full of women swaying seductively without a hint of softcore. What can we say about a romantic film, with light touches of comedy, that spends most of its time showing us very attractive women in tight, short clothes, and bouncing around sensually in an atmosphere of mockery and debauchery worthy of a university graduation party? A lot of things. What leaves us no doubt? It is a film made with an openly and openly heterosexual audience in mind. Released in 2000, I don't know if the film would be possible today without being immediately accused of sexism and giving a stereotypical and sexualized image of women. Let's start by talking about the good things. One of them, perhaps the best, is the extraordinary soundtrack, which compiles excellent songs into one of the best non-original soundtracks of the decade: “The Right Kind of Wrong” and"
+    },
+    {
+      "rank": 24,
+      "movie_id": 152601,
+      "title": "Her",
+      "year": 2013,
+      "first_stage_rank": 69,
+      "score": -1.6802417039871216,
+      "best_passage": "heartwarming and heartbreaking, steering clear of cliché and diving deep into the psyche of its protagonist. The cinematography and performances are standout elements, with Phoenix and Johansson delivering compelling chemistry despite the latter's physical absence. The film's pacing and some adult themes might not be for everyone, but for those who engage, 'Her' offers a rich, layered experience. It's a beautifully sad, occasionally unsettling exploration of what it means to love and be loved, and a poignant commentary on the increasingly digital direction of human relationships. 'Her' is a cinematic gem that lingers long after the credits roll, urging viewers to ponder the nature of connection in our fast-evolving world"
+    },
+    {
+      "rank": 25,
+      "movie_id": 868759,
+      "title": "Ghosted",
+      "year": 2023,
+      "first_stage_rank": 65,
+      "score": -1.6908321380615234,
+      "best_passage": "see in so many films today. The story was very oddly paced. The beginning section was really rushed, and the romantic build-up did not feel genuine in the slightest. Due to a poor script, their chemistry was non-existent in some sections, as the dialogue was atrocious. While there are some laughs to be had for sure, the majority of the comedy did not work for me. There was heavy use of modern songs throughout the entirety of the film. While some sections were complimented by the tracks, many others felt really out of place. The performances were decent, but I think were hindered by the poor script. Ana de Armas was fine, although I never really liked her in anything since \"Knives Out\" as her performances always seem a little dull. Chris Evans played a character he's played many times before, which was entertaining, but he could not alone save"
+    },
+    {
+      "rank": 26,
+      "movie_id": 296096,
+      "title": "Me Before You",
+      "year": 2016,
+      "first_stage_rank": 50,
+      "score": -1.8225953578948975,
+      "best_passage": "no big adventure or romance in it. That's right, it is not a romance film and if you decide to watch expecting one, you will be definitely disappointed. Also slightly it delivers a bad message like the negativity for being one seriously ill and alive. This issue is only on the humanity ground, but afterall everyone entitled to do what they want, because it's their life. Anyway, the film avoids the usual cliché. Like there's no scene that you had seen in other similar theme repeats here. Deliberately avoided to make it a fresh piece. Basically, if you observe closely the both two lead characters, they had a different agenda about their life. Particularly the caretaker never ever tried anything seriously to accomplish her undertaking. On the other hand, those parts were very realistic, but still gives us a cinematic experience due to the fancy screen presentation. Surely a good"
+    },
+    {
+      "rank": 27,
+      "movie_id": 55721,
+      "title": "Bridesmaids",
+      "year": 2011,
+      "first_stage_rank": 45,
+      "score": -1.9077723026275635,
+      "best_passage": "well-padded two hours of romantic comedy. Except, well, I just didn’t find much of it very funny. There is a short purple patch between her and “Rhodes” but otherwise it’s a fairly savage indictment of the culture of being BFFs, of bitchiness and misplaced loyalties and it also contrives to present us with a matrimonial scenario (with little input from the groom) from hell. Indeed, if this is what folk have to go through to get hitched in Milwaukee, then perhaps Matt Lucas’s “Gil” had the right idea. As usual, you can rely on Melissa McCarthy to deliver and her “Megan” character saved the day on a few occasions for me, but in the main this is really all a bit too join-the-dots with fickle friendships that haven’t the value of a soggy giant cookie. It’s formulaic stuff that I doubt I shall ever recall."
+    },
+    {
+      "rank": 28,
+      "movie_id": 615665,
+      "title": "Holidate",
+      "year": 2020,
+      "first_stage_rank": 29,
+      "score": -1.9284216165542603,
+      "best_passage": "Really good watch, would watch again, and can recommend. An odd, jaded, but good approach to the social pressures of being single, but dateable. I guess other people see it as wasted resource, I wouldn't know. Realistically, this is as much a breakup recovery movie as it is a romantic comedy. The cast does a great job of subtly expressing things without it being obvious. Ultimately it's a cute and charming little movie from a jaded and socially abnormal stand point. The biggest problem is that they spend a lot of time saying \"this works\", \"this is normal\", with the impending implication that they'll get together, and being that it is a romantic comedy, it should be obvious what the conclusion is. If you're a fan of Emma Roberts, then you can definitely see her grow in this, proving her range."
+    },
+    {
+      "rank": 29,
+      "movie_id": 9602,
+      "title": "Coming to America",
+      "year": 1988,
+      "first_stage_rank": 30,
+      "score": -1.9546754360198975,
+      "best_passage": "Coming to America is a classic 80's comedy with excellent performances by Eddie Murphy and Arsenio Hall. The film's humor holds up well over time, and the duo's ability to portray a variety of different characters is impressive. While some aspects of the film may be dated, it remains a hilarious and heartwarming story about love and acceptance. Overall, Coming to America is a timeless classic and one of the greatest comedies of the 80’s. I would highly recommend it to anyone looking for a good laugh."
+    },
+    {
+      "rank": 30,
+      "movie_id": 843543,
+      "title": "Meet Cute",
+      "year": 2022,
+      "first_stage_rank": 3,
+      "score": -1.9681642055511475,
+      "best_passage": "Really never thought I would rate these type of movies with seriously high scores (let along I watched it on the plane where I can’t hear s**t). But, I think I have just experienced the exact cheesy but so deeply emotionally authentic love as described by this sci-fi ish cliche plotline. But it really is possible, to find someone that you can talk anything to, and feel the magic and fall in love every (date) night regardless of how exciting, romantic, awkward, “boring”, or just strange a date could be, I actually resonated with this movie that I kept getting accepted and then slightly pushed away because how intensive the love chemicals can build up. It becomes addictive, and borderline unhealthy, and definitely can be scary for the other party. Luckily for me, I did not require a stupid time machine to relive this experience over and over again to"
+    },
+    {
+      "rank": 31,
+      "movie_id": 6620,
+      "title": "Sabrina",
+      "year": 1954,
+      "first_stage_rank": 8,
+      "score": -2.0530855655670166,
+      "best_passage": "An excellent romantic comedy and one of Billy Wilder's best works. I saw this film yesterday and I really liked it. I have seen other films with the same actors and there is no doubt that they ooze talent, and it is always a safe bet to see the films they made. This romantic comedy, unlike many of those currently produced, does not seem bland or excessively sugary: the romance and comedy intertwine in the ideal measure to make us laugh and enjoy the characters and the story. Directed and intelligently written by Billy Wilder, who gives us one of the best films of his career, it brings us the classic story of the employee's daughter who falls in love with the boss's son. I've seen this in films, in plays, in soap operas in almost every country... it's one of the oldest ideas for a romantic film. What really"
+    },
+    {
+      "rank": 32,
+      "movie_id": 137,
+      "title": "Groundhog Day",
+      "year": 1993,
+      "first_stage_rank": 7,
+      "score": -2.112948417663574,
+      "best_passage": "‬⁩‬⁩Groundhog Day is one of those movies that never really gets old, no matter how many times you watch it. The premise is simple yet brilliant, a man finds himself reliving the same day over and over, but what makes it so engaging is how well the story unfolds. The pacing is solid, with a decent start that smoothly transitions into the second act, keeping things interesting without dragging. The buildup leads to a heartwarming and satisfying climax that feels well-earned rather than forced. Bill Murray absolutely owns this role, delivering a performance that perfectly balances sarcasm, frustration, and subtle character growth. His comedic timing is spot-on, making the humor feel natural rather than overacted. Andie MacDowell is a great counterpart, bringing warmth and sincerity to the screen, while the supporting cast adds to the charm without feeling like background noise. The script is sharp, filled with witty dialogue and"
+    },
+    {
+      "rank": 33,
+      "movie_id": 372058,
+      "title": "Your Name.",
+      "year": 2016,
+      "first_stage_rank": 33,
+      "score": -2.2049152851104736,
+      "best_passage": "Yeah, I liked this conclusion, the final lines said might bring you tears in your eyes, romantically, if you are an emotional person. One of the best endings, even though it was clichéd. And the credits start to roll up, while you begin to recall everything you just saw in the last 100 minutes. A must see film, so highly recommended by my side. Now I've to wait for another couple of years for such film. 8/10"
+    },
+    {
+      "rank": 34,
+      "movie_id": 956842,
+      "title": "Fly Me to the Moon",
+      "year": 2024,
+      "first_stage_rank": 27,
+      "score": -2.233733654022217,
+      "best_passage": "detract from the main story, making the entire film feel far too long. Certain scenes drag on and on, especially when relying on clichés, predictable plot points, and tired tropes that fail to fully capitalize on the unique setting and wealth of historical context. So much more could’ve been done with this material in a much better way. Although it provides some decent lighthearted entertainment, “Fly Me to the Moon” plays it so safe that it definitely falls short of its potential. It’s overstuffed and bland to a fault, struggling so mightily to be a crowd pleaser that it squanders most of the charm and authenticity that could have made it something truly special. By: Louisa Moore / SCREEN ZEALOTS"
+    },
+    {
+      "rank": 35,
+      "movie_id": 858,
+      "title": "Sleepless in Seattle",
+      "year": 1993,
+      "first_stage_rank": 38,
+      "score": -2.309338092803955,
+      "best_passage": "Effective, functional and elegant, it has a script that I didn't like very much, and it has aged a little badly, but it remains an endearing film. This is surely one of the most famous romantic comedies that came out during the 90's, and one of the films that helped to popularize Tom Hanks, showing the world that he could be a serious actor and do more interesting things besides comedy. The film begins with a man and his young son moving to Seattle to deal with a mourning process. There, the child begins to pressure his father to find a girlfriend, to the point of calling a radio program where the father tells his story, touching a young journalist from Baltimore who is about to marry a man she doesn't love. The script relies heavily on Platonism: the two main characters do not know each other, and only the"
+    },
+    {
+      "rank": 36,
+      "movie_id": 11529,
+      "title": "Sweet Home Alabama",
+      "year": 2002,
+      "first_stage_rank": 41,
+      "score": -2.457357406616211,
+      "best_passage": "Sweet Home Alabama's country charm gives a fun and lovable film some good flavor. Sweet Home Alabama doesn't necessarily revolutionize the romantic comedy genre, but it takes a fairly typical rom-com formula and sprinkles some southern charm and genuinely endearing characters resulting in a sweet and well-done film. It could just be the southerner in me, but watching Sweet Home Alabama feels a little like home. The small Alabama town with its historic buildings, tiny local bar, tight-knit community, lakes, and southern drawls remind me of how I grew up, which gives the movie some country flavor and a nostalgic vibe. There are some great funny moments, and watching the main characters develop throughout the film is pretty rewarding when it all comes together at the end. Sweet Home Alabama's tone and plot feel like a return to simpler times and a retreat from the chaos of everyday stress to"
+    },
+    {
+      "rank": 37,
+      "movie_id": 11104,
+      "title": "Chungking Express",
+      "year": 1994,
+      "first_stage_rank": 49,
+      "score": -2.476228713989258,
+      "best_passage": "film. It’s not simple, it isn’t black and white, but rather a spectrum that one must align itself with, and possibly adapt to if necessary. To deal with the aspects of love in a film can either be hokey and misguided, or it can be meticulous and interesting. Chungking Express finds a middle ground between these two, not dealing too much towards the intellectual side of these issues, but not straying away too far towards the clichéd. Wong Kar-Wai doesn’t treat these characters as caricatures. Sure, there are some humorous; sometimes childish, moments with Faye, but it doesn’t take away from her character. As with every subject in the film, there is something to latch on to. All around the thematic ideas of love, or the lack thereof, worked together so well, that it leads to these characters feeling authentic. Not simply words on a script. I really don’t know"
+    },
+    {
+      "rank": 38,
+      "movie_id": 46705,
+      "title": "Blue Valentine",
+      "year": 2010,
+      "first_stage_rank": 52,
+      "score": -2.5019116401672363,
+      "best_passage": "It is a discreet film, which can go unnoticed, but very intense, realistic, believable and that can be difficult to see for many people. Romantic dramas aren't exactly my favorite type of film, but I recognize the quality of work done in this film, and the skill of director Derek Cianfrance. In almost every way, this film was a labor of love, drawing heavily on the director's personal experience who, as a young man, witnessed his parents' divorce. Although the film has a name that reminds us of the rosier side of love, the film actually does a very detailed dissection of a relationship, from beginning to end. I can even agree if someone tells me that this film is not for everyone: it is a dense film, something slow, there are very monotonous passages, dialogues that seem to be there just to fill time, but that actually help us"
+    },
+    {
+      "rank": 39,
+      "movie_id": 114,
+      "title": "Pretty Woman",
+      "year": 1990,
+      "first_stage_rank": 14,
+      "score": -2.5020384788513184,
+      "best_passage": "a fun movie that would entertain me. Nor did I expect to see a gritty drama when I sat down to watch this. In fact, I kind of feel the people that are complaining about the unrealistic depiction of prostitution had an insanely unrealistic expectation of the movie. You can't really make a gritty drama that accurate depicts prostitution...and still have a romantic comedy can you? They aren't compatible are they? Why are people complaining about that? It's like they wanted a completely different movie. it advertises itself as a romantic comedy, it delivers as a romantic comedy...why did people want it to be something it never even tried to pretend it was? I don't get it, the film was entertaining, watch it for what it advertises itself to be."
+    },
+    {
+      "rank": 40,
+      "movie_id": 8488,
+      "title": "Hitch",
+      "year": 2005,
+      "first_stage_rank": 62,
+      "score": -2.5379669666290283,
+      "best_passage": "Hitch finds clever ways to make us laugh at all of our horrible memories of dates gone wrong while telling an endearing story full of heart and hilarity. Hitch makes complete use of Will Smith’s charm and Kevin Smith’s goofiness in a story reminding us that true love can only be found when we are truly ourselves. As Will Smith’s love doctor tries to win Eva Mendes’ heart, all of his sophisticated attempts at romance end up at hilariously embarrassing failures that make for some side-splitting laughs. The story is simple but sincere as Hitch learns that finding love isn’t about changing his clients into someone lovable instead, it’s about helping people see how lovable his clients already are. Hitch is earnest, charming, fun, and a must-see for anyone that loves a good rom-com."
+    },
+    {
+      "rank": 41,
+      "movie_id": 41630,
+      "title": "No Strings Attached",
+      "year": 2011,
+      "first_stage_rank": 6,
+      "score": -2.5718111991882324,
+      "best_passage": "No Strings Attached is romantic comedy starring Natalie Portman and Ashton Kutcher. Now, I'm not a prolific watcher of the rom-com genre and honestly I've probably only seen a few of them throughout my entire life to this point. I bring this up because it seems like most of the criticisms people have of this film deal with the idea that it's not all that original and the only thing it did differently was add in foul language. I, on the other hand, really enjoyed this film for what it is. I think this is primarily because I'm still pretty inexperienced with the rom-com genre, but I also think it's because there's nothing really \"wrong\" with this film. Does it lean more on romance than comedy? Sure, but I actually appreciated that choice. Is the story about as surface level as it gets? Yes, but I also think that the"
+    },
+    {
+      "rank": 42,
+      "movie_id": 1302916,
+      "title": "Heart Eyes",
+      "year": 2025,
+      "first_stage_rank": 85,
+      "score": -2.745373010635376,
+      "best_passage": "on what is considered the most romantic holiday of the year for most and be R-rated and not even tease something sensual apart from loud dirty talk. Heart Eyes is a clumsy horror film that is so dumb that it stumbles into accidental amusement from time to time. Some inventive kills are nearly ruined by a half-ass plot that points out how convoluted it is every chance it gets and a killer reveal that’s about as satisfying as waking up at the bottom of a greasy flesh pile at an orgy you didn’t consent to."
+    },
+    {
+      "rank": 43,
+      "movie_id": 1018754,
+      "title": "Shortcomings",
+      "year": 2023,
+      "first_stage_rank": 43,
+      "score": -2.9535598754882812,
+      "best_passage": "but they never feel forced, and they’re often quite revelatory about the protagonist’s true nature. In doing so, the picture successfully and intriguingly combines multiple genres, including romantic comedies tinged with elements typical of character studies, matinee dramas and hard-hitting social commentaries. Debut director Randall Park has also infused this release with an array of biting one-liners and a pervasively edgy quality when it comes to the true nature of relationships, an attribute not unlike that found in films like “(500) Days of Summer” (2009), “Bros” (2022), “Crazy Rich Asians” (2018), and even such Woody Allen projects as “Manhattan” (1979) and “Annie Hall” (1977). What’s more, “Shortcomings” is not afraid to show the unflattering sides of otherwise-likable characters, a theme frequently seen in the movies of filmmakers like Nicole Holofcener. Because of all this, there’s a certain brusqueness to the narrative and the characters that some viewers might find off-putting,"
+    },
+    {
+      "rank": 44,
+      "movie_id": 114150,
+      "title": "Pitch Perfect",
+      "year": 2012,
+      "first_stage_rank": 34,
+      "score": -2.9627938270568848,
+      "best_passage": "Truly a cultural staple in queer jukebox comedy cinema. Gratuitously cringe like only a cast of millenials in the early 2010s could endure making a film. It's a movie of its time, for better and for worse. Hate to love her and love to hate her, Beca Mitchell, you will always be that girl. Every man but Luke was hysterical in its clinical sense. People love Jesse, I genuinely could not be less endeared to him and the romantic storyline felt incredibly forced (<-- Bechloe supremacist). Dr Mitchell reminds me too much of the dad from American Dreams (whom I cannot stand). The true emotional, moving arc is always the Bellas' journey. My Barden Bellas, you made history."
+    },
+    {
+      "rank": 45,
+      "movie_id": 34016,
+      "title": "She's Out of My League",
+      "year": 2010,
+      "first_stage_rank": 39,
+      "score": -3.1367621421813965,
+      "best_passage": "I enjoyed She’s Out of My League; let me get that out there at the outset. It is witty, mostly intelligent, and downright hilarious in places. Mind you, there were a few places that made me shake my head. There was some old fashioned gross-out humor, the sort I thought stopped being used in romantic comedies years ago. I particularly didn’t like the semen stain interlude, though I admit that Kirk’s friend’s advice later on how to explain it to Molly nearly saved it completely for me. I also thought that having every male within twenty yards of Molly being paralyzed and struck dumb by her beauty was a bit overdone, but I am willing to overlook small issues if the movie is intelligent enough otherwise. I liked most of the characters, especially Marnie, who says the stuff everybody wants to say. Even Cam is made into a nice guy"
+    },
+    {
+      "rank": 46,
+      "movie_id": 1032472,
+      "title": "Touch",
+      "year": 2024,
+      "first_stage_rank": 56,
+      "score": -3.328298330307007,
+      "best_passage": "backdrop of a family that hastily left their homeland after the end of the war, and that have some fairly traumatic links with the events that led, ultimately, to it's conclusion. The production knits some early seventies music into a storyline that also suggests \"Kristófer\" hasn't too much time left on his own clock as he uses virtually no information to see if he can track down his former love. I suppose the romantic elements to this are a little on the predictable side, but director Baltasar Kormâkur manages to elicit from both versions of the man, from the impressive young Kôki and from the emotionally conflicted father \"Takahashi\" (Masahiro Motoki) performances that are mischievous and celebratory at times whilst also touching and quite emotionally charged. The theme also reminds us that many innocent citizens born and as yet unborn were affected by the actions of 1945 than continued to"
+    },
+    {
+      "rank": 47,
+      "movie_id": 556678,
+      "title": "Emma.",
+      "year": 2020,
+      "first_stage_rank": 23,
+      "score": -3.3612678050994873,
+      "best_passage": "predictable and obvious to me that I can't help but guess the whole story. The same screenplay trick is used throughout to twist certain relationships, becoming repetitive and a bit dull. I never felt truly invested in the film until the one-hour mark. It's mostly well-paced, but when nothing is surprising, innovative, or creative regarding the overall narrative, there's not that much that can keep me captivated. The first act is a tad confusing, with too many characters getting introduced too fast. Honestly, I just discovered while writing this review that a secondary character is supposed to be blood-related to one of the main ones. Story and characters are the two pillars of any movie. I've always written this. If these two don't work, then everything else crumbles. It's far from collapsing, it's actually very well-structured, but it's like these two pillars are just like thousands of others. There's no"
+    },
+    {
+      "rank": 48,
+      "movie_id": 72570,
+      "title": "The Vow",
+      "year": 2012,
+      "first_stage_rank": 74,
+      "score": -3.5717530250549316,
+      "best_passage": "The Vow is a very average romantic drama with a twist. From the beginning, I knew exactly what I was in for but it still managed to hook me. I was invested in our two leads relationship throughout the entire runtime. Their emotional chemistry was great and it was beautiful to see the two fall in love again. This story has a slight crinkle to the romantic film genre with our lead having a relapse in memory. I thought this subject was handled well, but the movie still manages to fit itself into the same story structure of every romantic comedy, which was a bit disappointing. Rachel McAdams was great and Channing Tatum was, well, Channing Tatum. Can’t ask for much from him. At the end of the day, this movie brought tears to my eyes, job well done. Score: 66% | Verdict: Good"
+    },
+    {
+      "rank": 49,
+      "movie_id": 1242011,
+      "title": "Together",
+      "year": 2025,
+      "first_stage_rank": 25,
+      "score": -3.609978199005127,
+      "best_passage": "just don’t mesh well. The film is at times romantic, at times modestly frightening and at times comedically campy, but it never settles on a consistent path as the story plays out. What’s more, the chemistry between the two leads is never truly convincing, making one wonder why these two partners are together in the first place and how they’ve managed to stay together as long as they have. In short, this offering ironically never really hangs “together” in my estimation, a major letdown for what was supposed to be one of the most anticipated releases of the summer movie season. Unfortunately, though, this typifies what has happened with so many of today’s horror flicks, including many of the more ambitious projects that have sought to raise the bar for this genre. Indeed, there’s not much to see here, folks, so my recommendation is to simply move along."
+    },
+    {
+      "rank": 50,
+      "movie_id": 1100099,
+      "title": "We Live in Time",
+      "year": 2024,
+      "first_stage_rank": 100,
+      "score": -3.61670184135437,
+      "best_passage": "'We Live in Time' is painfully brilliant. I had no clue what this was about, aside from its romantic comedy-drama genre, so went into it blind and, let me tell you, I was sold within the first few scenes. The acting from the two leads right at the beginning is just incredible. That's only initially too, because the performances of Florence Pugh and Andrew Garfield are sensational all the way through; some of the best acting I've seen for a while, their chemistry is absolutely on point. They are two people I already enjoy, but this is undoubtedly the best work I've seen from them thus far. The film holds a heavy plot, though does an excellent job at making the highs high and the lows low. The non-linear narrative can be a bit back and forth, but I personally felt like the timeline largely spoke for itself anyway; all becomes clear. There's much emotion packed in there."
+    },
+    {
+      "rank": 51,
+      "movie_id": 2898,
+      "title": "As Good as It Gets",
+      "year": 1997,
+      "first_stage_rank": 84,
+      "score": -3.638166904449463,
+      "best_passage": "Kinnear clearly thriving as their foil, and a screenplay from James L. Brooks at his best, we get an highly entertaining and earthy hybrid of comedy and the most unlikely semblance of romance as the three realise that there is so much more to life than any realised was possible. It's a wee bit long, but the characterisations are rich and engaging and there is a genuine chemistry on screen between all three - and the dog! It's a feel good film that has some serious undercurrents but those are dealt with in a fashion that is potent but not preachy and provides us with food-for-thought wrapped in a smile. Definitely worth watching."
+    },
+    {
+      "rank": 52,
+      "movie_id": 122906,
+      "title": "About Time",
+      "year": 2013,
+      "first_stage_rank": 11,
+      "score": -3.7329745292663574,
+      "best_passage": "My wife was literally tearing up just from me telling her about this movie. It was that good! A Delightful, sweet, and optimistic film with an uplifting focus on cherishing time with people we love and valuing family. It’s rare to find a movie that depicts a healthy, caring relationship between family members, so I enjoyed seeing support rather than drama. Expanding the focus of love beyond the main couple to their friends and family is not typical of a romantic comedy but welcomed and appreciated. A great escape film that reminds you what matters most are the people closest to you."
+    },
+    {
+      "rank": 53,
+      "movie_id": 1597,
+      "title": "Meet the Parents",
+      "year": 2000,
+      "first_stage_rank": 73,
+      "score": -3.7904975414276123,
+      "best_passage": "A serious beau becomes a master of disaster when he meets his girlfriend's parents A male nurse from Chicago (Ben Stiller) wants to pop the question to his girlfriend (Teri Polo), but first has to visit Long Island and meet the parents (Robert De Niro & Blythe Danner). “Meet the Parents” (2001) is a good romantic comedy with Stiller effective as the every-man in a challenging mundane situation that most guys can relate to. The first half involves droll humor as Greg awkwardly meets his potential parents-in-law and suspects that the father doesn’t like him. Yet this is just a set-up for the wild mishaps of the second half as Murphy’s Law goes into effect. Teri looks great while Nicole DeHuff is on hand as the sister. Elsewhere, an iconic actor of the period shows up in the second half, but I don’t want to give it away as it’s"
+    },
+    {
+      "rank": 54,
+      "movie_id": 1259102,
+      "title": "Eternity",
+      "year": 2025,
+      "first_stage_rank": 89,
+      "score": -3.8294336795806885,
+      "best_passage": "for Larry and Luke, as well as Joan’s recently deceased best friend, Karen (Olga Merediz), but the final decision is hers. So what will she decide? “Eternity” presents viewers with an intriguing tale of what to do under circumstances as trying as these. It thus shows that what most of us imagine to be a time of ever-lasting bliss and harmony can carry challenges not unlike the lives we just left, even if potential happiness ultimately awaits us for successfully surviving such tests of character. In that sense, it calls to mind parallels examined in such previous related offerings as “Defending Your Life” (1991) and “What Dreams May Come” (1998). And, in doing so, this delightful supernatural romantic comedy-drama holds viewer interest well with its numerous plot twists, inventive and surprisingly edgy humor, steady narrative pacing, and fine performances from the entire ensemble, especially Randolph and Early in memorable supporting"
+    },
+    {
+      "rank": 55,
+      "movie_id": 11013,
+      "title": "Secretary",
+      "year": 2002,
+      "first_stage_rank": 87,
+      "score": -3.9397642612457275,
+      "best_passage": "I didn’t really know the movie tackled BDSM before viewing it; I thought it was simply a romance-in-the-office type flick with maybe some kinky elements. The movie is polarizing, unsurprisingly. I read a few reviews by respectable critics and one was fascinated by it, giving it an incredible 10/10 Stars (Why Sure!), while another wrote it off as a film for sick people, granting it 1/10 Stars. Whilst I find the romance-at-the-office element interesting, I could care less about the BDSM angle. Regardless, the first half is amusing enough and Maggie is a winsome treat, but the second half gets a little too deviant and borders on porn. Yet the movie ends well with a well-intentioned message: This is a story about two people who have an affinity for DS that find each other and their relationship may or may not work (no spoilers). I suppose the movie is trying"
+    },
+    {
+      "rank": 56,
+      "movie_id": 293863,
+      "title": "The Age of Adaline",
+      "year": 2015,
+      "first_stage_rank": 63,
+      "score": -3.9432382583618164,
+      "best_passage": "The plot was so predictable I could guess every second of it. Started great but went downhill as each minute passed."
+    },
+    {
+      "rank": 57,
+      "movie_id": 59436,
+      "title": "Midnight in Paris",
+      "year": 2011,
+      "first_stage_rank": 17,
+      "score": -3.9720089435577393,
+      "best_passage": "romantic lost in time. His wide-eyed, earnest disbelief is the audience's anchor into the fantasy. We believe his awe when meeting Cole Porter and his desperation to have his novel validated by Gertrude Stein. It's a performance filled with heart and vulnerability, making Gil a truly empathetic guide. ### Strengths and the Missing Points The film's greatest strength is its intoxicating atmosphere. Paris is filmed as a dreamscape, glowing in the day and shimmering with mystery at night. The parade of historical figures is not just a gimmick; it's a witty, lovingly rendered celebration of artistic genius, with Corey Stoll's hilariously blunt Ernest Hemingway and Adrien Brody's scene-stealing Salvador Dalí as particular highlights. So why an 8/10 and not a perfect score? For all its magic, the present day storyline, while intentionally grating to highlight Gil's alienation, can feel a bit one-note and cartoonish compared to the rich tapestry of"
+    },
+    {
+      "rank": 58,
+      "movie_id": 266856,
+      "title": "The Theory of Everything",
+      "year": 2014,
+      "first_stage_rank": 48,
+      "score": -3.980806589126587,
+      "best_passage": "Based around the honest, touching and frequently heart-rending book by Jane Hawking (here played very well by Felicity Jones), this is essentially a story of love and dedication - with one hell of a lot of frustration thrown in too. Eddie Redmayne is superb as the now acclaimed, flawed and often rather unpleasant scientist whose brain was years ahead of it's time; and the drama marries his dedication to his work with his devotion to himself, his family and, of course, to everyone's handling of the increasingly debilitating disease that ultimately denied him just about every aspect of his physical being. It's not a science lesson - never fear, our neurones are left pretty much unchallenged. It is a love story. Not a romance, either - but a depiction of a relationship that thrived, struggled, rose and - ultimately - fell. The intimacies of the photography almost immerse us in"
+    },
+    {
+      "rank": 59,
+      "movie_id": 18240,
+      "title": "The Proposal",
+      "year": 2009,
+      "first_stage_rank": 40,
+      "score": -4.051497459411621,
+      "best_passage": "Had to see it a second time to be convinced, but The Proposal is a top-shelf rom-com! When I first saw this movie in theaters back when it came out, I was not impressed. But after rewatching it, I'm still trying to remember what I didn't like! I was laughing out loud and feeling my heartstrings pulled the entire time. The dog and eagle scene had me rolling! Sandra Bullock and Ryan Reynolds are both romantic comedy veterans that prove their skills with the genre in this film. Reynold's quick wit and Bullock's physical comedy perfectly complement each other. The supporting cast and unique twist on the awkwardly forced marriage concept elevate this movie a little further, making The Proposal one of the best of its genre."
+    },
+    {
+      "rank": 60,
+      "movie_id": 587792,
+      "title": "Palm Springs",
+      "year": 2020,
+      "first_stage_rank": 32,
+      "score": -4.063487529754639,
+      "best_passage": "If you enjoy reading my Spoiler-Free reviews, please follow my blog @ https://www.msbreviews.com If you've been following me for a while, you know I'm not the biggest fan of rom-coms. It's not that I don't like the genre (I appreciate and enjoy every single one), but I find its movies tremendously difficult to *really* love. The massive majority follow the genre's formulas and cliches to such an extent that I rarely end up truly loving one of these films. Some are way too cheesy. Others are way too unrealistic and dream-like. But the aspect that throws me off the most is the lack of originality. I can't remember the last rom-com I watched that didn't borrow from countless other installments. I didn't know a thing about Palm Springs: no trailers, no knowledge of critics/audience's opinion, nothing... And I'm extremely happy about that! I usually watch the main trailer for every"
+    },
+    {
+      "rank": 61,
+      "movie_id": 331482,
+      "title": "Little Women",
+      "year": 2019,
+      "first_stage_rank": 59,
+      "score": -4.088353157043457,
+      "best_passage": "It's Little Women... with \"modern sensibilities\" and that should be enough of a warning... which is odd given that the novel, and even the 1994 movie both had feminist ideals. But then they weren't made for \"modern audiences,\" so they have more of a focus on characters and story than pushing \"The Message.\" And that was the issue here, yet again \"THE MESSAGE\" was the most important part of the movie, and to make sure you understood that the characters were, well caricatured, some of them reduced even further to nothing but cliches. The plot was... rushed. It seemed to want to jump from message to message rather than tell a cohesive narrative and because of that one of the saddest parts of the novel was almost laughable, almost comedic in this version, most like because it really didn't fit with The Message and needed to be rushed. And the"
+    },
+    {
+      "rank": 62,
+      "movie_id": 11622,
+      "title": "Blast from the Past",
+      "year": 1999,
+      "first_stage_rank": 71,
+      "score": -4.127861499786377,
+      "best_passage": "the right amount of emotional depth to keep you invested. It’s definitely one of those feel-good films you can watch again and again. Sure, it’s a bit out there, but that’s part of its charm. If you’re looking for something heartwarming and entertaining, this movie hits all the right notes."
+    },
+    {
+      "rank": 63,
+      "movie_id": 38,
+      "title": "Eternal Sunshine of the Spotless Mind",
+      "year": 2004,
+      "first_stage_rank": 53,
+      "score": -4.135770797729492,
+      "best_passage": "Eternal Sunshine of the Spotless Mind presents a fascinating blend of psychology and fiction, exploring how memories shape love and connection, with a visually stunning and emotionally engaging narrative. While the story’s core—Joel and Clementine’s intertwined memories—is beautifully crafted, some scenes showing the memory-deletion staff feel unnecessary and undermine the film’s serious tone. Overall, it’s a thought-provoking romantic drama that highlights how the heart clings to bonds, even when memories fade. Read the full review here: (Indonesian version : alunauwie.com) and (English version : uwiepuspita.com)"
+    },
+    {
+      "rank": 64,
+      "movie_id": 200727,
+      "title": "Love, Rosie",
+      "year": 2014,
+      "first_stage_rank": 90,
+      "score": -4.168377876281738,
+      "best_passage": "> You can't respect the friendship by denying the facts. Definitely a modern love story. The movie covers the story of the title character, Rosie's 12 years of life. From the night when she celebrates her 18th birthday till becomes the 30 year old mother. It's a long journey in the real life, and the movie report only the romance side of the life as it is a romantic comedy. Based on the book named 'Where Rainbow Ends', but lots of changes have been done to make a youthfully celebratible movie for the young generation. Usually, the famous romantic dramas are slow, lengthy, and well developed characters. Of course, this one was a romcom, though, much better in many aspect with less emotions and swift pace. About the characters, it was Rosie's perspective and having Alex as a counterpart, the rest are not given much importance other than permits a"
+    },
+    {
+      "rank": 65,
+      "movie_id": 16996,
+      "title": "17 Again",
+      "year": 2009,
+      "first_stage_rank": 78,
+      "score": -4.3115153312683105,
+      "best_passage": "all its glory and awkwardness. I know it's clichéd, but \"you'll laugh, you'll cry.\" The movie runs 1 hour, 42 minutes, and was shot in Santa Monica (Hayden High School), Van Nuys & Los Angeles, California. The script was written by Jason Filardi. GRADE: A-"
+    },
+    {
+      "rank": 66,
+      "movie_id": 82654,
+      "title": "Warm Bodies",
+      "year": 2013,
+      "first_stage_rank": 67,
+      "score": -4.3652143478393555,
+      "best_passage": "This is a quite different zombie movie. I think it can best be described as a romantic zombie movie with a humorous touch and some action thrown in for good measure. It is not at all a bad movie. I do prefer the “shot everything that moves and when it doesn’t move anymore shot some more just to be sure” type of zombie movies but I still quite enjoyed this one. The words “romantic” and “zombie” is of course two words that you really would never expect to see in the same sentence. Surprisingly enough it does indeed work in this movie. I think my main enjoyment of this movie was the voice-over with R’s thoughts though. At times it is incredibly funny. The actual story, that the zombies’ magically starts to heal themselves is of course pretty nonsensical but you do not really watch zombie movies for their elaborate"
+    },
+    {
+      "rank": 67,
+      "movie_id": 440298,
+      "title": "Cold War",
+      "year": 2018,
+      "first_stage_rank": 51,
+      "score": -4.365636825561523,
+      "best_passage": "is very well done, and the last line is spectacular, it left me unmoved, because, by that stage, I just didn't care. True, the structure of the film and the insanely tight editing means that events in their lives are glanced at rather than lingered over, so the kind of nuances and character beats you'd often expect are absent, with the audience being allocated no time to become enveloped by the emotions on screen. As the narrative is built on ellipses and omissions, many (in fact, almost all) of the standard romantic tropes simply aren't present. By design, the film is barren and emotionally impenetrable, and in that sense, Pawlikowski seems to have been attempting to construct as detached a narrative as he possibly could. If anything, he succeeds too well."
+    },
+    {
+      "rank": 68,
+      "movie_id": 10521,
+      "title": "Bride Wars",
+      "year": 2009,
+      "first_stage_rank": 95,
+      "score": -4.37318754196167,
+      "best_passage": "The film Bride Wars (2009) received mixed reviews, with critics questioning the logic behind two best friends sabotaging each other's weddings over a scheduling conflict. While some plot points are unrealistic, the structured storyline and relatable emotional moments keep the film enjoyable. The conflict highlights how sensitive and ego-driven wedding planning can become. The narration choice—delivered by a character who shouldn't logically know the protagonists' full history—raises believability issues. Additionally, the film never clearly explains why both characters dream of marrying in June, which weakens the emotional stakes. Despite this, the central theme of friendship tested by major life events remains strong. Compared to its 2015 Chinese remake, the original Bride Wars offers more depth, emotional tension, and elegant storytelling. While the remake leans heavily on comedy, the original blends drama and sentimentality, offering a stronger resolution. The film reminds viewers that weddings should focus on meaningful relationships, not just"
+    },
+    {
+      "rank": 69,
+      "movie_id": 9390,
+      "title": "Jerry Maguire",
+      "year": 1996,
+      "first_stage_rank": 66,
+      "score": -4.491493225097656,
+      "best_passage": "Leaving the fast lane of greed for friendship, love and… loyalty A quick-talking big-time sports agent (Tom Cruise) has an epiphany and swiftly loses his job with a big sports management corporation, but retains one loyal colleague (Renee Zellweger) and one outrageous NFL client (Cuba Gooding Jr). Can they rise from the ashes? Kelly Preston, Bonnie Hunt and Regina King are also on hand. Jerry Maguire” (1996) is equal parts spirited drama, romantic comedy and sports flick. It effectively illustrates how the fast-paced cutthroat world isn’t interested in inspiring, well-meaning truth, but that doesn’t negate the value of honest friendship, genuine love and, most of all, loyalty. It’s all-around ‘hip’ and entertaining, slowing down for the mid-section. But the last act drives everything home and is moving. It pretty much represents the best of the sometimes dubious genre (romcom). The film runs 2 hours, 19 minutes, and was shot in"
+    },
+    {
+      "rank": 70,
+      "movie_id": 508,
+      "title": "Love Actually",
+      "year": 2003,
+      "first_stage_rank": 5,
+      "score": -4.743630886077881,
+      "best_passage": "love, not hate. Pertinent musings that although somewhat sombre for an opening, sets it up nicely for what Richard Curtis (writer and director) wants to say. A roll call of fine British and Irish actors, and American Laura Linney, lend their considerable talents to Curtis' ensemble piece. The structure is surprisingly simple considering the number of stories being woven together, the result being that there is sure to be a story in there to either love, or, yes, even hate. Is it sentimental? Of course. Is it as stuffed as a turkey on Xmas day? Naturally. Does it stretch credibility in some strands? For sure. But only the coldest of hearts could truly decry that Love Actually is all around. Very often it's funny too. Curtis, following on from writing credits such as Four Weddings And A Funeral, continues to show himself to be a very fine writer of comedy."
+    },
+    {
+      "rank": 71,
+      "movie_id": 50646,
+      "title": "Crazy, Stupid, Love.",
+      "year": 2011,
+      "first_stage_rank": 97,
+      "score": -5.00762939453125,
+      "best_passage": "heartbreak they caused, was truly endearing. > - Steve Carrell is always a pro, a true gem of a human being. > > Cons: > I should have expected it, but the movie's trivialization of sexual relationships was frustrating. Women were treated poorly and disrespected. It is hard to \"root\" for characters that are that self-centered and arrogant. > - I was annoyed with the inconsistency of how the film treated characters' failures and indiscretions. Julianne Moore's character was very unlikable because her character stood on the moral high ground over Steve Carrell's despite cheating on him. > - The movie is classified as a rom-com, and while it has some funny moments, it's hard to consider it entirely comedic. It grapples with serious subject matter that keeps it from being as lighthearted as the word \"comedy\" would imply. Crazy, Stupid, Love has a higher rating from me because of"
+    },
+    {
+      "rank": 72,
+      "movie_id": 412209,
+      "title": "Tramps",
+      "year": 2016,
+      "first_stage_rank": 75,
+      "score": -5.089761734008789,
+      "best_passage": "Tramps is one part indie sensibility, one part heist story, and one part romantic comedy. What you get when you put this all together is contrived and ineffectual."
+    },
+    {
+      "rank": 73,
+      "movie_id": 950396,
+      "title": "The Gorge",
+      "year": 2025,
+      "first_stage_rank": 76,
+      "score": -5.11539363861084,
+      "best_passage": "The Gorge (2025) is a movie that gets a lot of things right, blending action, romance, and a bit of suspense into a well-paced story. The plot is simple yet clever, unfolding naturally without unnecessary complexity. It keeps things engaging with steady character development, making you feel connected to the leads as their situation evolves. While some critics seem to take the romance out of context, it actually makes perfect sense within the story. It’s not just there for the sake of it but develops realistically based on their circumstances. Sure, there are some plot holes, but unless you're watching just to nitpick, they don’t take away from the experience. Visually, the movie stands out with dramatic lighting and smart camera work that keeps you immersed. Even daytime scenes carry a certain mood that adds to the film’s atmosphere. The cinematography is well thought out, with the right angles capturing"
+    },
+    {
+      "rank": 74,
+      "movie_id": 271718,
+      "title": "Trainwreck",
+      "year": 2015,
+      "first_stage_rank": 79,
+      "score": -5.151679039001465,
+      "best_passage": "loses the someone who loves her sincerely for what she's and later finds the one true love of her life, but it ends in a disaster due to her past. So how everything is going to be fixed is what brings curtain to the narration. It might be a well known plot, but a well crafted movie as well by one of the best comedy filmmaker who has given many awesome ones. Despite his effort to make it big it is also his bottom of the list from his filmography. Well, not all the actors were so bad, John Cena was so funny with his gay jokes, but lot like in a guest appearance. The basketball superstar that I don't know him. Definitely better than average only if a quality movie like this would have had a proper lead actress. I think some people would find it hilarious, but not"
+    },
+    {
+      "rank": 75,
+      "movie_id": 330483,
+      "title": "The Choice",
+      "year": 2016,
+      "first_stage_rank": 36,
+      "score": -5.211847305297852,
+      "best_passage": "'The Notbeook' author. It is his another signature romance tale, but somewhat different from all his books those made into the films. I did not come here to write bad about it, but I could not find any good stuffs about it to give some credits. Maybe the location was great and music. The fun part is, I did not know anything about it, so when I decided to watch, I saw the poster and assumed it was a lesbian theme. Funny, but disappointed after realising the mistake. Still, some of the dialogues were below par, not romantic when those were delivered and then there're some silly scenes like the dog finding the lost object, including its following event. Those things make it more a supernatural film than actual world romance. The film is for a selected audience, I'm sure the film will find its audience today, tomorrow or even"
+    },
+    {
+      "rank": 76,
+      "movie_id": 804,
+      "title": "Roman Holiday",
+      "year": 1953,
+      "first_stage_rank": 72,
+      "score": -5.258709907531738,
+      "best_passage": "Considered by many to be the first and greatest film of Audrey Hepburn's career. What is special about this film? Really, little. The story is very simple: it is the almost adolescent escape of a young princess who, tired of the responsibilities and visibility inherent in a crown, decides to distract herself and live her youth for a few hours. The problem is that she ends up, inadvertently, at the home of an American news journalist in charge of interviewing her, and who wants to take advantage of the situation. Of course, anyone hoping for an interesting dalliance between the princess and the commoner will be rewarded, to some extent. Predictable? Cliché? Of course, but it was with illusions like these that cinema fed the magic of the monarchical universe, somewhat to its own advantage. If the story told is not particularly brilliant and stands out for its simplicity and"
+    },
+    {
+      "rank": 77,
+      "movie_id": 319,
+      "title": "True Romance",
+      "year": 1993,
+      "first_stage_rank": 42,
+      "score": -5.290839672088623,
+      "best_passage": "satirical, comic book style that makes it more amusing than shocking. While the all-star cast is incredible and there are several great scenes, something keeps “True Romance” from the top tier of “Pulp Fiction” (1994) and “Jackie Brown” (1997). I suppose it doesn’t help that the protagonist’s sudden transformation isn’t convincing, not to mention that what he does is unnecessary and perilous (i.e. stupid), which turns him into a bit of a creepy nutzoid. But that’s just me. Imagine being blown away by the greatest album by a band and then purchasing their previous album, which is good, but not in the same league. You like it, but you’re also a little letdown. That’s how “True Romance” comes across after viewing “Pulp Fiction.” Nevertheless, it’s still worthwhile if you don’t mind this genre. The script was originally written in a nonlinear structure, which Tarantino is known for, but Tony Scott"
+    },
+    {
+      "rank": 78,
+      "movie_id": 164,
+      "title": "Breakfast at Tiffany's",
+      "year": 1961,
+      "first_stage_rank": 80,
+      "score": -5.545108795166016,
+      "best_passage": "essentially just a quickly paced character study of two people with about as many complexities to their personalities as it is possible to have. The dialogue is often genuinely funny; the scenarios - though sometimes a little cringe-making - can't help but raise a smile as does the continuity provided by their constantly complaining upstairs neighbour. Time has not been especially kind to some of the stereotypes - not least Mickey Rooney's \"Yunioshi\" but taken in the context of the time, it is still entertaining, risqué even, and enjoyable to watch."
+    },
+    {
+      "rank": 79,
+      "movie_id": 818647,
+      "title": "Through My Window",
+      "year": 2022,
+      "first_stage_rank": 61,
+      "score": -5.64021110534668,
+      "best_passage": "A teen romance like there are hundreds of others: a girl a boy, different social classes, one not quite attracted to the other, blah blah blah, they fall in love. If you're in the mood for a romantic movie that follows the most basic template of romantic movies, then watch it. But if you want something original that will surprise and excite you then look elsewhere."
+    },
+    {
+      "rank": 80,
+      "movie_id": 449563,
+      "title": "Isn't It Romantic",
+      "year": 2019,
+      "first_stage_rank": 19,
+      "score": -5.712038040161133,
+      "best_passage": "I like the \"trapped inside a movie/tv show\" concept. I've seen it done better elsewhere, but it's still pretty good here. And I very much enjoyed the way it plays out at the end. Actually I think the last time I was this warm on a romcom, it was When We First Met. Another Netflix original that I liked for virtually identical reasons... Isn't it Romantic still isn't my sort of film. I just don't gravitate towards this genre. But It's better. Almost makes it feel like we're collectively going in the right direction as an industry. I'm sure we're not, but it's nice to live in that delusion. Final rating:★★½ - Had a lot that appealed to me, didn’t quite work as a whole."
+    },
+    {
+      "rank": 81,
+      "movie_id": 705996,
+      "title": "Decision to Leave",
+      "year": 2022,
+      "first_stage_rank": 64,
+      "score": -5.8640265464782715,
+      "best_passage": "MORE SPOILER-FREE MINI-REVIEWS @ https://www.msbreviews.com/movie-reviews/other-films-watched-lff-2022 \"Decision to Leave is far from Park Chan-wook's best works, but it's still an intriguing, layered story about obsession and \"forbidden love\". It captures the viewer's full attention during the engaging first part, where the central theme and the respective romance appear to be in sync. However, momentum is lost with the repetitive, lengthy second half in which the same narrative points are approached without the same impact. Surprising humor provides a good balance, but it strangely ceases to be used after a certain point.\" Rating: B-"
+    },
+    {
+      "rank": 82,
+      "movie_id": 483,
+      "title": "Wild at Heart",
+      "year": 1990,
+      "first_stage_rank": 92,
+      "score": -6.004456520080566,
+      "best_passage": "\"Wild at Heart\" quickly becomes completely incomprehensible and mired down in David Lynch's typical quagmire of self indulgence which successfully aggravates, alienates and frustrates mainstream audiences just for the hell of it which is perfectly okay, but what isn't perfectly okay is when the story is abandoned even though it is still as inconclusive at the end as it was in the beginning. The problems confronting Sailor and Lula are never satisfactorily resolved and the character Johnnie Farregut actually goes completely AWOL and he is never heard from again. This is a watchable enough film in its own uniquely eccentric way, but it is far from being satisfying and the story seems to provide nothing more than an extremely loose and disposable framework upon which to hang a film that is all too easy to forget."
+    },
+    {
+      "rank": 83,
+      "movie_id": 824,
+      "title": "Moulin Rouge!",
+      "year": 2001,
+      "first_stage_rank": 82,
+      "score": -6.068675994873047,
+      "best_passage": "that he could, the story would have flowed a lot better. The other major inconsistency of the movie was the theme it was building towards, and the theme it ultimately landed on. Throughout the entire movie, they are building a theme of faith in love no matter what the outcome, but the last minute and a half of the movie turns it into a tragedy that I felt was unwarranted and unearned. This would have been a palpable ending if the movie showed the characters doubting that maybe love wasn't enough, and then a tragedy strikes that proves the point. But instead we have the ending segment that shows us that all this guy's belief in love was absolutely for not, and that we are left to assume he must have been faking his belief the entire time, because it sure didn't seem like enough for him. This isn't about"
+    },
+    {
+      "rank": 84,
+      "movie_id": 537915,
+      "title": "After",
+      "year": 2019,
+      "first_stage_rank": 86,
+      "score": -6.157453536987305,
+      "best_passage": "In general, the movie offers an engaging story that captures your attention, although it does have some noticeable plot holes and questionable moments throughout. The film heavily emphasizes sexual content, centering much of its focus on these aspects, which may not be to everyone's taste. Overall, the movie isn't terrible, but it's not exceptional either. It falls somewhere in the middle, making it at least somewhat decent and worth watching at least once."
+    },
+    {
+      "rank": 85,
+      "movie_id": 381,
+      "title": "To Catch a Thief",
+      "year": 1955,
+      "first_stage_rank": 93,
+      "score": -6.640252590179443,
+      "best_passage": "us guessing for quite a while as the romantic and criminal threads develop in parallel before tying together in quite an exciting climax. At times I have found Kelly to be just a touch too aloof, but here she still has enough of a foot on the ground to play her part well providing for an engagingly mischievous chemistry between the two of them.. The attention to detail is super, too - and it's easy to become subsumed in the lazy, rather vacuous, but very enviable lifestyle of the rich and famous!"
+    },
+    {
+      "rank": 86,
+      "movie_id": 378064,
+      "title": "A Silent Voice: The Movie",
+      "year": 2016,
+      "first_stage_rank": 94,
+      "score": -6.728548049926758,
+      "best_passage": "see for the school kids. Surely kids, teens and some youngsters would love it, but as far as the adults, this is not an ideal thematic, yet you can't ignore its artistry and the intention of the film. Sometimes it might help you to like it in the second viewing. Because this is one of those kind. My issue was understanding the Japanese sign language. Besides, the subtitle for that was not much helpful, as it was exactly translated as what the hearing impaired character babbled which is an alternate spelling for every word and sentence. I had lots of fun watching it, as well as other moods like romantic, touching, annoyance, but overall it leans towards the good side. Just over two hours, it never looked too slow or hurried in the story or the character developments. Could be the best to pick as a date flick or get"
+    },
+    {
+      "rank": 87,
+      "movie_id": 150689,
+      "title": "Cinderella",
+      "year": 2015,
+      "first_stage_rank": 54,
+      "score": -6.761822700500488,
+      "best_passage": "The best reviewer of Cinderella (2015) might be a child, for its message of kindness and courage wrapped in the Disney classic and illuminated through the eyes and smiles of Lily James (Ella), Richard Madden (\"Mr. Kit\"), Haley Atwell (Ella's mother) et al. calls out the beauty and virtue of child-like simplicity. I think the great accomplishment of Lily James is her non-verbal communication of this central theme to \"have courage and be kind\" in the midst of the vicissitudes of life, just as Cate Blanchett's non-verbal communication of jaded bitterness masterfully supplies the melancholy contrast of devious conniving. James brings love into her little world while Blanchett's legacy is her two spoiled rotten daughters played marvelously by Holliday Granger and Sophie McShera. This remake brings a lot of humor to help get the message across-- primarily in Helen Botham Carter, the hairy Godfather, I mean, the fairy Godmother-- whose"
+    },
+    {
+      "rank": 88,
+      "movie_id": 64682,
+      "title": "The Great Gatsby",
+      "year": 2013,
+      "first_stage_rank": 68,
+      "score": -6.810224533081055,
+      "best_passage": "See I don't know how to review this because I came into it hating the novel, and it's 2022, it took me over a decade to finally say \"fine I'll watch the movie.\" And unfortunately they didn't improve things. It's still, well, pretentious. It's still a story of someone that is living above his means, and living a very shallow life, that the audience is supposed to relate to enough to either like or dislike him... ... and I just never could. Holden Claufield was pretentious, but the magic of the Catcher in the Rye is that everyone could relate to him in some way, everyone could connect in some way, even if you ultimately didn't like him. Jay Gatsby, you can't really relate to him. The best description for him is a false prophet, at least the most apt description of him is a false prophet... and that isn't"
+    },
+    {
+      "rank": 89,
+      "movie_id": 2493,
+      "title": "The Princess Bride",
+      "year": 1987,
+      "first_stage_rank": 35,
+      "score": -6.864846706390381,
+      "best_passage": "still manage to avoid becoming the princess bride though? I enjoyed this theatrically presented and colourful romp as it manages to mix elements of Gilbert and Sullivan with lots of swash and buckle, some genuinely entertaining pantomime-style villainy, loads of acrobatics and yes, even a slight soupçon of romance that could make the young reader (and us, too) cringe a little. Elwes and Wright work really quite well together, and with Roussimoff and Patinkin helping it to keep it’s magical tongue in it’s mystical cheek, the whole film is a rollicking good series of escapades and antics that just goes to show what can be done with some creative and imaginative production design, a lively and mischievous score and some talent in front and behind the camera who all seemed to be having a great time. Time has been kind to this, and those of us brought up on “Zorro”"
+    },
+    {
+      "rank": 90,
+      "movie_id": 150117,
+      "title": "I Give It a Year",
+      "year": 2013,
+      "first_stage_rank": 46,
+      "score": -6.977115631103516,
+      "best_passage": "Not the best comedy ever but funny and sometimes smart in the good tradition of English humor. The ending is not round, though. Something doesn't work."
+    },
+    {
+      "rank": 91,
+      "movie_id": 858024,
+      "title": "Hamnet",
+      "year": 2025,
+      "first_stage_rank": 13,
+      "score": -6.98021936416626,
+      "best_passage": "love story, a grief story and what’s also rewarding is that we don’t get a rose-tinted conclusion, either. You don’t need to be a period drama fan, nor a lover of complex and wordy prose, to enjoy this. It’s some people at the top of their craft delivering really quite compellingly a story that’s just as relatable now."
+    },
+    {
+      "rank": 92,
+      "movie_id": 4347,
+      "title": "Atonement",
+      "year": 2007,
+      "first_stage_rank": 60,
+      "score": -7.115424633026123,
+      "best_passage": "\"Robbie\" wrongly incarcerated for a fairly heinous crime. The war intervenes and that gives the lovers a chance to recalibrate their feelings for each other whilst the now more mature \"Briony\" (now Romola Garai) with whom her sister has become estranged, is having a serious crisis of conscience and travels to London to be both a nurse and to take responsibility for her behaviour five years earlier. This is a complex and detailed piece of cinema and McAvoy delivers really well as the honest and decent lad caught up in a web of deceit and envy. Knightley is less effective - but still contributes well enough as the truth is finally known before an inevitable tragedy strikes. It's a story about the ramifications of a lie, but it's also about people's abilities to love, forgive and to judge. Loyalty might only be skin deep but regret lasts for ever, and"
+    },
+    {
+      "rank": 93,
+      "movie_id": 28971,
+      "title": "Limelight",
+      "year": 1952,
+      "first_stage_rank": 44,
+      "score": -7.179351806640625,
+      "best_passage": "Chaplin's masterpiece about the bittersweet romance between an aging, washed-up comedienne and the suicidal ballet dancer he rescues and takes under his wing is one of the greatest dramas I have ever seen. It's a marvelous turn by Chaplin, who also directed, wrote the story and composed the score. Claire Bloom is simply wonderful as Chaplin's despondent lover. Also notable is the singular teaming of the two Silent Era greats, Chaplin and Buster Keaton, who appears late in the film. The striking backstage story just gets better and better as it goes on, and every moment of the film is utterly worth it. When it comes to its heartbreaking crescendo of love, comedy, drama and one last give-it-your-all chance to shine in the spotlight, only the dourest of viewers could fail to shed a tear."
+    },
+    {
+      "rank": 94,
+      "movie_id": 420817,
+      "title": "Aladdin",
+      "year": 2019,
+      "first_stage_rank": 88,
+      "score": -7.591876983642578,
+      "best_passage": "was when the pacing started to drop too much. In this remake, the periods without Genie are more extended, and the first act suffers a bit from its slow pace, and lack of truly fun sequences. Nevertheless, once the Cave of Wonders comes into play, it’s a blast until the very end. The magic carpet and Abu make one hell of a comedy duo, and they’re responsible for a lot of the laughs throughout the runtime. Going back to Genie, I love that Ritchie and John August gave him something more in comparison with the original, and that’s one of few improvements actually made to the original. I wrote on that review that I was hoping that they gave more time for the core relationship of the film to develop and that Jafar (Marwan Kenzari) was more than just a paper-thin villain… Well, Jafar keeps being an evil sorcerer that"
+    },
+    {
+      "rank": 95,
+      "movie_id": 1966,
+      "title": "Alexander",
+      "year": 2004,
+      "first_stage_rank": 77,
+      "score": -7.779647350311279,
+      "best_passage": "however, is distract us from a pretty lacklustre effort at an epic. The film has grandeur and style but really does lack substance. It has all the grit of a beauty pageant. The script is wordy and weak, and characterisations way too shallow given we have effectively a blank canvas from which to work and an almost unlimited timeframe in which to tell the story. Inevitably, it does draw comparisons with Richard Burton and Frederic March's version from 1956 but not favourably; the all star cast here just doesn't really gel in the same way and the CGI isn't anywhere near as convincing as the real photography of the earlier iteration. Overall, a very well resourced missed opportunity to tell the tale of one of history's most enigmatic characters."
+    },
+    {
+      "rank": 96,
+      "movie_id": 27322,
+      "title": "Love Jones",
+      "year": 1997,
+      "first_stage_rank": 31,
+      "score": -7.829741477966309,
+      "best_passage": "I'm sorry. I heard about it on the radio and decided to give it a watch...but I am sorry, I just don't get it. I kind of want to relate it to movies like 12 Angry Men and other dialogue driven flicks...Fall from I think the same year...but this was just...bland. What you have here are people sitting around talking about sex. You have people walking around talking about their relationship. Before Sunrise did kind of the same thing, but throughout you had the feeling of love that would be lost. This didn't really pull off that emotion. It also didn't pull off the tension in many other dialogue driven movies...and it didn't pull off the humor either. It did, however, develop characters very well, so it gets 3 Stars for great characters. But I just can't give it any more. The characters weren't eccentric enough to be appealing, they"
+    },
+    {
+      "rank": 97,
+      "movie_id": 881415,
+      "title": "Love Me",
+      "year": 2025,
+      "first_stage_rank": 99,
+      "score": -7.838152885437012,
+      "best_passage": "A love story, but make it hate itself. Don’t get me wrong, Yeun and Stewart are great, absolutely great actors and gave a good performance in this, but I really couldn’t get into it. So depressing and just bleh, definitely my biggest Sundance disappointment."
+    },
+    {
+      "rank": 98,
+      "movie_id": 9769,
+      "title": "Lolita",
+      "year": 1997,
+      "first_stage_rank": 55,
+      "score": -8.541675567626953,
+      "best_passage": "it is not without its flaws. It is undeniably ambitious, tackling one of the most difficult stories in literature, and it does so with technical brilliance. However, the film's reliance on Humbert’s perspective and its sensual style raise questions about how effectively it critiques its protagonist and the story’s darker themes."
+    },
+    {
+      "rank": 99,
+      "movie_id": 937287,
+      "title": "Challengers",
+      "year": 2024,
+      "first_stage_rank": 98,
+      "score": -8.554547309875488,
+      "best_passage": "FULL SPOILER-FREE REVIEW @ https://movieswetextedabout.com/challengers-movie-review-luca-guadagnino-goes-deep-beyond-the-baseline/ \"Challengers transcends the limits of its tennis-centric premise to delve deep into the complexities of human relationships and personal desires. Luca Guadagnino’s meticulous filmmaking and metaphoric storytelling, coupled with the stellar, fervorous performances of Zendaya, Josh O’Connor, and Mike Faist, propel viewers into a world where the lines between love and competition blur with tantalizing intensity, sexual tension, and an electrifying score. With its potent blend of passion, intimacy, narrative and character depth, the film never stops reminding us that the most captivating stories lie beyond the boundaries of the tennis court.\" Rating: A-"
+    },
+    {
+      "rank": 100,
+      "movie_id": 51828,
+      "title": "One Day",
+      "year": 2011,
+      "first_stage_rank": 70,
+      "score": -9.890485763549805,
+      "best_passage": "Simple but not original story. Hathaway's performance is good but the movie leaves a \"deja vu\" feeling from other stories fall and redemptioni stories."
+    }
+  ]
+}
