@@ -86,7 +86,8 @@ preliminary sheet locally. Manual grading superseded those seed grades.
 Every system is scored with one script, `scripts/trec_eval_run.py`, so all
 numbers in the report are comparable. With no arguments it scores the headline
 systems pooled to depth 20 in `eval/pool_m3.py`: A, B, M3_DEEP, semantic,
-hybrid_rrf, CE_B20, CE_B50, CE_B100 and HyDE.
+hybrid_rrf, w_minmax (the weighted hybrid), HyDE and the cross-encoder runs
+(CE_B*, CE_W*, CE12_*).
 
 ```bash
 python3 scripts/trec_eval_run.py
@@ -112,9 +113,58 @@ The evaluation method is fixed for every system:
   many a run has in its top 20; a non-zero count means the run is not yet
   covered by the pool, so judge those films before reporting it.
 
-Ablation runs (`semantic_avg`, `semantic_sum`, `w_*`, `chunk_*`) are only
+Ablation runs (`semantic_avg`, `semantic_sum`, `w_zscore`, `w_none`, `chunk_*`) are only
 pooled to depth 10, so report P@5, P@10, nDCG@10 and MRR@10 for them, not
 MAP or Recall@20.
+
+### Combined system
+
+`scripts/combined_system.py` builds the hybrid with a WordNet-expanded lexical
+half (`runs/hybrid_wordnet.run`): it reruns the WordNet rewrite of Setup B to
+depth 100 (`runs/rewrite_wordnet100.run`, whose top 20 matches
+`runs/rewrite_wordnet.run`) and merges it with `runs/semantic.run` exactly as
+`runs/w_minmax.run` was made. It is pooled to depth 20 like the other
+headline systems and needs Solr with the keyword core plus `nltk` and the
+WordNet data.
+
+### All-systems tables and plots
+
+`eval/compare_systems.py` scores every system with the same script and writes
+everything the results discussion uses: `systems.csv` (per need and mean),
+`systems_pr.csv`, `systems.md`, and the LaTeX tables `systems_table.tex`,
+`systems_per_need_table.tex` and `rerank_table.tex`. `eval/plot_systems.py`
+draws `systems_heatmap.pdf`, `systems_pr.pdf` and `rerank_cost.pdf` from those
+CSVs (matplotlib only, no trec_eval needed).
+
+```bash
+python3 eval/compare_systems.py     # needs trec_eval on PATH
+python3 eval/plot_systems.py
+```
+
+### Cross-encoder reranking
+
+`scripts/cross_encoder_rerank.py` reranks a first stage's top 20/50/100. The
+default reranks Setup B (`CE_B*`); the best system is reranked from its saved run:
+
+```bash
+python3 scripts/cross_encoder_rerank.py --first-stage runs/w_minmax.run --tag CE_W \
+    --report eval/output/cross_encoder_rerank_hybrid.md
+python3 scripts/cross_encoder_rerank.py --model cross-encoder/ms-marco-MiniLM-L-12-v2 \
+    --first-stage runs/w_minmax.run --tag CE12_W --report eval/output/cross_encoder_rerank_l12_hybrid.md
+```
+
+Add `--from-runs` to rebuild a report from the saved runs after new judgments
+(run it where trec_eval is on PATH so the report uses trec_eval).
+
+The rerank runs record their own time per query, but `CE_W*` read the hybrid
+from a saved run. `scripts/time_first_stage.py` times the first stages per
+query (B's lexical query, and the hybrid's lexical query, passage search and
+fusion; median of 5 after a warm-up) and checks the fused list against
+`runs/w_minmax.run`. It needs Solr with both cores (`solr/startup.sh`,
+`solr/vector_startup.sh`, then `scripts/chunk_text.py`, `scripts/embed_chunks.py`
+and `scripts/index_vectors.py`). It writes `eval/output/first_stage_latency.csv`
+and `.md`, which `compare_systems.py` adds to the rerank times so the tables
+show total time per query.
 
 `scripts/quick_metrics.py` reimplements the same measures in Python (without
 MRR@10) for machines without trec_eval. Report the trec_eval numbers.

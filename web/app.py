@@ -43,10 +43,13 @@ SYSTEM_LABELS = {
     "m2_b": "M2-B · plot + overview rerank",
     "m3_lexical": "M3-lexical · frozen Setup B",
     "m3_rewrite_wordnet": "M3-rewrite · automatic WordNet boost",
-    "semantic": "Semantic (P2)",
-    "hyde": "HyDE · hypothetical document semantic",
-    "hybrid": "Hybrid (P3)",
+    "semantic": "Semantic · embedding search",
+    "hyde": "Semantic · HyDE (LLM-written plot)",
+    "hybrid": "Hybrid · M2-B + semantic",
+    "hybrid_ce": "Hybrid · + cross-encoder rerank",
 }
+# The best system in the Milestone 3 evaluation, so a first search shows it.
+DEFAULT_SYSTEM = "hybrid"
 SOURCE_LABELS = {"story": "Plot / story", "reviews": "Review text"}
 
 
@@ -127,7 +130,7 @@ def base_context(**extra: object) -> dict[str, object]:
         "source_labels": SOURCE_LABELS,
         "examples": example_needs(),
         "q": "",
-        "selected_system": "m2_b",
+        "selected_system": DEFAULT_SYSTEM,
         "selected_source": "story",
         "results": None,
         "num_found": None,
@@ -170,7 +173,7 @@ def index() -> str:
 def search() -> tuple[str, int] | str:
     q = request.args.get("q", "").strip()
     qid = request.args.get("qid", "WEB").strip() or "WEB"
-    system = request.args.get("system", "m2_b")
+    system = request.args.get("system", DEFAULT_SYSTEM)
     source = request.args.get("source", "story")
     if source not in SOURCE_LABELS:
         source = "story"
@@ -189,7 +192,7 @@ def search() -> tuple[str, int] | str:
     if not registry.is_implemented(system):
         context["message"] = (
             f"{system!r} is registered but has no backend yet (pending P2/P3). "
-            "Try M2-A, M2-B, M3-lexical, M3-rewrite, or HyDE in the meantime."
+            "Try another system in the meantime."
         )
         return render_template("index.html", **context)
 
@@ -240,5 +243,27 @@ def search() -> tuple[str, int] | str:
     return render_template("index.html", **context)
 
 
+def warm_up_embedding_model() -> None:
+    """Load the models in the background at start-up.
+
+    Semantic, hybrid and HyDE need the sentence-transformer, and the
+    cross-encoder system also its reranker and the film texts it reads;
+    loading them takes several seconds, which would otherwise land on the
+    first search.
+    """
+    from search import rerank
+    from search.semantic import load_model
+
+    try:
+        load_model()
+        rerank.load_model()
+        rerank._films()
+    except (RuntimeError, SystemExit, OSError) as exc:  # missing package or data: the systems report it
+        print(f"models not preloaded: {exc}")
+
+
 if __name__ == "__main__":
+    import threading
+
+    threading.Thread(target=warm_up_embedding_model, daemon=True).start()
     app.run(host="127.0.0.1", port=PORT, debug=DEBUG)

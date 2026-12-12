@@ -34,13 +34,34 @@ python3 web/app.py
 ## What the page does
 
 - `/` shows the query form, system dropdown and the five saved M3 needs as
-  clickable examples.
+  clickable examples. The hybrid is selected by default, as the best system in the
+  evaluation.
 - `/search?q=...&system=...&source=...` calls
   `registry.search_response()` with the selected system.
-- Systems: `M2-A`, `M2-B`, `M3-lexical`, `M3-rewrite` (automatic WordNet
-  expansion), `semantic`, `HyDE` and `hybrid`. The semantic/hybrid entries are
-  registered stubs, so the page shows a "pending P2/P3" message instead of
-  raising a 500.
+- Systems, as named in the dropdown: four keyword ones (plot only = M2-A;
+  plot + overview rerank = M2-B; the M3 baseline, which is the same as M2-B;
+  the M3 baseline + WordNet synonyms), two semantic ones (embedding search;
+  HyDE) and two hybrids (keyword + semantic, the best in the evaluation; the
+  same reranked by a cross-encoder).
+- `semantic` searches the passage vectors in the `movies_vec` core and scores a
+  film by its best passage (the evaluated `runs/semantic.run`). `hybrid` merges
+  M2-B's ranking (top 100) with the semantic one by min-max weighted fusion,
+  the best system in the Milestone 3 evaluation (`runs/w_minmax.run`); for the
+  five evaluation needs both reproduce the saved runs exactly. Both need the
+  vector core built (`solr/vector_startup.sh`, then `scripts/chunk_text.py`,
+  `scripts/embed_chunks.py`, `scripts/index_vectors.py`) and
+  `sentence-transformers`; the page loads the embedding model at start-up so
+  the first search does not wait for it. A hybrid result's matched field says
+  which search found it: `lexical`, `semantic` or `lexical+semantic`.
+- `hybrid + cross-encoder` reranks the hybrid's top 20 with
+  `cross-encoder/ms-marco-MiniLM-L-6-v2`, reusing the code that produced
+  `runs/CE_W20.run` (same order for the five evaluation needs). It takes about
+  3-7 s per query on a CPU and, in the evaluation, ranks slightly worse than the
+  plain hybrid: it is there to compare. Reranked results show `cross-encoder` as
+  their matched field and the passage the model scored highest as the snippet.
+- `HyDE` uses the saved hypothetical documents for the five example needs. A new
+  query asks Ollama to write one first, which needs `bash solr/ollama_startup.sh`
+  (Ollama in Docker) and takes one to a few minutes on a CPU.
 - `source=story` searches `plot`; `source=reviews` uses the parent/child review
   join. Review needs such as Q1/Q2 should use the latter.
 - `M3-lexical` uses the current frozen M3 baseline: Setup B's Solr parameters,

@@ -1,0 +1,917 @@
+{
+  "system": "cross_encoder_rerank",
+  "run_id": "CE12_W20",
+  "qid": "Q1",
+  "need": "I want a comedy whose reviewers praise the subtle humor for its clever writing, witty dialogue or intellectually sharp jokes.",
+  "source": "reviews",
+  "model": "cross-encoder/ms-marco-MiniLM-L-12-v2",
+  "rerank_depth": 20,
+  "passage_words": 150,
+  "passage_overlap": 30,
+  "first_stage": "runs\\w_minmax.run",
+  "first_stage_ms": null,
+  "rerank_ms": 11500.18,
+  "pairs_scored": 285,
+  "results": [
+    {
+      "rank": 1,
+      "movie_id": 137,
+      "title": "Groundhog Day",
+      "year": 1993,
+      "first_stage_rank": 4,
+      "score": -0.2656990885734558,
+      "best_passage": "counterpart, bringing warmth and sincerity to the screen, while the supporting cast adds to the charm without feeling like background noise. The script is sharp, filled with witty dialogue and comedic moments that don’t rely on cheap gags. It’s a rare comedy that manages to be both entertaining and meaningful without losing its fun. The directing by Harold Ramis is excellent, keeping the repetition from feeling repetitive. Each cycle through the day is presented with enough variation and energy to keep the audience engaged. Cinematography isn’t flashy, but it does what it needs to, capturing the small-town setting with just the right balance of warmth and dreariness, depending on the mood of the scene. The framing and editing make the time loop feel seamless rather than repetitive, which is key for a movie like this. The score complements the film well, though it’s not the kind of soundtrack you’d find"
+    },
+    {
+      "rank": 2,
+      "movie_id": 813,
+      "title": "Airplane!",
+      "year": 1980,
+      "first_stage_rank": 17,
+      "score": -1.639197587966919,
+      "best_passage": "are occasionally a bit too slapstick, but it's the writing that makes this funny - it is a pun writer's wet dream with plenty of risqué double entendres and literal interpretation of language that creates ample enjoyable ambiguity and humour. Clearance Clarence and Roger, Roger - it's quickly paced and unlike so many comedies from the 1970s really does raise a smile 40-odd years later when political correctness would probably throttle this at birth. Yes, it's a bit puerile but it is still well worth a watch."
+    },
+    {
+      "rank": 3,
+      "movie_id": 546554,
+      "title": "Knives Out",
+      "year": 2019,
+      "first_stage_rank": 8,
+      "score": -1.789794921875,
+      "best_passage": "but marvellous. And although that, at some point, the main concern of the plot wasn't the murder mystery per se, the mystery didn't lose its sharpness even a tiny bit. And that's a strong proof that everything worked, and integrated, seamlessly. I said integrated because the film has a plethora of comedic bits throughout its runtime -which flies by- and, to be honest, I think every single joke landed perfectly. The film also suggest a political agenda that's exquisitely woven into the plot, and provides a sharp social commentary that's impressively subtle. Not only did Rian Johnson reinvigorate this seemingly outmoded and unfruitful sub-genre, but he also did the same thing with a couple of members of the star-studded cast: I didn't know that Chris Evans, Captain America himself, would be better as, well, an \"Anti-Captain America \"; Craig as Blanc is absolutely phenomenal, with his southern accent and caricature"
+    },
+    {
+      "rank": 4,
+      "movie_id": 10189,
+      "title": "Pineapple Express",
+      "year": 2008,
+      "first_stage_rank": 1,
+      "score": -2.0666561126708984,
+      "best_passage": "When it comes to comedy, I'm like a patchwork. My favourite kind is the one I grew up with which is the Looney Tunes cartoons. I can watch them over and over again, and I will always laugh. I also love dark British humour, slapstick, and wait for it.... American. American humour (especially these days) gets derided, most often due to it being \"dumbed down\" so the collegiate set can understand it, often using toilet humour as its best punchline. I somewhat disagree, I say that the humour people use between themselves is what drives movies made by Judd Apatow & co. Take Pineapple Express for example, this movie seems on some level to be fairly realistic. I use that term very loosely, because of course many things that happen in this film, could, and should never happen. Anyhow, the comedy, the dialogue, the fight sequences, and other interactions between"
+    },
+    {
+      "rank": 5,
+      "movie_id": 5236,
+      "title": "Kiss Kiss Bang Bang",
+      "year": 2005,
+      "first_stage_rank": 5,
+      "score": -2.395134210586548,
+      "best_passage": "Kiss Kiss Bang Bang’s excellent acting, script, and writing are held back by its annoying and avoidable language and nudity. Kiss Kiss Bang Bang is a clever and unique mystery movie with brilliant writing, dialogue, and acting weighed down by unnecessary and excessive language and nudity. Seriously, I would love this movie if you cut out all the f-bombs and nakedness. Robert Downey Jr. basically auditions for Iron Man with his manic and witty performance, and his unlikely friendship with Val Kilmer’s character is highly entertaining and hilarious. Characters break the fourth wall several times throughout, keeping the movie comical and fresh. I really wanted to like this movie more, but the crass language and needless nudity hold Kiss Kiss Bang Bang back from being a holiday regular."
+    },
+    {
+      "rank": 6,
+      "movie_id": 493529,
+      "title": "Dungeons & Dragons: Honor Among Thieves",
+      "year": 2023,
+      "first_stage_rank": 15,
+      "score": -2.4490737915039062,
+      "best_passage": "Dungeons & Dragons: Honor Among Thieves is a great movie that strikes a perfect balance between high fantasy and comedy. The screenplay for the movie was pretty average in terms of the overall plot, but the individual story beats and set pieces really carried the movie forward. What makes the screenplay stand out is the creativity behind each character, giving them interesting scenes and moments to shine. The dialogue was sharp and witty, filled with great laughs throughout. However, some of the comedy was very generic, with jokes and physical comedy that have been done a dozen times over. The performances in the film were very solid, with Chris Pine stealing the show as the lead. Pine was extremely witty and charismatic, with excellent comedic timing. Michelle Rodriguez, while playing a pretty flat character, had incredible action scenes. Rege-Jean Page was a standout in every scene he was in, with"
+    },
+    {
+      "rank": 7,
+      "movie_id": 522627,
+      "title": "The Gentlemen",
+      "year": 2020,
+      "first_stage_rank": 13,
+      "score": -2.5817174911499023,
+      "best_passage": "private investigator injects dark humor into the film, keeping audiences entertained with his distinctive British accent. Ritchie's sharp dialogue is filled with memorable one-liners and intricate plot twists that keep viewers engaged. The film's non-linear storytelling enhances character development and plot progression, showcasing Ritchie's signature style—stylish visuals paired with an energetic soundtrack. The Gentlemen explores themes of power, loyalty, and moral complexities within the drug trade, raising questions about ambition and the lengths one will go to protect their empire. Its glamorous yet gritty portrayal of the criminal underworld offers a nuanced perspective on its characters. In conclusion, The Gentlemen is a must-watch for crime drama fans who appreciate sharp writing and dynamic performances. Its blend of humor, action, and intrigue makes it an entertaining ride that leaves a lasting impression. Initially, I approached this film with low expectations, thinking it would be another cliché story of revenge. However, as"
+    },
+    {
+      "rank": 8,
+      "movie_id": 8467,
+      "title": "Dumb and Dumber",
+      "year": 1994,
+      "first_stage_rank": 11,
+      "score": -2.842705726623535,
+      "best_passage": "Very funny. Not just silly. I often cite this film as my favourite all time film. It took me time to watch it for the first time as it looked like a number of other films which are silly and claim to be hilarious but usually miss the point. This film nails it. The comedy is constant and is cleverly done with situations fitting nicely into the storyline which acts as the perfect vehicle for the perfect delivery of an amazing script. The Carrelly brothers other films are good too but usually have something uncomfortable in. Dumb and Dumber is their masterpiece. I can imagine them finishing it, then going over the script asking, \"what else can we add to this joke to make it funnier?\" A very difficult film to beat in comedy. I'm going to watch it again now."
+    },
+    {
+      "rank": 9,
+      "movie_id": 593643,
+      "title": "The Menu",
+      "year": 2022,
+      "first_stage_rank": 12,
+      "score": -2.887885332107544,
+      "best_passage": "almost clinical beauty that enhances the eerie atmosphere. The way the food is presented is almost too perfect, mirroring the precision of the restaurant itself. Every frame feels intentional, elevating the film beyond a simple horror-thriller setup. The acting is one of the strongest aspects, with Ralph Fiennes delivering a chilling, captivating performance that demands attention. Anya Taylor-Joy is fantastic as always, bringing both vulnerability and resilience to her role, making her one of the most compelling characters on screen. The supporting cast does a great job of embodying different aspects of elitism and entitlement, making the ensemble feel dynamic without any weak links. The script is sharp, filled with clever dialogue that keeps the tension high while delivering dry, dark humor that lands well. The score adds another layer to the experience, subtly enhancing the unease without overpowering the scenes. It blends well with the sound design, making every"
+    },
+    {
+      "rank": 10,
+      "movie_id": 11282,
+      "title": "Harold & Kumar Go to White Castle",
+      "year": 2004,
+      "first_stage_rank": 18,
+      "score": -2.90862774848938,
+      "best_passage": "ever increasing ridiculous events. The continuity suffers a bit, but its done so well that it feels seemless in the moment. The comedy writing is good enough that it holds up over 16 years, the majority of which is really funny. It's not so funny that this is an amazing movie, but it definitely makes it work a watch."
+    },
+    {
+      "rank": 11,
+      "movie_id": 346698,
+      "title": "Barbie",
+      "year": 2023,
+      "first_stage_rank": 6,
+      "score": -3.054388999938965,
+      "best_passage": "is either stupefyingly juvenile or sounds more like “writing” than anything anyone would actually say (even for a fictional fantasy character), with attempts at humor that often fall woefully flat. And, to be honest, for all intents and purposes, the project comes across like a two-hour commercial for Mattel (even if the company manages to find ways to poke fun at itself). To its credit, “Barbie” does have a few strengths going for it, such as its superb production design, some genuinely clever humor (especially its opening pre-titles sequence and occasional asides), and fine performances by Margot Robbie and Ryan Gosling (who manage to make this material look better than it actually is), as well as a heartwarming appearance by Rhea Perlman. Beyond that, though, this is handily the most overrated, overhyped release of the summer movie season, one that I’ll easily forget before year’s end – and one that"
+    },
+    {
+      "rank": 12,
+      "movie_id": 762,
+      "title": "Monty Python and the Holy Grail",
+      "year": 1975,
+      "first_stage_rank": 3,
+      "score": -3.209712028503418,
+      "best_passage": "Taunter. Terry Jones brings wide-eyed innocence, Michael Palin weaselly charm, and Eric Idle provides the musical interludes (with the glorious \"Brave Sir Robin\") and sardonic wit. And Terry Gilliam’s visual flair as co-director gives the film its uniquely grubby, medieval texture. ### The Verdict: A Comedic Holy Grail 10 out of 10 - Not a Single Frame Wasted *Monty Python and the Holy Grail* is more than a movie; it is a rite of passage. It is a film that rewards endless rewatches, each viewing revealing a new layer of genius in a throwaway line or a background sight gag. It is intellectually sharp yet childishly silly, historically set yet timeless in its humour. It is the benchmark against which all other comedies are measured, and decades later, it remains undefeated. It is a film that teaches us the air-speed velocity of an unladen swallow, the proper way to repress"
+    },
+    {
+      "rank": 13,
+      "movie_id": 213681,
+      "title": "Masterminds",
+      "year": 2016,
+      "first_stage_rank": 20,
+      "score": -3.5405163764953613,
+      "best_passage": "This on-again, off-again comedy should probably be funnier than it is but it suffers from the same plague inflicting many comedies today: relying too much on over-the-top, stupid bits."
+    },
+    {
+      "rank": 14,
+      "movie_id": 542178,
+      "title": "The French Dispatch of the Liberty, Kansas Evening Sun",
+      "year": 2021,
+      "first_stage_rank": 7,
+      "score": -4.010467529296875,
+      "best_passage": "I suppose like any newspaper or magazine upon which this compendium effort is based, there are some \"articles\" more interesting than others - and that's what this offers. Three elongated features form the centrepieces of this somewhat surreal comedy. As you might expect from Wes Anderson, these stories are eclectic, and delivered well by a cast that were well up for their tasks. My favourite of the three features Frances McDormand and Timothée Chalamet offering us some sort of Hemmingway-esque parody of revolution fought over a chess board - with quite humorous results. Humour is a strong feature of this film. I would say comedy, not so much. One has to pay attention to what is going on to get the best from the acting, the script and, as importantly, the imagery which effortlessly mixes monochrome and colour, and which is also bright, vivacious, and frequently just as informative as"
+    },
+    {
+      "rank": 15,
+      "movie_id": 419479,
+      "title": "The Babysitter",
+      "year": 2017,
+      "first_stage_rank": 16,
+      "score": -4.119137763977051,
+      "best_passage": "The Babysitter is a fun, bloody, and stylish horror-comedy that kicks off with a great setup. The camera work in the opening scenes is clever, subtly switching perspectives to bring us closer to Cole’s world, which adds a nice touch to the storytelling. The character buildup for Cole is solid and gives the movie a strong foundation. However, I felt the decision to focus almost entirely on Cole and not dive deeper into Bee’s character was a missed opportunity. For a movie named after her, Bee deserved more backstory or emotional depth to balance out the story. The pacing picks up nicely in the second act, delivering a mix of absurd deaths, fast-paced action, and quirky humor that feels both chaotic and entertaining. The climax does its job in tying up Cole’s arc, but it’s hard to ignore the plot holes that pop up along the way. Still, the ending"
+    },
+    {
+      "rank": 16,
+      "movie_id": 9493,
+      "title": "Twins",
+      "year": 1988,
+      "first_stage_rank": 19,
+      "score": -4.202013969421387,
+      "best_passage": "Fun and all around enjoyable comedy that doesn't devolve into cheap humor (i.e. constant jokes about their height for instance) and instead two opposites working well off of one another. Schwarzenegger is great as sweet innocent and naïve while Devito as a schemer and crook still was likeable. 3.75/5 I think I had seen this sometime back in the 90s but didn't remember much of it."
+    },
+    {
+      "rank": 17,
+      "movie_id": 533535,
+      "title": "Deadpool & Wolverine",
+      "year": 2024,
+      "first_stage_rank": 10,
+      "score": -4.35373592376709,
+      "best_passage": "previous two films, is ramped up significantly. The movie spares no one, making jokes about everything from Hugh Jackman’s recent divorce to Ryan Reynolds' career. However, it’s the MCU that receives the most pointed and critical jokes, which will resonate with long-time fans. The chemistry between Reynolds and Jackman is electric, bringing new life to both characters. Their dynamic is both hilarious and heartfelt, making for a compelling narrative. For instance, scenes where Deadpool and Wolverine banter while taking down enemies are filled with wit and energy, showcasing their unique bond. This camaraderie extends to the film’s supporting cast, with well-timed cameos and clever nods to previous Marvel movies. The film's self-awareness and willingness to poke fun at its own franchise are refreshing. This level of meta-commentary sets the film apart from typical superhero fare. Despite its comedic approach, the film doesn’t skimp on emotional depth. The storyline is carried"
+    },
+    {
+      "rank": 18,
+      "movie_id": 522931,
+      "title": "Hitman's Wife's Bodyguard",
+      "year": 2021,
+      "first_stage_rank": 2,
+      "score": -4.8946428298950195,
+      "best_passage": "As a sequel of an action comedy, this is a predictable action comedy. It fills two hours with all the expected elements, in multiple instances and variations. Wit replaced by \"strong language\", plot replaced by clichés, suspense replaced by action sequences (with CGI to reduce costs and make things safer). A couple of nods to completely different franchises, solid pacing; no arc of suspense despite an continent is to be eradicated. The story lacks any sense, the characters any depth - but it has lots and lots of humour. Pity it's not my type of humour; but hey, other people will be shaking with laughter and will be highly entertained. Watch at your own risk and discretion: check any two minutes at random, decide - the entire movie is like that sample."
+    },
+    {
+      "rank": 19,
+      "movie_id": 2292,
+      "title": "Clerks",
+      "year": 1994,
+      "first_stage_rank": 14,
+      "score": -5.078072547912598,
+      "best_passage": "A rude but understandable film. I just saw this film, and honestly I was hoping for a slightly different comedy, with a more elaborate, more conventional structure and not based so much on endless dialogues. It is, however, an independent film, made a little outside of what traditional circuits and big studios are, and the budget is limited. If we consider all this, I think we can understand the film better. The film basically accompanies a day in the life of two commercial employees who hate their jobs but need them, like any mortal. They work closely together and are friends, but the day promises not to be easy for either of them. The film is based on jokes of a very rude nature, sometimes also on the inelegant manners of the characters. There are a lot of allusions to pop culture throughout the movie as well, and I didn't"
+    },
+    {
+      "rank": 20,
+      "movie_id": 2978,
+      "title": "Ghostbusters II",
+      "year": 1989,
+      "first_stage_rank": 9,
+      "score": -5.295587062835693,
+      "best_passage": "predictably slap-stick and dull. Sigourney Weaver pops up now and again but her \"Dana\" character has little to bring to this and frankly, I was really quite bored by the mundanity of it. Funniest bits are under the credits but sorry, I like my comedy just a shade more sophisticated than this childish stuff. I wouldn't bother."
+    },
+    {
+      "rank": 21,
+      "movie_id": 844185,
+      "title": "Unfrosted",
+      "year": 2024,
+      "first_stage_rank": 21,
+      "score": -6.295587062835693,
+      "best_passage": null
+    },
+    {
+      "rank": 22,
+      "movie_id": 350,
+      "title": "The Devil Wears Prada",
+      "year": 2006,
+      "first_stage_rank": 22,
+      "score": -7.295587062835693,
+      "best_passage": null
+    },
+    {
+      "rank": 23,
+      "movie_id": 583,
+      "title": "Life of Brian",
+      "year": 1979,
+      "first_stage_rank": 23,
+      "score": -8.295587062835693,
+      "best_passage": null
+    },
+    {
+      "rank": 24,
+      "movie_id": 232672,
+      "title": "Blended",
+      "year": 2014,
+      "first_stage_rank": 24,
+      "score": -9.295587062835693,
+      "best_passage": null
+    },
+    {
+      "rank": 25,
+      "movie_id": 706693,
+      "title": "Timestalker",
+      "year": 2024,
+      "first_stage_rank": 25,
+      "score": -10.295587062835693,
+      "best_passage": null
+    },
+    {
+      "rank": 26,
+      "movie_id": 284053,
+      "title": "Thor: Ragnarok",
+      "year": 2017,
+      "first_stage_rank": 26,
+      "score": -11.295587062835693,
+      "best_passage": null
+    },
+    {
+      "rank": 27,
+      "movie_id": 1035259,
+      "title": "The Naked Gun",
+      "year": 2025,
+      "first_stage_rank": 27,
+      "score": -12.295587062835693,
+      "best_passage": null
+    },
+    {
+      "rank": 28,
+      "movie_id": 748783,
+      "title": "The Garfield Movie",
+      "year": 2024,
+      "first_stage_rank": 28,
+      "score": -13.295587062835693,
+      "best_passage": null
+    },
+    {
+      "rank": 29,
+      "movie_id": 620,
+      "title": "Ghostbusters",
+      "year": 1984,
+      "first_stage_rank": 29,
+      "score": -14.295587062835693,
+      "best_passage": null
+    },
+    {
+      "rank": 30,
+      "movie_id": 515001,
+      "title": "Jojo Rabbit",
+      "year": 2019,
+      "first_stage_rank": 30,
+      "score": -15.295587062835693,
+      "best_passage": null
+    },
+    {
+      "rank": 31,
+      "movie_id": 150117,
+      "title": "I Give It a Year",
+      "year": 2013,
+      "first_stage_rank": 31,
+      "score": -16.295587062835693,
+      "best_passage": null
+    },
+    {
+      "rank": 32,
+      "movie_id": 884605,
+      "title": "No Hard Feelings",
+      "year": 2023,
+      "first_stage_rank": 32,
+      "score": -17.295587062835693,
+      "best_passage": null
+    },
+    {
+      "rank": 33,
+      "movie_id": 43347,
+      "title": "Love & Other Drugs",
+      "year": 2010,
+      "first_stage_rank": 33,
+      "score": -18.295587062835693,
+      "best_passage": null
+    },
+    {
+      "rank": 34,
+      "movie_id": 238713,
+      "title": "Spy",
+      "year": 2015,
+      "first_stage_rank": 34,
+      "score": -19.295587062835693,
+      "best_passage": null
+    },
+    {
+      "rank": 35,
+      "movie_id": 818,
+      "title": "Austin Powers in Goldmember",
+      "year": 2002,
+      "first_stage_rank": 35,
+      "score": -20.295587062835693,
+      "best_passage": null
+    },
+    {
+      "rank": 36,
+      "movie_id": 816,
+      "title": "Austin Powers: International Man of Mystery",
+      "year": 1997,
+      "first_stage_rank": 36,
+      "score": -21.295587062835693,
+      "best_passage": null
+    },
+    {
+      "rank": 37,
+      "movie_id": 37137,
+      "title": "The Naked Gun 2½: The Smell of Fear",
+      "year": 1991,
+      "first_stage_rank": 37,
+      "score": -22.295587062835693,
+      "best_passage": null
+    },
+    {
+      "rank": 38,
+      "movie_id": 354287,
+      "title": "War Machine",
+      "year": 2017,
+      "first_stage_rank": 38,
+      "score": -23.295587062835693,
+      "best_passage": null
+    },
+    {
+      "rank": 39,
+      "movie_id": 267193,
+      "title": "Grimsby",
+      "year": 2016,
+      "first_stage_rank": 39,
+      "score": -24.295587062835693,
+      "best_passage": null
+    },
+    {
+      "rank": 40,
+      "movie_id": 587792,
+      "title": "Palm Springs",
+      "year": 2020,
+      "first_stage_rank": 40,
+      "score": -25.295587062835693,
+      "best_passage": null
+    },
+    {
+      "rank": 41,
+      "movie_id": 436969,
+      "title": "The Suicide Squad",
+      "year": 2021,
+      "first_stage_rank": 41,
+      "score": -26.295587062835693,
+      "best_passage": null
+    },
+    {
+      "rank": 42,
+      "movie_id": 37136,
+      "title": "The Naked Gun: From the Files of Police Squad!",
+      "year": 1988,
+      "first_stage_rank": 42,
+      "score": -27.295587062835693,
+      "best_passage": null
+    },
+    {
+      "rank": 43,
+      "movie_id": 87428,
+      "title": "That's My Boy",
+      "year": 2012,
+      "first_stage_rank": 43,
+      "score": -28.295587062835693,
+      "best_passage": null
+    },
+    {
+      "rank": 44,
+      "movie_id": 999582,
+      "title": "Babes",
+      "year": 2024,
+      "first_stage_rank": 44,
+      "score": -29.295587062835693,
+      "best_passage": null
+    },
+    {
+      "rank": 45,
+      "movie_id": 11031,
+      "title": "This Is Spinal Tap",
+      "year": 1984,
+      "first_stage_rank": 45,
+      "score": -30.295587062835693,
+      "best_passage": null
+    },
+    {
+      "rank": 46,
+      "movie_id": 187017,
+      "title": "22 Jump Street",
+      "year": 2014,
+      "first_stage_rank": 46,
+      "score": -31.295587062835693,
+      "best_passage": null
+    },
+    {
+      "rank": 47,
+      "movie_id": 649609,
+      "title": "Renfield",
+      "year": 2023,
+      "first_stage_rank": 47,
+      "score": -32.29558706283569,
+      "best_passage": null
+    },
+    {
+      "rank": 48,
+      "movie_id": 19382,
+      "title": "Biloxi Blues",
+      "year": 1988,
+      "first_stage_rank": 48,
+      "score": -33.29558706283569,
+      "best_passage": null
+    },
+    {
+      "rank": 49,
+      "movie_id": 426563,
+      "title": "Holmes & Watson",
+      "year": 2018,
+      "first_stage_rank": 49,
+      "score": -34.29558706283569,
+      "best_passage": null
+    },
+    {
+      "rank": 50,
+      "movie_id": 13446,
+      "title": "Withnail & I",
+      "year": 1987,
+      "first_stage_rank": 50,
+      "score": -35.29558706283569,
+      "best_passage": null
+    },
+    {
+      "rank": 51,
+      "movie_id": 615665,
+      "title": "Holidate",
+      "year": 2020,
+      "first_stage_rank": 51,
+      "score": -36.29558706283569,
+      "best_passage": null
+    },
+    {
+      "rank": 52,
+      "movie_id": 260514,
+      "title": "Cars 3",
+      "year": 2017,
+      "first_stage_rank": 52,
+      "score": -37.29558706283569,
+      "best_passage": null
+    },
+    {
+      "rank": 53,
+      "movie_id": 804150,
+      "title": "Cocaine Bear",
+      "year": 2023,
+      "first_stage_rank": 53,
+      "score": -38.29558706283569,
+      "best_passage": null
+    },
+    {
+      "rank": 54,
+      "movie_id": 252838,
+      "title": "The Wedding Ringer",
+      "year": 2015,
+      "first_stage_rank": 54,
+      "score": -39.29558706283569,
+      "best_passage": null
+    },
+    {
+      "rank": 55,
+      "movie_id": 40805,
+      "title": "The Green Hornet",
+      "year": 2011,
+      "first_stage_rank": 55,
+      "score": -40.29558706283569,
+      "best_passage": null
+    },
+    {
+      "rank": 56,
+      "movie_id": 570480,
+      "title": "Trouble",
+      "year": 2019,
+      "first_stage_rank": 56,
+      "score": -41.29558706283569,
+      "best_passage": null
+    },
+    {
+      "rank": 57,
+      "movie_id": 268531,
+      "title": "Captain Underpants: The First Epic Movie",
+      "year": 2017,
+      "first_stage_rank": 57,
+      "score": -42.29558706283569,
+      "best_passage": null
+    },
+    {
+      "rank": 58,
+      "movie_id": 287947,
+      "title": "Shazam!",
+      "year": 2019,
+      "first_stage_rank": 58,
+      "score": -43.29558706283569,
+      "best_passage": null
+    },
+    {
+      "rank": 59,
+      "movie_id": 43074,
+      "title": "Ghostbusters",
+      "year": 2016,
+      "first_stage_rank": 59,
+      "score": -44.29558706283569,
+      "best_passage": null
+    },
+    {
+      "rank": 60,
+      "movie_id": 746036,
+      "title": "The Fall Guy",
+      "year": 2024,
+      "first_stage_rank": 60,
+      "score": -45.29558706283569,
+      "best_passage": null
+    },
+    {
+      "rank": 61,
+      "movie_id": 2639,
+      "title": "Deconstructing Harry",
+      "year": 1997,
+      "first_stage_rank": 61,
+      "score": -46.29558706283569,
+      "best_passage": null
+    },
+    {
+      "rank": 62,
+      "movie_id": 1072790,
+      "title": "Anyone But You",
+      "year": 2023,
+      "first_stage_rank": 62,
+      "score": -47.29558706283569,
+      "best_passage": null
+    },
+    {
+      "rank": 63,
+      "movie_id": 153,
+      "title": "Lost in Translation",
+      "year": 2003,
+      "first_stage_rank": 63,
+      "score": -48.29558706283569,
+      "best_passage": null
+    },
+    {
+      "rank": 64,
+      "movie_id": 6620,
+      "title": "Sabrina",
+      "year": 1954,
+      "first_stage_rank": 64,
+      "score": -49.29558706283569,
+      "best_passage": null
+    },
+    {
+      "rank": 65,
+      "movie_id": 639,
+      "title": "When Harry Met Sally...",
+      "year": 1989,
+      "first_stage_rank": 65,
+      "score": -50.29558706283569,
+      "best_passage": null
+    },
+    {
+      "rank": 66,
+      "movie_id": 11665,
+      "title": "Get Smart",
+      "year": 2008,
+      "first_stage_rank": 66,
+      "score": -51.29558706283569,
+      "best_passage": null
+    },
+    {
+      "rank": 67,
+      "movie_id": 269149,
+      "title": "Zootopia",
+      "year": 2016,
+      "first_stage_rank": 67,
+      "score": -52.29558706283569,
+      "best_passage": null
+    },
+    {
+      "rank": 68,
+      "movie_id": 1029955,
+      "title": "Kinds of Kindness",
+      "year": 2024,
+      "first_stage_rank": 68,
+      "score": -53.29558706283569,
+      "best_passage": null
+    },
+    {
+      "rank": 69,
+      "movie_id": 263109,
+      "title": "Shaun the Sheep Movie",
+      "year": 2015,
+      "first_stage_rank": 69,
+      "score": -54.29558706283569,
+      "best_passage": null
+    },
+    {
+      "rank": 70,
+      "movie_id": 138832,
+      "title": "We're the Millers",
+      "year": 2013,
+      "first_stage_rank": 70,
+      "score": -55.29558706283569,
+      "best_passage": null
+    },
+    {
+      "rank": 71,
+      "movie_id": 1597,
+      "title": "Meet the Parents",
+      "year": 2000,
+      "first_stage_rank": 71,
+      "score": -56.29558706283569,
+      "best_passage": null
+    },
+    {
+      "rank": 72,
+      "movie_id": 451048,
+      "title": "Jungle Cruise",
+      "year": 2021,
+      "first_stage_rank": 72,
+      "score": -57.29558706283569,
+      "best_passage": null
+    },
+    {
+      "rank": 73,
+      "movie_id": 252,
+      "title": "Willy Wonka & the Chocolate Factory",
+      "year": 1971,
+      "first_stage_rank": 73,
+      "score": -58.29558706283569,
+      "best_passage": null
+    },
+    {
+      "rank": 74,
+      "movie_id": 3989,
+      "title": "Team America: World Police",
+      "year": 2004,
+      "first_stage_rank": 74,
+      "score": -59.29558706283569,
+      "best_passage": null
+    },
+    {
+      "rank": 75,
+      "movie_id": 449562,
+      "title": "The Hustle",
+      "year": 2019,
+      "first_stage_rank": 75,
+      "score": -60.29558706283569,
+      "best_passage": null
+    },
+    {
+      "rank": 76,
+      "movie_id": 291870,
+      "title": "Dirty Grandpa",
+      "year": 2016,
+      "first_stage_rank": 76,
+      "score": -61.29558706283569,
+      "best_passage": null
+    },
+    {
+      "rank": 77,
+      "movie_id": 4638,
+      "title": "Hot Fuzz",
+      "year": 2007,
+      "first_stage_rank": 77,
+      "score": -62.29558706283569,
+      "best_passage": null
+    },
+    {
+      "rank": 78,
+      "movie_id": 594767,
+      "title": "Shazam! Fury of the Gods",
+      "year": 2023,
+      "first_stage_rank": 78,
+      "score": -63.29558706283569,
+      "best_passage": null
+    },
+    {
+      "rank": 79,
+      "movie_id": 448119,
+      "title": "Dolittle",
+      "year": 2020,
+      "first_stage_rank": 79,
+      "score": -64.2955870628357,
+      "best_passage": null
+    },
+    {
+      "rank": 80,
+      "movie_id": 484247,
+      "title": "A Simple Favor",
+      "year": 2018,
+      "first_stage_rank": 80,
+      "score": -65.2955870628357,
+      "best_passage": null
+    },
+    {
+      "rank": 81,
+      "movie_id": 459992,
+      "title": "Long Shot",
+      "year": 2019,
+      "first_stage_rank": 81,
+      "score": -66.2955870628357,
+      "best_passage": null
+    },
+    {
+      "rank": 82,
+      "movie_id": 808,
+      "title": "Shrek",
+      "year": 2001,
+      "first_stage_rank": 82,
+      "score": -67.2955870628357,
+      "best_passage": null
+    },
+    {
+      "rank": 83,
+      "movie_id": 1245993,
+      "title": "Caught Stealing",
+      "year": 2025,
+      "first_stage_rank": 83,
+      "score": -68.2955870628357,
+      "best_passage": null
+    },
+    {
+      "rank": 84,
+      "movie_id": 257211,
+      "title": "The Intern",
+      "year": 2015,
+      "first_stage_rank": 84,
+      "score": -69.2955870628357,
+      "best_passage": null
+    },
+    {
+      "rank": 85,
+      "movie_id": 2609,
+      "title": "Planes, Trains and Automobiles",
+      "year": 1987,
+      "first_stage_rank": 85,
+      "score": -70.2955870628357,
+      "best_passage": null
+    },
+    {
+      "rank": 86,
+      "movie_id": 680,
+      "title": "Pulp Fiction",
+      "year": 1994,
+      "first_stage_rank": 86,
+      "score": -71.2955870628357,
+      "best_passage": null
+    },
+    {
+      "rank": 87,
+      "movie_id": 293660,
+      "title": "Deadpool",
+      "year": 2016,
+      "first_stage_rank": 87,
+      "score": -72.2955870628357,
+      "best_passage": null
+    },
+    {
+      "rank": 88,
+      "movie_id": 12096,
+      "title": "The Pink Panther",
+      "year": 2006,
+      "first_stage_rank": 88,
+      "score": -73.2955870628357,
+      "best_passage": null
+    },
+    {
+      "rank": 89,
+      "movie_id": 11834,
+      "title": "Jabberwocky",
+      "year": 1977,
+      "first_stage_rank": 89,
+      "score": -74.2955870628357,
+      "best_passage": null
+    },
+    {
+      "rank": 90,
+      "movie_id": 383498,
+      "title": "Deadpool 2",
+      "year": 2018,
+      "first_stage_rank": 90,
+      "score": -75.2955870628357,
+      "best_passage": null
+    },
+    {
+      "rank": 91,
+      "movie_id": 12153,
+      "title": "White Chicks",
+      "year": 2004,
+      "first_stage_rank": 91,
+      "score": -76.2955870628357,
+      "best_passage": null
+    },
+    {
+      "rank": 92,
+      "movie_id": 59436,
+      "title": "Midnight in Paris",
+      "year": 2011,
+      "first_stage_rank": 92,
+      "score": -77.2955870628357,
+      "best_passage": null
+    },
+    {
+      "rank": 93,
+      "movie_id": 535581,
+      "title": "The Dead Don't Die",
+      "year": 2019,
+      "first_stage_rank": 93,
+      "score": -78.2955870628357,
+      "best_passage": null
+    },
+    {
+      "rank": 94,
+      "movie_id": 565310,
+      "title": "The Farewell",
+      "year": 2019,
+      "first_stage_rank": 94,
+      "score": -79.2955870628357,
+      "best_passage": null
+    },
+    {
+      "rank": 95,
+      "movie_id": 9982,
+      "title": "Chicken Little",
+      "year": 2005,
+      "first_stage_rank": 95,
+      "score": -80.2955870628357,
+      "best_passage": null
+    },
+    {
+      "rank": 96,
+      "movie_id": 504827,
+      "title": "The Bob's Burgers Movie",
+      "year": 2022,
+      "first_stage_rank": 96,
+      "score": -81.2955870628357,
+      "best_passage": null
+    },
+    {
+      "rank": 97,
+      "movie_id": 384018,
+      "title": "Fast & Furious Presents: Hobbs & Shaw",
+      "year": 2019,
+      "first_stage_rank": 97,
+      "score": -82.2955870628357,
+      "best_passage": null
+    },
+    {
+      "rank": 98,
+      "movie_id": 7518,
+      "title": "Over the Hedge",
+      "year": 2006,
+      "first_stage_rank": 98,
+      "score": -83.2955870628357,
+      "best_passage": null
+    },
+    {
+      "rank": 99,
+      "movie_id": 5680,
+      "title": "Elvira: Mistress of the Dark",
+      "year": 1988,
+      "first_stage_rank": 99,
+      "score": -84.2955870628357,
+      "best_passage": null
+    },
+    {
+      "rank": 100,
+      "movie_id": 7553,
+      "title": "Waiting...",
+      "year": 2005,
+      "first_stage_rank": 100,
+      "score": -85.2955870628357,
+      "best_passage": null
+    }
+  ]
+}
