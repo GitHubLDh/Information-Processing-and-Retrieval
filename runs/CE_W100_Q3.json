@@ -1,0 +1,917 @@
+{
+  "system": "cross_encoder_rerank",
+  "run_id": "CE_W100",
+  "qid": "Q3",
+  "need": "In this science fiction film, astronauts are stranded far from Earth and struggle to survive or return home.",
+  "source": "story",
+  "model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+  "rerank_depth": 100,
+  "passage_words": 150,
+  "passage_overlap": 30,
+  "first_stage": "runs\\w_minmax.run",
+  "first_stage_ms": null,
+  "rerank_ms": 12447.607,
+  "pairs_scored": 632,
+  "results": [
+    {
+      "rank": 1,
+      "movie_id": 30863,
+      "title": "Mutant Aliens",
+      "year": 2002,
+      "first_stage_rank": 2,
+      "score": 1.7586815357208252,
+      "best_passage": "After leaving his 5-years old daughter Josie, astronaut of the USA government Earl Jensen is stranded in space intentionally by the head of the Department of Space. Years later, he returns to Earth. To gain the people's trust, he tells the story of the time he has spent on a planet inhabited by humanoid aliens with animal body parts. Jensen later tells he has an interest in crossbreeding the aliens to create an army of mutants, in order to exact his revenge on the Department of Space head."
+    },
+    {
+      "rank": 2,
+      "movie_id": 286217,
+      "title": "The Martian",
+      "year": 2015,
+      "first_stage_rank": 1,
+      "score": 1.5580799579620361,
+      "best_passage": "During a manned mission to Mars, Astronaut Mark Watney is presumed dead after a fierce storm and left behind by his crew. But Watney has survived and finds himself stranded and alone on the hostile planet. With only meager supplies, he must draw upon his ingenuity, wit and spirit to subsist and find a way to signal to Earth that he is alive."
+    },
+    {
+      "rank": 3,
+      "movie_id": 869,
+      "title": "Planet of the Apes",
+      "year": 2001,
+      "first_stage_rank": 44,
+      "score": 0.3473423719406128,
+      "best_passage": "After a spectacular crash-landing on an uncharted planet, brash astronaut Leo Davidson finds himself trapped in a savage world where talking apes dominate the human race. Desperate to find a way home, Leo must evade the invincible gorilla army led by Ruthless General Thade."
+    },
+    {
+      "rank": 4,
+      "movie_id": 614911,
+      "title": "The Midnight Sky",
+      "year": 2020,
+      "first_stage_rank": 70,
+      "score": -0.20321020483970642,
+      "best_passage": "A lone scientist in the Arctic races to contact a crew of astronauts returning home to a mysterious global catastrophe."
+    },
+    {
+      "rank": 5,
+      "movie_id": 49047,
+      "title": "Gravity",
+      "year": 2013,
+      "first_stage_rank": 12,
+      "score": -0.6611942052841187,
+      "best_passage": "discovering that it has suffered catastrophic damage and the rest of the crew are dead. Kowalski decides they should use the MMU to reach the International Space Station (ISS), which is in orbit about 1,450 km (900 mi) away. He estimates that they have 90 minutes before the debris field completes an orbit and threatens them again. On their way to the ISS, the two discuss Stone's home life and her daughter, who died young in an accident. As they approach the station, they see that the ISS's crew has evacuated using one of its two Soyuz spacecraft, with the remaining craft exhibiting damage and unable to return to Earth. Kowalski suggests using it to travel to the nearby Chinese Tiangong space station, [ N 1 ] 100 km (60 mi) away, to board its similar Shenzhou spacecraft and return to Earth. They try to grab onto the ISS, but"
+    },
+    {
+      "rank": 6,
+      "movie_id": 916728,
+      "title": "Slingshot",
+      "year": 2024,
+      "first_stage_rank": 9,
+      "score": -1.0572712421417236,
+      "best_passage": "Aboard Odyssey 1 , a spacecraft on a long-term mission to Titan , Saturn's largest moon, a three-person crew is tasked with extracting and transporting vital resources such as methane back to Earth. To endure the multi-year journey, the astronaut John (portrayed by Casey Affleck ), Captain Franks (portrayed by Laurence Fishburne ) and aeronautics expert Nash (portrayed by Tomer Kapon ) undergo repeated cycles of hibernation , waking every 90 days for system checks, maintenance, and brief communication with Earth before returning to stasis. During one of these cycles, a critical malfunction is detected, triggering Nash's growing paranoia . Convinced the ship is compromised, he insists they must abort the mission, but Captain Franks refuses to change course. As tensions escalate, Nash's behavior grows increasingly erratic, and John begins to doubt the true condition of the ship and their chances of survival. The crew's trust begins to fracture as"
+    },
+    {
+      "rank": 7,
+      "movie_id": 6795,
+      "title": "Zathura: A Space Adventure",
+      "year": 2005,
+      "first_stage_rank": 4,
+      "score": -1.0690983533859253,
+      "best_passage": "in cryonic sleep. The brothers learn that they must finish playing the game to return to Earth and restore normalcy. Walter and Danny confront the dangers presented by the game, including a faulty robot , passing too close to a star , and an attack by a race of reptilian aliens known as Zorgons. In one of Danny's turns, an astronaut appears and instructs them to eliminate the house's heat sources, since the Zorgons are attracted to heat. The astronaut distracts the Zorgons' ship by setting the couch on fire and ejecting it from the house. Walter demands that the astronaut leave, but Danny lets him stay. Growing increasingly agitated, Walter accuses Danny of cheating by moving his piece when Walter was distracted. Walter wrenches Danny's piece backwards and tries to take his turn. The game reacts as if he was cheating and ejects him from the house, forcing the"
+    },
+    {
+      "rank": 8,
+      "movie_id": 76757,
+      "title": "Jupiter Ascending",
+      "year": 2015,
+      "first_stage_rank": 36,
+      "score": -1.3696327209472656,
+      "best_passage": "Caine into the void of space and attempts to seduce Jupiter, declaring his intention to dismantle the youth serum trade, of which Earth is the next intended source. Caine survives being spaced and returns with Stinger to save Jupiter at the altar before she is married. Jupiter asks to return home but learns that her family has been taken hostage by Balem. At his refinery inside the Great Red Spot , Balem demands Earth in exchange for Jupiter's family. Realizing that Balem cannot \"harvest\" Earth without her permission, Jupiter refuses. Caine infiltrates the refinery and damages its gravity hull, causing the refinery to begin collapsing. While the occupants evacuate the refinery, Tsing's ship moves in and rescues Jupiter's family. Jupiter survives the collapsing structures, only to land at the feet of Balem, who tries to kill her; she fights him off before Balem falls to his death. Caine saves her"
+    },
+    {
+      "rank": 9,
+      "movie_id": 365942,
+      "title": "The Space Between Us",
+      "year": 2017,
+      "first_stage_rank": 7,
+      "score": -1.542024850845337,
+      "best_passage": "tests to determine his fitness for life on Earth. He escapes before seeing the tests showing he cannot survive on Earth, and finds Tulsa, convincing her to help him find his father. Nathaniel and Kendra pursue him and try to convince Gardner to return to NASA. He runs away after learning the location of the man who married his parents, Neka. Nathaniel and Kendra learn that Gardner's body contains dangerously high levels of troponin , indicative of an enlarged heart , which cannot withstand the atmospheric pressure of Earth; he must return to Mars immediately if he is to survive. Gardner confesses his true origins to Tulsa, who does not believe him. They find Neka, who lets Tulsa use his computer to locate the beach house from Gardner's video. During their travels Gardner collapses and is taken to a hospital. When X-rays show carbon tubes in his bones, Tulsa finally"
+    },
+    {
+      "rank": 10,
+      "movie_id": 167948,
+      "title": "Space Milkshake",
+      "year": 2012,
+      "first_stage_rank": 91,
+      "score": -1.743198275566101,
+      "best_passage": "Four low-ranking astronauts are stuck together on an orbital Sanitation Station after they bring a mysterious device aboard their ship and all life on Earth disappears. Little do they know they are about to come under attack by a mutating rubber duck named Gary, who wants to open a portal to his evil dimension and take over the Universe."
+    },
+    {
+      "rank": 11,
+      "movie_id": 11954,
+      "title": "Lifeforce",
+      "year": 1985,
+      "first_stage_rank": 30,
+      "score": -1.8189829587936401,
+      "best_passage": "The crew of the joint British and American Space Shuttle Churchill , under the command of Colonel Tom Carlsen, finds a 150-mile-long (240 km) spaceship hidden in the coma of Halley's Comet . Inside, the crew discovers hundreds of desiccated bat-like creatures and three naked humanoid bodies (two male and one female) in suspended animation within glass containers. The crew recovers a bat-alien and the three bodies and begins the return trip to Earth. During the return journey, mission control loses contact with Churchill . A rescue mission discovers that Churchill has been gutted by fire. The crew is dead and the escape pod is missing, yet the three containers bearing the bodies remain intact. The bodies are taken to the European Space Research Centre in London. Prior to a postmortem , the female alien awakens and drains the life force from a guard. She escapes the facility and drains"
+    },
+    {
+      "rank": 12,
+      "movie_id": 419704,
+      "title": "Ad Astra",
+      "year": 2019,
+      "first_stage_rank": 13,
+      "score": -1.9851676225662231,
+      "best_passage": "that he never really cared about his family and does not consider Earth his home. Yet despite his efforts, the Lima Project found no other intelligent life in the entire knowable universe . Roy copies data gathered about numerous planets by the Lima Project team and persuades Clifford to accompany him back to Earth. He arms the bomb and they climb out on the station's outer hull to return to the Cepheus . Clifford suddenly launches them into space using his spacesuit's thrusters. The old man pleads for Roy to untether and leave him; Roy reluctantly does so and watches his father drift away into space. He propels himself back to the Cepheus using his own spacesuit. Roy sends a message back to SpaceCom to ensure that if his return journey should fail, SpaceCom would make every effort to retrieve the data he has recovered from the Lima Project. Roy"
+    },
+    {
+      "rank": 13,
+      "movie_id": 37178,
+      "title": "Virtuality",
+      "year": 2009,
+      "first_stage_rank": 26,
+      "score": -1.988572597503662,
+      "best_passage": "a \"go or no-go\" situation, in that they are fast approaching their last chance to change course back towards Earth. However, their home planet is quickly becoming uninhabitable, with dry land becoming increasingly rare. Scientists estimate that the planet will become completely inhospitable within the next hundred years. The Phaeton 's priority mission has been changed to that of searching out and discovering a new planet for humans to inhabit. Unfortunately, as the crew fast approaches their point of no return beyond the planet Neptune , several problems arise. Dr. Adin Meyer, the crew's only physician, becomes aware that he is in the early stages of Parkinson's disease . Via use of the Phaeton's virtual reality programs, Commander Frank Pike has begun a secret sexual relationship with botanist Rika Goddard, whose husband, psychologist Dr. Roger Fallon, is also a part of the crew, the mission psychologist and producer of Edge"
+    },
+    {
+      "rank": 14,
+      "movie_id": 17431,
+      "title": "Moon",
+      "year": 2009,
+      "first_stage_rank": 22,
+      "score": -2.421605110168457,
+      "best_passage": "clones of the original Sam Bell to avoid the cost of training and transporting new astronauts, as well as deliberately jamming the live feed to prevent the clones from contacting Earth; clones, who believe they are entering hibernation at the end of their contract before their final return to Earth, are actually incinerated . The older Sam drives past the interference radius in another rover and tries to call Tess on Earth. He instead makes contact with Eve, now 15 years old, who says that Tess died years before. He hangs up when Eve tells her father on Earth that someone is calling regarding Tess. Returning, the older Sam's physical deterioration worsens. The two Sams realize that the incoming rescue team will kill them both if they are found together. The newer Sam convinces GERTY to wake another clone, planning to leave the awakened clone in the crashed rover and"
+    },
+    {
+      "rank": 15,
+      "movie_id": 95,
+      "title": "Armageddon",
+      "year": 1998,
+      "first_stage_rank": 5,
+      "score": -2.4402034282684326,
+      "best_passage": "and Grace says she is proud to be his daughter. After overcoming a malfunction, Freedom takes off and just before Zero Barrier, Harry manages to detonate the bomb and saves the planet, sacrificing his life in the process. The astronauts land on Earth safely. A.J. and Grace are reunited, and Chick reconciles with his ex-wife and estranged son. During the credits, A.J. and Grace are married, with the portraits of Harry, Oscar, Max and Freddie present in memoriam ."
+    },
+    {
+      "rank": 16,
+      "movie_id": 21605,
+      "title": "Thunderpants",
+      "year": 2002,
+      "first_stage_rank": 53,
+      "score": -2.470994234085083,
+      "best_passage": "he is nearly killed, then saved by US intelligence agents. Eventually, Patrick learns that Alan went to the US to help retrieve a group of astronauts who are trapped in outer space , and Patrick finds that his condition may be of use to the spacemen in peril."
+    },
+    {
+      "rank": 17,
+      "movie_id": 1685,
+      "title": "Beneath the Planet of the Apes",
+      "year": 1970,
+      "first_stage_rank": 63,
+      "score": -2.496788263320923,
+      "best_passage": "Time-displaced astronaut Taylor and the mute Nova [ a ] travel through the desert of the Forbidden Zone in search of a new life away from Ape City. Without warning, fire shoots up from the ground and chasms open. Confused by this, Taylor investigates a cliff wall and disappears through it. Unable to reach him, Nova is left alone. After being sent to search for Taylor and his crew, a second spaceship crash-lands on the Forbidden Zone. Brent , the only survivor, notes he is in the year 3955, but assumes he has travelled to another planet. After burying his fellow astronaut Skipper, he encounters Nova and notices she is wearing Taylor's dog tags . Hoping Taylor is still alive, he rides with her to Ape City and is shocked to discover the simian civilization. The gorilla General Ursus leads a rally for the apes to conquer the Forbidden Zone"
+    },
+    {
+      "rank": 18,
+      "movie_id": 871,
+      "title": "Planet of the Apes",
+      "year": 1968,
+      "first_stage_rank": 11,
+      "score": -2.607938766479492,
+      "best_passage": "Astronauts Taylor, Landon, and Dodge awaken from deep hibernation after their spacecraft crashes into a lake on an unknown planet following a near-light-speed space voyage. Before they abandon their sinking vessel, Taylor, the mission commander, reads the year on the ship's chronometer as 3978 – approximately two millennia after their departure in 1972. The three astronauts have been in hibernation pods and have aged slightly less than one year. A fourth astronaut, Stewart, is found to be dead, having aged rapidly after her hibernation pod was compromised. The men travel through a desolate wasteland before coming across an oasis inhabited by primitive, mute humans. Soon after, armed gorillas raid a cornfield where the humans are gathering food. Taylor is shot in the throat, Dodge is killed, and Landon is captured in the chaos. Taylor is taken to Ape City where his life is saved by two chimpanzees, animal psychologist Zira"
+    },
+    {
+      "rank": 19,
+      "movie_id": 347030,
+      "title": "Native",
+      "year": 2018,
+      "first_stage_rank": 45,
+      "score": -2.6883137226104736,
+      "best_passage": "astronaut's sole means of communication with their home planet is contact with their twin. Authorities add that there is a live virus aboard ship as well. Cane is already fascinated by the music, to an extent Eva already finds disturbing. After Awan becomes pregnant, only to die along with the fetuses she was carrying, Cane starts displaying behavior much like conventional human beings—for instance, he starts trying to get to know Eva better personally, and he uses garbage and broken glass to make a pendant for himself and a drawing for Eva. Eventually, he becomes distraught enough to attempt suicide by hanging, though Eva saves his life. He also tries to initiate physical contact with Eva, despite her objections. As the ship approaches Earth, Eva receives instructions from Mission Control, via Seth, to land in a body of water near a city, and to release a live virus to render"
+    },
+    {
+      "rank": 20,
+      "movie_id": 667538,
+      "title": "Transformers: Rise of the Beasts",
+      "year": 2023,
+      "first_stage_rank": 48,
+      "score": -3.0160210132598877,
+      "best_passage": "arrives to repel them. Airazor reveals that the Maximals have been hiding on Earth, and Scourge only has half of the Transwarp Key, which was split in two to keep it safe. Prime insists that the key be reassembled so the Autobots can use it to return home, while Noah secretly plots to destroy the key to keep Earth safe. Elena deduces that the other half of the key is in a hidden temple in Peru . The cargo plane Autobot Stratosphere takes them to Peru, where they meet with Wheeljack , who leads them to the temple. However, the other half of the key is revealed to be no longer there. The Terrorcons attack again, and Scourge corrupts Airazor with Dark Energon. Subsequently, the Autobots meet Primal and the Maximals, who entrusted the second half of the key to a human tribe they have worked with for millennia. Scourge's"
+    },
+    {
+      "rank": 21,
+      "movie_id": 601796,
+      "title": "Alienoid",
+      "year": 2022,
+      "first_stage_rank": 46,
+      "score": -3.330540657043457,
+      "best_passage": "alien's consciousness can be awakened under certain circumstances, such as breathing in haava (the atmosphere of their native planet) or being cut by Guard's knife-shaped power source. Aliens can only survive in Earth's atmosphere for five minutes, after which they must either return to their original host, or move to a new host (in which case they again lose consciousness). It is hinted that the host can become aware of the prisoner even without an external mechanism, as happened in the prologue. Shortly after the transport ship deposits its prisoners and departs, a prisoner-aligned alien ship arrives on Earth. Its pilot plans to awaken the Controller using Guard's power source, then release the concentrated haava on board the ship to transform Earth's atmosphere — this would simultaneously awaken all of Earth's alien prisoners and poison all of humanity. The pilot succeeds in awakening the Controller and releasing one sphere of"
+    },
+    {
+      "rank": 22,
+      "movie_id": 348,
+      "title": "Alien",
+      "year": 1979,
+      "first_stage_rank": 73,
+      "score": -3.341093063354492,
+      "best_passage": "During its return to the earth, commercial spaceship Nostromo intercepts a distress signal from a distant planet. When a three-member team of the crew discovers a chamber containing thousands of eggs on the planet, a creature inside one of the eggs attacks an explorer. The entire crew is unaware of the impending nightmare set to descend upon them when the alien parasite planted inside its unfortunate host is birthed."
+    },
+    {
+      "rank": 23,
+      "movie_id": 17654,
+      "title": "District 9",
+      "year": 2009,
+      "first_stage_rank": 69,
+      "score": -3.404860019683838,
+      "best_passage": "module dropship concealed underneath his shack. Christopher explains that the confiscated fuel is needed to reactivate the dropship, which can then dock with the mothership. This would allow Christopher to rescue his species and return home, and cure Wikus with the equipment onboard. Encouraged by a phone call from his wife, Tania, Wikus steals powerful alien weapons from Obasanjo, a Nigerian crime lord who believes that eating Wikus' alien arm will grant him alien abilities. Wikus and Christopher attack the MNU and retrieve the fuel from the underground lab, where Christopher is horrified by the vivisections and other brutal medical experiments the MNU has performed on his species. Returning to the shack, Christopher decides that he must leave Earth immediately and return with help, therefore he must postpone curing Wikus's condition for up to three years. Unsatisfied with that answer, Wikus knocks Christopher unconscious and attempts to fly the module"
+    },
+    {
+      "rank": 24,
+      "movie_id": 535167,
+      "title": "The Wandering Earth",
+      "year": 2019,
+      "first_stage_rank": 25,
+      "score": -3.4774718284606934,
+      "best_passage": "In the year 2058, an anomalously expanding red giant Sun threatens to engulf the Earth within 100 years. Under a world government, humanity has constructed 10,000 enormous fusion-powered \"Earth Engines\" to thrust Earth out of the Solar System and move it into a new orbit around Alpha Centauri . Before his mission aboard the Navigation Platform International Space Station, Chinese astronaut Liu Peiqiang leaves his son Qi in the care of his father-in-law Han Zi'ang. Half of humanity, mostly chosen by lottery, moves underground; the others die from the cold and cataclysms resulting from the halt of the Earth's rotation as the planet is thrust out of its orbit around the Sun. Seventeen years later, Peiqiang is about to return to Earth after the Chinese New Year . Qi, now an adult, obtains fake IDs and stolen thermal suits from criminal gangs and uses his grandfather's clearance pass to bring"
+    },
+    {
+      "rank": 25,
+      "movie_id": 636706,
+      "title": "Spaceman",
+      "year": 2024,
+      "first_stage_rank": 21,
+      "score": -3.5586044788360596,
+      "best_passage": "Six months into a solo mission, a lonely astronaut confronts the cracks in his marriage with help from a mysterious creature he discovers on his ship."
+    },
+    {
+      "rank": 26,
+      "movie_id": 1272,
+      "title": "Sunshine",
+      "year": 2007,
+      "first_stage_rank": 14,
+      "score": -3.579228162765503,
+      "best_passage": "Fifty years into the future, the sun is dying, and Earth is threatened by arctic temperatures. A team of astronauts is sent to revive the Sun — but the mission fails. Seven years later, a new team is sent to finish the mission as mankind’s last hope."
+    },
+    {
+      "rank": 27,
+      "movie_id": 679,
+      "title": "Aliens",
+      "year": 1986,
+      "first_stage_rank": 60,
+      "score": -3.586974859237671,
+      "best_passage": "Ripley, the sole survivor of the Nostromo's deadly encounter with the monstrous Alien, returns to Earth after drifting through space in hypersleep for 57 years. Although her story is initially met with skepticism, she agrees to accompany a team of Colonial Marines back to LV-426."
+    },
+    {
+      "rank": 28,
+      "movie_id": 406759,
+      "title": "Moonfall",
+      "year": 2022,
+      "first_stage_rank": 29,
+      "score": -3.5943703651428223,
+      "best_passage": "In 2011, astronauts Brian Harper, Jocinda \"Jo\" Fowler, and Alan Marcus are on a Space Shuttle mission to repair a satellite. A mysterious swarm of alien technology attacks the orbiter, killing Alan and knocking Jo unconscious before tunneling into the surface of the Moon . Brian, the only witness to the swarm, returns the crippled shuttle to Earth, but his story is dismissed, and he is fired from NASA . Ten years later, conspiracy theorist K.C. Houseman, who believes that the Moon is an artificial megastructure , surreptitiously gains access to a research telescope. He discovers that the Moon's orbit is veering closer to Earth. He tries to share his findings with Brian. NASA also discovers the anomaly. K.C. anonymously announces his observation on social media, which leads to a global panic. Jo, now NASA's deputy director, launches a spacecraft on an SLS Block 1B+ rocket to investigate the abnormality."
+    },
+    {
+      "rank": 29,
+      "movie_id": 601,
+      "title": "E.T. the Extra-Terrestrial",
+      "year": 1982,
+      "first_stage_rank": 59,
+      "score": -3.6708765029907227,
+      "best_passage": "An alien is left behind on Earth and saved by the 10-year-old Elliott who decides to keep him hidden in his home. While a task force hunts for the extra-terrestrial, Elliott, his brother, and his little sister Gertie form an emotional bond with their new friend, and try to help him find his way home."
+    },
+    {
+      "rank": 30,
+      "movie_id": 687163,
+      "title": "Project Hail Mary",
+      "year": 2026,
+      "first_stage_rank": 24,
+      "score": -3.760211229324341,
+      "best_passage": "learning that Grace cannot return home, Rocky offers to share some of his astrophage fuel with the Hail Mary . Grace remembers that an astrophage explosion killed the original crew's science officers, and that Stratt recruited him when no replacements could be trained in time. While collecting the astrophage predator from Adrian's atmosphere, a fuel leak causes the Hail Mary to spin uncontrollably , knocking Grace unconscious. Rocky escapes his sphere to save him but is badly injured. While Rocky recovers, Grace studies the captured predator, naming it \"taumoeba\" [ b ] and selectively breeding it to survive in the nitrogen -rich atmosphere of Venus. After Rocky recovers, the pair celebrate their success. Grace then remembers that he initially refused to join the mission, but Stratt had him drugged and put aboard the ship , believing he was the only person capable of completing it. Grace and Rocky part ways"
+    },
+    {
+      "rank": 31,
+      "movie_id": 8413,
+      "title": "Event Horizon",
+      "year": 1997,
+      "first_stage_rank": 17,
+      "score": -3.8388516902923584,
+      "best_passage": "In 2047, a group of astronauts are sent to investigate and salvage the starship Event Horizon which disappeared mysteriously seven years before on its maiden voyage. However, it soon becomes evident that something sinister resides in its corridors."
+    },
+    {
+      "rank": 32,
+      "movie_id": 36685,
+      "title": "The Rocky Horror Picture Show",
+      "year": 1975,
+      "first_stage_rank": 40,
+      "score": -3.871232748031616,
+      "best_passage": "Untamed Thing\"). Riff Raff and Magenta interrupt and announce that due to Frank's extravagance, they are declaring mutiny and returning to their home planet of Transsexual, Transylvania. Frank makes a desperate final plea (\"I'm Going Home\"), but is ignored as Riff Raff kills both him and Columbia with a laser. An enraged Rocky climbs the tower with Frank's body as Riff Raff shoots him several times with the laser, but it does not work on him. When they climb too high, the tower collapses and Rocky plunges to his death in the pool. The castle lifts off into space, and Brad, Janet and Dr. Scott are left crawling in the smog and dirt, confused and disorientated, as the criminologist concludes that the human race is equivalent to insects crawling on the planet's surface: \"lost in time, and lost in space ... and meaning\" (\"Super Heroes\")."
+    },
+    {
+      "rank": 33,
+      "movie_id": 157336,
+      "title": "Interstellar",
+      "year": 2014,
+      "first_stage_rank": 10,
+      "score": -4.060875415802002,
+      "best_passage": "planets located near a black hole named Gargantua. Volunteers of the Lazarus expedition had previously traveled through the wormhole to evaluate the planets, with three—Miller, Mann, and Edmunds—reporting back desirable results. Cooper is enlisted to pilot the Endurance spacecraft through the wormhole as part of a mission to colonize a habitable planet with 5,000 frozen embryos and ensure humanity's survival. Meanwhile, Professor Brand would continue his work on solving a gravity equation whose solution would enable construction of a spacecraft for an exodus from Earth. Cooper accepts against Murph's wishes and promises to return. When she refuses to see him off, he leaves her his wristwatch to compare their relative time when he returns. The crew, consisting of Cooper, robots TARS and CASE, and scientists Amelia Brand (Professor Brand's daughter), Romilly, and Doyle, traverses the wormhole after a two-year voyage to Saturn. Cooper, Doyle, and Brand use a lander to"
+    },
+    {
+      "rank": 34,
+      "movie_id": 152,
+      "title": "Star Trek: The Motion Picture",
+      "year": 1979,
+      "first_stage_rank": 76,
+      "score": -4.186662197113037,
+      "best_passage": "Enterprise crew realizes humans are the Creator. Decker offers himself to V'Ger; he merges with the Ilia probe and V'Ger, creating a new life form that disappears into space. With Earth saved, Kirk directs Enterprise to space for future missions."
+    },
+    {
+      "rank": 35,
+      "movie_id": 11802,
+      "title": "Space Chimps",
+      "year": 2008,
+      "first_stage_rank": 92,
+      "score": -4.211661338806152,
+      "best_passage": "In outer space, an uncrewed, intelligent life -searching NASA space probe , Infinity , is dragged into an intergalactic wormhole and crash-lands on the other side of the galaxy. It lands on an Earth-like alien planet named Malgor, populated by colorful fishmen -like beings. Zartog, a tyrannical inhabitant, accidentally discovers how to take manual control of the onboard machinery and uses it to enslave the population. Faced with the possible extinction of Infinity and their budget, the scientists hire multiple chimpanzees as astronauts to regain contact with the probe and retrieve it: technical genius Comet, lieutenant Luna and commander Titan. The Senator adds Ham III, grandson of Ham, the first chimpanzee in space to the team, who works as a cannonball at a circus in company of Houston, a friend of Ham III's grandfather. Ham III is uninterested in the mission, but despite his best attempts to escape, he is"
+    },
+    {
+      "rank": 36,
+      "movie_id": 395992,
+      "title": "Life",
+      "year": 2017,
+      "first_stage_rank": 23,
+      "score": -4.434942245483398,
+      "best_passage": "station through its maneuvering thrusters. The crew fire the thrusters to blast it away, but the loss of fuel sends the station into a decaying orbit , where it will burn up when it reenters Earth's atmosphere. Systems tech Sho Murakami suggests using the remaining fuel to get back into a stable orbit, even though it will allow Calvin to re-enter. The crew agree as Hugh says Calvin could potentially survive re-entry. The crew plan to seal themselves in one side of the station and quarantine Calvin in the other before venting the atmosphere to kill Calvin. Unknown to Hugh, who is a paraplegic , Calvin attaches itself to his leg and uses him to slip out of the quarantined area. The crew discovers Calvin feeding from Hugh after he collapses; as Hugh dies from blood loss, Sho seals himself inside a sleeping pod, while Calvin tries to break inside."
+    },
+    {
+      "rank": 37,
+      "movie_id": 19898,
+      "title": "Pandorum",
+      "year": 2009,
+      "first_stage_rank": 49,
+      "score": -4.439309120178223,
+      "best_passage": "Two crew members wake up on an abandoned spacecraft with no idea who they are, how long they've been asleep, or what their mission is. The two soon discover they're actually not alone – and the reality of their situation is more horrifying than they could have imagined."
+    },
+    {
+      "rank": 38,
+      "movie_id": 617126,
+      "title": "The Fantastic 4: First Steps",
+      "year": 2025,
+      "first_stage_rank": 81,
+      "score": -4.479654312133789,
+      "best_passage": "On Earth-828 in 1964, the world celebrates the fourth anniversary of astronauts Reed Richards , Sue Storm , Ben Grimm , and Johnny Storm becoming the superhero team known as the Fantastic Four after they gained superhuman abilities from exposure to cosmic rays during a space mission. Since then, the team have become celebrities and fought supervillains, while Reed's inventions have progressed technology and Sue's diplomacy via the Future Foundation has led to demilitarization and peace for much of the world. When Reed and Sue reveal that they are expecting a child, the world prepares for the new arrival and questions whether the child will also have superpowers. Months later, the Silver Surfer comes to Earth and declares that it has been marked for destruction by Galactus , a planet-devouring cosmic being. Reed studies the disappearance of other planets and verifies this claim, and the team decides to return to"
+    },
+    {
+      "rank": 39,
+      "movie_id": 49849,
+      "title": "Cowboys & Aliens",
+      "year": 2011,
+      "first_stage_rank": 78,
+      "score": -4.516543865203857,
+      "best_passage": "the fire. Ella reveals herself to be from another alien race, who had traveled to Earth for revenge after the invaders destroyed her home world. The aliens – who are nothing but lowly space pirates out to mine Earth's gold and abduct people to conduct experiments on them – have superior weaponry and are far stronger and more durable than humans; only Jake's wrist weapon or a well-aimed round from a rifle can kill them with a single shot. Ella tells them that the previous attackers were just scouts. She also claims Jake holds the secret to the aliens' whereabouts and argues that they must defeat the aliens before the invaders exterminate all life on Earth. After taking the medicine offered by the Apaches' medicine man , Jake's memory returns. He recalls watching Alice get vivisected and euthanized; he escaped by stealing the bracelet encasing his wrist. He also remembers"
+    },
+    {
+      "rank": 40,
+      "movie_id": 36797,
+      "title": "RocketMan",
+      "year": 1997,
+      "first_stage_rank": 82,
+      "score": -4.6536149978637695,
+      "best_passage": "system, reboot it, and power everything back up in less than two minutes, or the ship will crash. With less than 20 seconds, he has to complete the circuit. He frantically searches for something and finally shoves the commemorative coin into the slot, allowing the lander to regain power. The crew safely returns to the Aries , which is orbiting Mars. Fred asks Julie to dance with him in zero gravity . He wears a silver tuxedo, and she wears a gold dress made from space blankets that he cut up during his accident with the sleep pod. As Fred gets ready for hypersleep one last time, Ulysses once again takes Fred's hypersleep chamber and Fred yells in anguish as the Aries begins its eight month journey back to Earth. In a post-credits scene , the crew's flag pole on Mars is shown missing its flag. It is revealed that"
+    },
+    {
+      "rank": 41,
+      "movie_id": 1022787,
+      "title": "Elio",
+      "year": 2025,
+      "first_stage_rank": 38,
+      "score": -4.708386421203613,
+      "best_passage": "realizing Elio is a regular kid, returns him to Earth. Meanwhile, Glordon accidentally activates the shuttle, heading toward Earth. Back home, Elio is devastated but soon spots his aunt on the beach looking for him with Other Elio, whom she had already suspected was not her real nephew. After reconciling, they head to the military base, where Glordon's shuttle has been captured. Other Elio sacrifices himself to distract the military, while Elio and Olga sneak into the base to rescue Glordon, who is now suffering from hypothermia after his disc broke upon landing. They pilot the shuttle back to the Communiverse, calling Bryce, Melmac, and worldwide ham radio enthusiasts for help traveling through a debris field. Reaching the Communiverse, they return Glordon to Grigon, who rips his warsuit open to swaddle him, saving his life, and apologizes to his son and the ambassadors. Elio is welcomed back into the Communiverse,"
+    },
+    {
+      "rank": 42,
+      "movie_id": 168,
+      "title": "Star Trek IV: The Voyage Home",
+      "year": 1986,
+      "first_stage_rank": 90,
+      "score": -4.713443756103516,
+      "best_passage": "In 2286, an enormous cylindrical probe moves through space, sending out an indecipherable signal and disabling the power of every ship it passes. As it takes up orbit around Earth, its signal disables the global power grid and generates planetary storms, creating catastrophic, sun-blocking cloud cover. Starfleet Command sends out a planetary distress call and warns all space-faring vessels not to approach Earth. On the planet Vulcan , the former officers of the late USS Enterprise are living in exile. Accompanied by the Vulcan Spock , still recovering from his resurrection, [ a ] the crew take their captured Klingon Bird of Prey and return to Earth to face trial for their actions. Receiving Starfleet's warning, Spock determines that the probe's signal matches the song of extinct humpback whales and that the object will continue to wreak havoc until its call is answered. The crew uses their ship to travel"
+    },
+    {
+      "rank": 43,
+      "movie_id": 384521,
+      "title": "The Cloverfield Paradox",
+      "year": 2018,
+      "first_stage_rank": 56,
+      "score": -4.737903594970703,
+      "best_passage": "a parallel universe where Jensen has replaced Tam as the station's engineer. The crew believe that they can return to their own universe if they reactivate the Shepard. Tam gets trapped in a chamber that floods with water and then breaches, freezing her to death. Hamilton decides to return to the parallel universe with Jensen in order to prevent her children's death. As they prepare, a magnetic field destabilizes the Shepard and causes an explosion that kills Mundy. When the whole station begins to tear apart, Kiel sacrifices himself to reactivate the Shepard, leaving Hamilton in charge. Hamilton prepares to leave with Jensen, but she knocks her out and wounds Schmidt with Volkov's gun. Jensen also kills Acosta and insists that the station must stay in her universe to keep the accelerator there. Hamilton regains consciousness and uses the gun to shoot out a window that ejects Jensen into space."
+    },
+    {
+      "rank": 44,
+      "movie_id": 700391,
+      "title": "65",
+      "year": 2023,
+      "first_stage_rank": 15,
+      "score": -4.797028064727783,
+      "best_passage": "Sixty-five million years ago on the planet Somaris, space pilot Mills is convinced by his wife to take a two-year space expedition to earn money to treat their ill daughter, Nevine. His spaceship, the Zoic , is damaged in an asteroid storm and crash lands on an alien planet, Earth . Mills discovers that his passengers have been killed while in suspended animation . He contemplates suicide until he finds a lone survivor, a young girl named Koa. He sends a distress signal and decides to take care of her. They have difficulty communicating due to language differences and a faulty translator. Mills discovers a functioning escape shuttle from the Zoic has landed on top of a mountain 15 kilometers away. To encourage Koa to follow him, he lies and tells her that her family is on the mountain. They quickly realize that Earth is inhabited by dangerous, aggressive alien"
+    },
+    {
+      "rank": 45,
+      "movie_id": 435,
+      "title": "The Day After Tomorrow",
+      "year": 2004,
+      "first_stage_rank": 85,
+      "score": -4.826688766479492,
+      "best_passage": "city. After finding penicillin, they encounter a pack of wolves that escaped from the Central Park Zoo . The boys fight off the wolves and return to the library just before the eye of the North American superstorm passes over, flash-freezing Manhattan. Meanwhile, Jack and Jason narrowly escape the storm by taking shelter in an abandoned restaurant. Days later, the superstorms dissipate. Jack and Jason reach the library, finding Sam's group alive. Jack radios US forces, who arrive by helicopter. During the evacuation, other survivor groups emerge. In his first address as president, Becker apologizes for his ignorance and shares the news of the New York survivors and further rescue missions underway. On the International Space Station, astronauts look down in awe at the ice sheets covering much of the Northern Hemisphere and remark that the air has never looked so clear."
+    },
+    {
+      "rank": 46,
+      "movie_id": 339964,
+      "title": "Valerian and the City of a Thousand Planets",
+      "year": 2017,
+      "first_stage_rank": 39,
+      "score": -4.846214294433594,
+      "best_passage": "it, so they can find a new home. Filitt admits his role in the genocide but argues it was necessary to end the war and cover it up to prevent humans from losing credibility and influence in Alpha. Valerian and Laureline argue that the commander is trying to avoid the consequences of his actions. When Filitt becomes belligerent, Valerian knocks him out. Valerian hands over the pearl he took from Igon, and Laureline persuades him to return the converter. While the Pearls prepare their spacecraft for takeoff, Filitt's K-Tron robot soldiers attack them, but Valerian and the surviving government soldiers defeat the robots. The spacecraft departs, and Filitt is arrested. Valerian and Laureline are left adrift aboard an old space ship, where she answers his marriage proposal with a \"maybe\" as they await rescue. Source Although the overall plot does not follow any specific volume of the original Valérian and"
+    },
+    {
+      "rank": 47,
+      "movie_id": 8536,
+      "title": "Superman II",
+      "year": 1980,
+      "first_stage_rank": 37,
+      "score": -4.874091625213623,
+      "best_passage": "Before the destruction of Krypton , [ c ] the criminals General Zod , Ursa and Non are sentenced to banishment into the Phantom Zone . Years later, the Phantom Zone is shattered near Earth by the shockwave of a hydrogen bomb , thrown from Earth by Superman . The three criminals are freed and find themselves with superpowers granted by the yellow light of the Sun. After landing on the Moon and effortlessly killing a team of astronauts exploring there, they continue toward Earth with plans to conquer the planet. The Daily Planet sends journalist Clark Kent—whose secret identity is Superman—and his colleague Lois Lane to Niagara Falls . Lois suspects Clark and Superman are the same person after Clark is absent when Superman saves a child. Lois intentionally jumps into the river, but Clark saves her without exposing himself. That night, Clark trips, and his hand lands in"
+    },
+    {
+      "rank": 48,
+      "movie_id": 10681,
+      "title": "WALL·E",
+      "year": 2008,
+      "first_stage_rank": 54,
+      "score": -4.890089988708496,
+      "best_passage": "to retrieve the plant just as it launches, and he and the plant survive the pod's destruction. EVE catches up to him and they reconcile, dancing in space around the Axiom . EVE brings the plant to McCrea, who watches her recordings of Earth, concluding that they must save it, and EVE is touched by seeing recordings of WALL-E caring for her while she was in standby mode, understanding his feelings for her. AUTO reveals his secret no-return directive A113 , recorded by Shelby Forthright, Buy n Large's CEO, in 2110, which orders them not to return to Earth on account of its toxicity levels, unaware that the planet is actually starting to recover; AUTO had ordered GO-4 to get rid of the plant earlier. When McCrea tries overriding the directive, AUTO mutinies and electrocutes WALL-E, throws him and EVE down a garbage chute, and confines McCrea to his quarters."
+    },
+    {
+      "rank": 49,
+      "movie_id": 8078,
+      "title": "Alien Resurrection",
+      "year": 1997,
+      "first_stage_rank": 58,
+      "score": -4.941396713256836,
+      "best_passage": "to evacuate, including General Perez and Elgyn. Military scientist Dr. Wren reveals that the ship's default command in an emergency is to return to Earth. Realizing this would unleash the Xenomorphs on Earth, Ripley 8, the mercenaries, Wren, a soldier named DiStephano, and surviving Xenomorph host Purvis decide to head for the Betty and use it to destroy the Auriga . Along the way, Ripley 8 discovers a laboratory containing the grotesque results of the previous seven failed attempts to clone Ellen Ripley. One survivor begs Ripley 8 to euthanize her; she hesitantly complies and then incinerates the lab. As the group navigates the damaged ship, they swim through a flooded kitchen, pursued by two Xenomorphs. One is killed, while the other snatches Hillard. As they escape the kitchen, the Xenomorph returns and blinds Christie, who sacrifices himself to kill the creature. Wren betrays the group and shoots Call, revealing"
+    },
+    {
+      "rank": 50,
+      "movie_id": 8077,
+      "title": "Alien³",
+      "year": 1992,
+      "first_stage_rank": 61,
+      "score": -4.94985294342041,
+      "best_passage": "Shortly after escaping the planet LV-426, [ a ] the Colonial Marine spaceship Sulaco is travelling back to Earth with Ellen Ripley , Rebecca \"Newt\" Jorden, Cpl. Hicks , and the damaged android Bishop in cryonic stasis . An alien egg hatches on board, releasing a facehugger that attacks the crew. A fire starts and the ship's computer ejects an escape pod with the crew still in their stasis chambers. The pod crash-lands on Fiorina \"Fury\" 161, a foundry and maximum-security correctional facility inhabited by male inmates with a genetic predisposition for antisocial behavior . The inmates recover the crashed pod and its passengers. The facehugger approaches inmate Thomas Murphy's dog, Spike. Ripley is awakened by Clemens, the prison's chief medical officer, who informs her that she is the sole survivor. The prison warden, Harold Andrews, says that her presence may have disruptive effects. Ripley insists that Clemens perform an"
+    },
+    {
+      "rank": 51,
+      "movie_id": 76418,
+      "title": "Spaceways",
+      "year": 1953,
+      "first_stage_rank": 95,
+      "score": -5.209342002868652,
+      "best_passage": "and Vanessa is killed. After the rocket ship launches into space, Mitchell is surprised to see that Lisa is on board; she had previously convinced Toby to let her go on the flight instead of him. Despite the revelation that the bodies of Crenshaw and Vanessa are not on board, Mitchell and Frank attempt to jettison the spaceship's second stage, resulting in an explosion, causing their spacecraft to go out of control. Mitchell, however, releases the fail-safe, saving them from destruction and allowing the spaceship to return safely to Earth."
+    },
+    {
+      "rank": 52,
+      "movie_id": 274870,
+      "title": "Passengers",
+      "year": 2016,
+      "first_stage_rank": 3,
+      "score": -5.232390403747559,
+      "best_passage": "In the distant future, the Avalon , a sleeper ship transporting 5,000 colonists and 258 crew in hibernation pods , is traveling from Earth to the planet Homestead II, a 120-year journey as part of a wave of space colonization to escape the overpopulated and heavily urbanized Earth. Only 30 years into the voyage, an asteroid collision damages the ship, causing a malfunction that awakens passenger Jim Preston, a mechanical engineer, 90 years ahead of schedule. He is unable to return to hibernation, and cannot contact Earth for help due to an overly long communication delay. He attempts to break into the crew hibernation room, in the hopes they will be able to help. He fails due to the ship's heavy security systems. As the ship's AI systems seem unable to comprehend a hibernation pod malfunction, as it had never happened before, Jim eventually gives up, passing the time in"
+    },
+    {
+      "rank": 53,
+      "movie_id": 188927,
+      "title": "Star Trek Beyond",
+      "year": 2016,
+      "first_stage_rank": 42,
+      "score": -5.314176559448242,
+      "best_passage": "is stranded on Altamid, a planet in the nebula. Upon arrival, a massive swarm of small unknown ships ambush and quickly overwhelm the Enterprise and begin to tear it apart. The swarm's leader, Krall, and his followers board the Enterprise , and capture and kill many crew members, in an attempt to capture the Abronath, a relic recovered during a recent mission. Kirk orders the crew to abandon ship, leaving the disintegrating Enterprise saucer section to crash land on the nearby planet Altamid. On the planet, Krall captures Sulu, Uhura, and other survivors. Kirk and Pavel Chekov , accompanied by Kalara, locate the Enterprise ' s saucer section. Knowing that Kalara knew they would be attacked, Kirk tricks her into revealing herself as Krall's spy. She is killed when Kirk and Chekov escape Krall's soldiers and flip the Enterprise saucer, crushing her. Dr. Leonard McCoy and a wounded Spock search"
+    },
+    {
+      "rank": 54,
+      "movie_id": 842675,
+      "title": "The Wandering Earth II",
+      "year": 2023,
+      "first_stage_rank": 28,
+      "score": -5.3651933670043945,
+      "best_passage": "floods Beijing's data center, drowning Ma Zhao. With the deciphering process taking another 714 hours, a team of 300 old astronauts volunteers to manually detonate the nukes. Peiqiang avoids the nuclear detonation as he pilots a capsule back to the Navigator. Before drowning, Tu uploads a copy of his recorded consciousness into the 550W network. While the UEG initially believes they have failed, Tu's uploaded consciousness reunites with Yaya's digital self and both manage to reboot Beijing's server in time, activating all the Earth Engines. Earth begins its course towards Jupiter . [ a ] In a mid-credit scene , the 550W, now calling itself \"MOSS,\" confronts Tu's digital self, now copied into multiple clones, to reveal its role in all major crises. It also includes future incidents, hinting at it having gained a non-linear perception of time and a role behind three messages from the future previously received before"
+    },
+    {
+      "rank": 55,
+      "movie_id": 70981,
+      "title": "Prometheus",
+      "year": 2012,
+      "first_stage_rank": 27,
+      "score": -5.4257917404174805,
+      "best_passage": "lifeboat to escape. The spacecraft crashes, crushing Vickers. In the lifeboat, Shaw discovers that the alien offspring she removed is still alive and has grown enormously. The Engineer forces open the airlock and attacks her, but Shaw releases the creature, which subdues him by thrusting an ovipositor down his throat. Shaw recovers David's surviving remains and decides to find the Engineers' home world to discover why they sought humanity's destruction. With David's help, she launches another Engineer spacecraft and leaves LV-223. In the abandoned lifeboat, an alien creature bursts from the dead Engineer's chest."
+    },
+    {
+      "rank": 56,
+      "movie_id": 8656,
+      "title": "Deep Impact",
+      "year": 1998,
+      "first_stage_rank": 93,
+      "score": -5.553314208984375,
+      "best_passage": "A seven-mile-wide space rock is hurtling toward Earth, threatening to obliterate the planet. Now, it's up to the president of the United States to save the world. He appoints a tough-as-nails veteran astronaut to lead a joint American-Russian crew into space to destroy the comet before impact. Meanwhile, an enterprising reporter uses her smarts to uncover the scoop of the century."
+    },
+    {
+      "rank": 57,
+      "movie_id": 524047,
+      "title": "Greenland",
+      "year": 2020,
+      "first_stage_rank": 97,
+      "score": -5.6061601638793945,
+      "best_passage": "Base for an evacuation flight, as Clarke is on a direct collision course to Earth and the impact will cause an extinction-level event in two days. John, Allison, and Nathan pack up and drive away. The way to the base is clogged by heavy traffic, so the Garritys reverse their car and go via a different route. After they arrive, Nathan's insulin is accidentally left behind in the car. After they are inside the base, John realizes that it is missing and goes back to retrieve it. Meanwhile, Nathan's medical condition is discovered, disqualifying him for sheltering, and Allison stays with him. John returns and boards a plane , but quickly jumps off upon realizing that Allison and Nathan were left behind. As John exits the base, a panicked mob breaks in, destroying several evacuation planes when gunfire ignites spilled jet fuel. Returning to their car, John finds Allison's note"
+    },
+    {
+      "rank": 58,
+      "movie_id": 105,
+      "title": "Back to the Future",
+      "year": 1985,
+      "first_stage_rank": 80,
+      "score": -5.632052421569824,
+      "best_passage": "Marty recalibrates the DeLorean to return ten minutes before he had left the future. The lightning strikes, sending Marty back to 1985, but the DeLorean breaks down, forcing Marty to run back to the mall. He arrives as Doc is being shot. While Marty grieves at his side, Doc sits up, revealing he had pieced Marty's note back together and is wearing a bulletproof vest. He takes Marty home and departs to 2015 in the DeLorean. Marty wakes the next morning, discovering his father is now a confident and successful science fiction author, his mother is fit and happy, his siblings are successful, and Biff is a servile valet in George's employ. As Marty reunites with Jennifer, Doc suddenly reappears in the DeLorean, insisting they return with him to the future to help their children. [ a ]"
+    },
+    {
+      "rank": 59,
+      "movie_id": 2157,
+      "title": "Lost in Space",
+      "year": 1998,
+      "first_stage_rank": 6,
+      "score": -5.668023109436035,
+      "best_passage": "In 2058, Earth will soon be uninhabitable due to the irreversible effects of pollution and ozone depletion . In an effort to save humanity, the United Global Space Force sends Professor John Robinson, his wife Maureen, daughters Judy and Penny, and young prodigy son Will on the spaceship Jupiter II to complete construction of a hypergate over the planet Alpha Prime, which will allow the population of Earth to be instantly transported and populate the new planet. Penny rebels by breaking curfew, while Will's prize-winning science experiment involving time travel goes largely unnoticed by John. Global Sedition, a mutant terrorist group, assassinates the Jupiter II' s pilot, who is replaced by hotshot fighter pilot Major Don West, to his chagrin. The family's physician Dr. Zachary Smith, a Sedition spy, sabotages the ship's on-board robot before launch, but is betrayed by his cohorts and left unconscious as the ship launches and"
+    },
+    {
+      "rank": 60,
+      "movie_id": 94353,
+      "title": "Alien Visitor",
+      "year": 1997,
+      "first_stage_rank": 57,
+      "score": -5.676947593688965,
+      "best_passage": "In this sci-fi adventure a gorgeous alien woman is sent to Earth by mistake from the planet Epsilon. Landing in the Australian outback she meets a surveyor and they cross the continent together. However, she spends the trip haranguing him for the ecological recklessness and avarice of the human race."
+    },
+    {
+      "rank": 61,
+      "movie_id": 926,
+      "title": "Galaxy Quest",
+      "year": 1999,
+      "first_stage_rank": 19,
+      "score": -5.699835777282715,
+      "best_passage": "challenges Sarris and draws his ship into the magnetic minefield, destroying it. As they return to Earth, Sarris, who narrowly escaped his ship's destruction, ambushes them on the bridge and fatally wounds several crew members. Jason activates the Omega 13, which sends everyone 13 seconds back in time , allowing Jason and Mathesar to thwart Sarris before he attacks. The Protector' s bridge separates from the main vessel to return the humans to Earth, while the main vessel carries the Thermians into interstellar space. The Protector bridge crashes into the Galaxy Quest convention, and the dazed cast emerges to the cheers of their fans. Sarris awakens and levels his gun at the cast, but Jason shoots and destroys him. The crowd assumes it was all a display of special effects and cheers wildly. Jason, with newfound humility, invites his co-stars to share the stage with him and the crew basks"
+    },
+    {
+      "rank": 62,
+      "movie_id": 75612,
+      "title": "Oblivion",
+      "year": 2013,
+      "first_stage_rank": 18,
+      "score": -6.036860466003418,
+      "best_passage": "show interest in a discarded book of ancient poems , hinting at lingering humanity. Jack reprograms the captured drone, but it is destroyed in a surprise attack by other drones, leaving Malcolm badly wounded. Jack and Julia resolve to deliver the bomb; Julia enters a stasis pod. En route, Jack listens to the Odyssey 's flight recorder, which reveals the original Jack Harper and Victoria were astronauts sent to explore Titan before being confronted by the Tet. The pair were captured but not before Jack ejected the remaining crew—including Julia—in stasis pods to protect them. Jack gains access to the Tet by claiming he is delivering Julia, as previously instructed; instead, the stasis pod contains a dying Malcolm. They detonate the bomb , destroying the Tet and themselves. Julia later awakens at the cabin. Three years later, Julia lives there and it is revealed she had a daughter with Jack."
+    },
+    {
+      "rank": 63,
+      "movie_id": 333371,
+      "title": "10 Cloverfield Lane",
+      "year": 2016,
+      "first_stage_rank": 100,
+      "score": -6.224980354309082,
+      "best_passage": "After a catastrophic car crash, a young woman wakes up in a survivalist's underground bunker, where he claims to have saved her from an apocalyptic attack that has left the outside world uninhabitable."
+    },
+    {
+      "rank": 64,
+      "movie_id": 49529,
+      "title": "John Carter",
+      "year": 2012,
+      "first_stage_rank": 77,
+      "score": -6.247141361236572,
+      "best_passage": "and Shang escapes. Carter becomes prince of Helium by marrying Dejah. On their first night, Carter decides to stay on Mars and throws away his medallion. Seizing the opportunity, Shang reappears and gives Carter another challenge by sending him back to Earth. Carter embarks on a long quest to find one of the Therns' medallions on Earth; after several years, he appears to die suddenly and asks for unusual funeral arrangements — consistent with his having found a medallion, since his return to Mars would leave his Earth body in a coma-like state, and makes Burroughs his protector. Back in the present, Burroughs runs back to Carter's tomb and uses clues to open it. Just as he does, a Thern appears and raises a weapon before Carter appears and shoots the Thern dead. He reveals that he had never found another medallion; instead, he devised a scheme to lure a"
+    },
+    {
+      "rank": 65,
+      "movie_id": 297222,
+      "title": "PK",
+      "year": 2014,
+      "first_stage_rank": 74,
+      "score": -6.283483028411865,
+      "best_passage": "A humanoid alien lands in Rajasthan , India, on a research mission but is stranded when a thief steals his spaceship 's remote-control amulet . Meanwhile, in Bruges , Belgium , Indian journalism student Jagat \"Jaggu\" Janani Sahni falls in love with Pakistani student Sarfaraz Yousuf. Her devout father, a follower of fraudulent Hindu godman Tapasvi Maharaj, opposes their interfaith relationship. After Tapasvi predicts Sarfaraz will betray her, Jaggu proposes an immediate registry marriage. At the chapel, however, she receives an unsigned letter calling off the wedding and returns to India heartbroken. Now a television journalist in New Delhi , Jaggu encounters the stranded alien, who distributes pamphlets seeking a \"missing\" God. After witnessing his arrest for attempting to recover money from a temple donation box as compensation for \"broken promises\", she secures his release. The alien explains that he survived by stealing clothes from couples, befriended Rajasthani brass bandmaster"
+    },
+    {
+      "rank": 66,
+      "movie_id": 945961,
+      "title": "Alien: Romulus",
+      "year": 2024,
+      "first_stage_rank": 33,
+      "score": -6.299529075622559,
+      "best_passage": "While scavenging the deep ends of a derelict space station, a group of young space colonizers come face to face with the most terrifying life form in the universe."
+    },
+    {
+      "rank": 67,
+      "movie_id": 718789,
+      "title": "Lightyear",
+      "year": 2022,
+      "first_stage_rank": 8,
+      "score": -6.350369930267334,
+      "best_passage": "from stranding the Star Command crew upon the planet. Having worn out his own fuel, Zurg needs fresh fuel to travel further into the past and complete his mission, so he requests it from his younger self. Realizing this would erase Alisha and Kiko's life together, along with Izzy and the lives of all the other colonists, Buzz refuses. Aided by Zurg's Sox, Buzz and the cadets escape Zurg's ship and set it to self-destruct. On their return to the planet via a crash landing, Zurg attacks and takes the fuel for himself. Buzz ejects to shoot the fuel, causing an explosion that seemingly kills Zurg. With the fuel gone, Buzz finally accepts T'Kani Prime as his home. Burnside arrests the group with the intention of detaining them for their actions, but relents in light of Buzz's bravery against the robot armada. Allowed to revive the Space Ranger Corps, Buzz"
+    },
+    {
+      "rank": 68,
+      "movie_id": 62,
+      "title": "2001: A Space Odyssey",
+      "year": 1968,
+      "first_stage_rank": 20,
+      "score": -6.495345115661621,
+      "best_passage": "In a prehistoric veld , a tribe of hominins is driven away from a water hole by a rival tribe, and the next day finds an alien monolith . The tribe learns how to use the bones of dead animals as weapons and, after a successful first hunt, uses them to drive away the rival tribe. Millions of years later, Dr Heywood Floyd, Chairman of the United States National Council of Astronautics, travels to Clavius Base, an American lunar outpost . During a stopover at Space Station Five, he meets Russian scientists who are concerned that Clavius seems to be unresponsive. He refuses to discuss rumours of an epidemic at the base. At Clavius, Floyd addresses a meeting of personnel, stressing the need for secrecy regarding their newest discovery. His mission is to investigate a recently found artefact, a monolith buried four million years earlier near the lunar crater Tycho"
+    },
+    {
+      "rank": 69,
+      "movie_id": 14161,
+      "title": "2012",
+      "year": 2009,
+      "first_stage_rank": 16,
+      "score": -6.640012264251709,
+      "best_passage": "In 2009, American geologist Adrian Helmsley visits astrophysicist Satnam Tsurutani in Jharkhand , India , and learns that a previously undiscovered type of neutrino from a solar flare is heating the Earth's core. Returning to Washington, D.C ., Adrian alerts White House Chief of Staff Carl Anheuser and President Thomas Wilson. A year later, over forty-six nations led by the G8 and China begin building nine arks in Tibet , while storing cultural artifacts aboard them. Nima, a Buddhist monk, is evacuated with his grandparents, while his brother Tenzin joins the ark project. Additional funding is secretly raised by selling tickets to the rich for €1 billion per person. In 2012, struggling science-fiction writer Jackson Curtis is a chauffeur in Los Angeles for Russian billionaire Yuri Karpov. Jackson's former wife, Kate and their children, Noah and Lilly, live with Kate's boyfriend, plastic surgeon Gordon Silberman. Jackson takes Noah and Lilly"
+    },
+    {
+      "rank": 70,
+      "movie_id": 646380,
+      "title": "Don't Look Up",
+      "year": 2021,
+      "first_stage_rank": 41,
+      "score": -6.752238750457764,
+      "best_passage": "administration. BASH's launches aimed at breaking the comet apart go awry, and everyone soon realizes that humanity is doomed. Isherwell, Orlean, and other elites board a sleeper spaceship designed to find an Earth analog . Orlean forgetfully leaves Jason behind, but offers Mindy two places on the ship. He declines, choosing to spend a final evening with his wife and children, Oglethorpe, Dibiasky, and Yule. As expected, the comet strikes off the coast of Chile , triggering an explosive extinction event. In a mid-credits scene , the sleeper spaceship lands on a lush alien planet 22,740 years later. Admiring the habitable world, Orlean is suddenly killed by a large, avian creature—a death predicted earlier by BASH's algorithms. In a post-credits scene on Earth, Jason emerges from the rubble, having survived the impact."
+    },
+    {
+      "rank": 71,
+      "movie_id": 861,
+      "title": "Total Recall",
+      "year": 1990,
+      "first_stage_rank": 75,
+      "score": -6.886192798614502,
+      "best_passage": "take over and he kills his assailants. At home, he is assaulted by his wife Lori, who claims she was assigned to monitor Quaid by the Agency and that their marriage is a false memory implant. He flees but is pursued by armed men led by Richter, Cohaagen's operative and Lori's real husband. A man who says he is Quaid's former acquaintance gives him a suitcase containing supplies and a video recording in which Quaid identifies himself as Hauser, a Cohaagen ally who defected after falling in love. According to the recording, Cohaagen brainwashed Hauser to become Quaid and conceal his secrets before securing him on Earth. Hauser instructs Quaid to return to Mars and stop Cohaagen. On Mars, Quaid evades Richter and, following a note from Hauser, travels to Venusville, a district populated by humans and those mutated by air pollution and solar radiation within the cheaply built domes"
+    },
+    {
+      "rank": 72,
+      "movie_id": 698,
+      "title": "Moonraker",
+      "year": 1979,
+      "first_stage_rank": 52,
+      "score": -6.971076011657715,
+      "best_passage": "A Drax Industries Moonraker Space Shuttle orbiter on loan to the United Kingdom is hijacked in midair while aboard a Shuttle Carrier Aircraft . The carrier is destroyed, but no wreckage of the shuttle is found. M , head of MI6 , assigns James Bond, Agent 007, to investigate. En route to England, Bond is attacked and thrown from a plane by assassin Jaws . He survives by stealing the pilot's parachute, while Jaws lands on a trapeze net inside a circus tent. At the Drax Industries spaceplane-manufacturing complex in California, Bond meets company owner Hugo Drax and his henchman Chang. He also meets Dr Holly Goodhead, an astronaut, and survives an assassination attempt inside a centrifuge chamber . Drax's personal pilot, Corinne Dufour, helps Bond find blueprints for a glass vial made in Venice . After discovering her betrayal, Drax has Corinne pursued and killed by his Beauceron hounds."
+    },
+    {
+      "rank": 73,
+      "movie_id": 421443,
+      "title": "Teleios",
+      "year": 2017,
+      "first_stage_rank": 83,
+      "score": -7.300729751586914,
+      "best_passage": "A deep space mining vessel has been adrift for two years. It is suspected the crew brutally killed each other, but the reason for the bloodbath is unknown. A rescue crew is sent to find if there are any survivors, what happened and why."
+    },
+    {
+      "rank": 74,
+      "movie_id": 840464,
+      "title": "Greenland 2: Migration",
+      "year": 2026,
+      "first_stage_rank": 99,
+      "score": -7.494768142700195,
+      "best_passage": "Having found the safety of the Greenland bunker after the comet Clarke decimated the Earth, the Garrity family must now risk everything to embark on a perilous journey across the wasteland of Europe to find a new home."
+    },
+    {
+      "rank": 75,
+      "movie_id": 278154,
+      "title": "Ice Age: Collision Course",
+      "year": 2016,
+      "first_stage_rank": 35,
+      "score": -7.519194602966309,
+      "best_passage": "longevity. Sid inadvertently destroys the entire city when he attempts to remove one of the crystals to give Brooke, reducing the Geotopians to their true age, much to Shangri Llama's chagrin. After Brooke convinces the other Geotopians that stopping the asteroid is more critical than their lost youth, they and the herd fill up a volcano with a massive quantity of crystals so that the pressure launches them into space to draw the asteroid away. The dromaeosaurs attempt to intervene but discover they will not survive the asteroid's impact. Buck convinces them to help, knowing that dinosaurs can co-exist with non-reptilians. After a lesser asteroid blocks the last and biggest crystal's installation, Julian helps Manny push in the crystal, earning Manny's approval. The volcano erupts, sending the magnetic crystal shards into the sky and repelling the asteroid away from Earth. The herd departs for home, including Sid, who parts ways"
+    },
+    {
+      "rank": 76,
+      "movie_id": 126889,
+      "title": "Alien: Covenant",
+      "year": 2017,
+      "first_stage_rank": 65,
+      "score": -7.616678714752197,
+      "best_passage": "The crew of the colony ship Covenant, bound for a remote planet on the far side of the galaxy, discovers what they think is an uncharted paradise but is actually a dark, dangerous world."
+    },
+    {
+      "rank": 77,
+      "movie_id": 840,
+      "title": "Close Encounters of the Third Kind",
+      "year": 1977,
+      "first_stage_rank": 62,
+      "score": -7.659085750579834,
+      "best_passage": "of the mountain. Jillian also begins compulsively sketching the same mountain. Soon after, she is terrorized in her home by a UFO which descends from the clouds. She fights off aggressive attempts by unseen beings to enter the home, but in the chaos, Barry is abducted. Lacombe, Laughlin, and a group of United Nations experts continue to investigate increasing UFO activity and strange, related occurrences. Witnesses in Dharamsala , Northern India report that the UFOs make distinctive sounds: a five-tone musical phrase. Scientists broadcast the phrase to outer space, but receive only a seemingly meaningless repeating series of numbers in response. Laughlin eventually recognizes it as a set of geographical coordinates, which point to Devils Tower near Moorcroft, Wyoming . The US Army evacuates the area around Devils Tower, planting false reports in the media that a train wreck has spilled a toxic nerve gas, while actually preparing a secret"
+    },
+    {
+      "rank": 78,
+      "movie_id": 620705,
+      "title": "Crater",
+      "year": 2023,
+      "first_stage_rank": 34,
+      "score": -7.669266700744629,
+      "best_passage": "reveal things about themselves such as Borney's neurotic tendencies being the result of his older brother telling him stories and Marcus having a heart condition that he needs to take pills for. Dylan reveals that his father nearly abandoned him and his mother due to his work in the mines. As they play with the oxygen canisters in a game of launch-off, Borney nearly gets lost in space, but the other kids rescue him. Having lost a lot of oxygen, they locate an outpost and head there to discover that it is actually a model home from the time when humans planned to colonize the Moon. The kids find oxygen and food and spend the night. Addison regales them with stories about Earth history and her fear of humanity losing it all to time. She tells the other kids about how, after her parents divorced, her father brought her to"
+    },
+    {
+      "rank": 79,
+      "movie_id": 274855,
+      "title": "Geostorm",
+      "year": 2017,
+      "first_stage_rank": 71,
+      "score": -7.67664909362793,
+      "best_passage": "elected officials in America's line of succession , enabling him to seize global power while eliminating America's enemies. Duncan is revealed to be the traitor who killed Habib and created the storms on Dekkom's orders. Jake confronts him, and Duncan is killed when stray bullets shatter a window, while Jake escapes. As the crew evacuates the station, Jake and Ute remain behind to reboot the system, removing the virus and transferring satellite control to NASA , preventing the geostorm at the last moment. Max and Sarah escort Palma to the Kennedy Space Center and transmit the code, but discover that the self-destruct sequence cannot be stopped. Further weather disasters strike worldwide. They escape aboard a replacement satellite as the sequence completes and use its thrusters as a beacon. A nearby shuttle, piloted by Hernández, rescues them. Six months later, Jake has returned as head engineer of Dutch Boy, now administered"
+    },
+    {
+      "rank": 80,
+      "movie_id": 701387,
+      "title": "Bugonia",
+      "year": 2025,
+      "first_stage_rank": 66,
+      "score": -7.830869197845459,
+      "best_passage": "go to outer space with Michelle, and shoots himself in the head after she promises to take him. Casey hears the gunshot, but Teddy bludgeons him to death with a shovel and returns to the basement where he discovers Don's body. Michelle convinces a frantic Teddy that a bottle of antifreeze in her car is secretly an Andromedan antidote that will cure his mother. After dislocating Michelle's kneecap, Teddy rushes to the hospital and injects the antifreeze into Sandy's IV bag, killing her. Meanwhile, Michelle retrieves the keys from Don's body and unchains herself. Exploring the basement, she finds jars of severed human body parts, along with a binder containing photographs of several other captive people Teddy suspected of being Andromedans. Infuriated, Teddy confronts Michelle, who admits she was hoping he would get caught and arrested. She then recounts an alternative version of his alien conspiracy: guilty over accidentally causing"
+    },
+    {
+      "rank": 81,
+      "movie_id": 37686,
+      "title": "Super 8",
+      "year": 2011,
+      "first_stage_rank": 68,
+      "score": -7.85719108581543,
+      "best_passage": "into driving them to town to rescue Alice. Breaking into Dr. Woodward's trailer, they learn of his work as a former government researcher: In 1963, the Air Force captured a crash-landing alien . Its spacecraft, composed of the white cubes, was able to shape-shift . While being experimented on, the alien physically established a psychic connection with Woodward, convincing him to help it escape Earth. His effort was sabotaged by Nelec, who discredited and discharged Woodward. Nelec captures the teens, but the alien kills Nelec and his airmen, allowing them to escape. Jack escapes and agrees with Louis to put aside their differences to save their children. The military attacks the alien, but their hardware malfunctions in its presence, resulting in significant collateral damage . Joe and Cary find a vast tunnel system under the town. The missing townsfolk, including Alice, are hanging unconscious from the ceiling of a cavern."
+    },
+    {
+      "rank": 82,
+      "movie_id": 126963,
+      "title": "Dragon Ball Z: Battle of Gods",
+      "year": 2013,
+      "first_stage_rank": 96,
+      "score": -7.987490653991699,
+      "best_passage": "he laments on the potential deaths of his loved ones, he is able to absorb the attack and briefly transform into a Super Saiyan God once again. However, Goku is overwhelmed with exhaustion, and at Beerus' suggestion, finally admits defeat. He recognizes Goku's effort and reveals that he was the second strongest person he had ever fought, after Whis, who is also his martial arts master and is even stronger than he is. Goku also learns that there are other universes with other Gods of Destruction as well. Beerus decides to spare the Earth by only destroying a small rock (thus technically keeping his word), and he and Whis bid farewell as they depart back to their home world."
+    },
+    {
+      "rank": 83,
+      "movie_id": 44943,
+      "title": "Battle: Los Angeles",
+      "year": 2011,
+      "first_stage_rank": 51,
+      "score": -8.09366226196289,
+      "best_passage": "sky, and the alien ground forces retreat. The remaining marines—Nantz, Imlay, Lockett, Harris, Adukwu, and Santos—are evacuated to a base in the Mojave Desert , greeted as heroes. They are told that their successful plan has been transmitted to the militaries battling alien forces in other cities, that Michele and the three children were rescued, and that they can now rest. Instead, they re-arm and depart to retake Los Angeles."
+    },
+    {
+      "rank": 84,
+      "movie_id": 68724,
+      "title": "Elysium",
+      "year": 2013,
+      "first_stage_rank": 43,
+      "score": -8.109441757202148,
+      "best_passage": "In 2154, Earth is overpopulated, diseased, and heavily polluted from ecocide . The planet's citizens live in extreme poverty. In contrast, the rich and powerful live on Elysium, an orbiting space station just outside Earth's atmosphere, with luxuries including Med-Bays, medical devices that can heal any disease or condition. Spider, a hacker living in Los Angeles, runs a space shuttle operation to smuggle people into Elysium. Elysium Defense Secretary Delacourt is in charge of preventing illegal entry to Elysium. She orders hired killer Kruger to shoot down Spider's space shuttles. Elysium President Patel reprimands Delacourt for her unorthodox methods, threatening to terminate her position for any more unauthorized actions. Patel discharges Kruger. In retaliation, Delacourt offers Armadyne Corp CEO John Carlyle defense contracts for life if he creates a program allowing Delacourt to conduct a coup and install herself as president. Carlyle writes the program and stores it inside his"
+    },
+    {
+      "rank": 85,
+      "movie_id": 31011,
+      "title": "Mr. Nobody",
+      "year": 2009,
+      "first_stage_rank": 72,
+      "score": -8.119131088256836,
+      "best_passage": "After a passionate reunion, Anna says she is not ready for a relationship. She asks Nemo to call her and meet at a lighthouse, but he loses her number. Nemo waits at the lighthouse every day, but Anna does not come. In another timeline, Anna and Nemo are married with children. He works at a television studio. Driving home, he loses control of his car, plummets into a lake, and drowns. Life with his father As a teenager, Nemo lives in England with his disabled father and is writing a science fiction story about a journey to Mars. He falls in love with Elise, whose boyfriend is 22-year-old Stefano. Nemo has a motorcycle accident and is hospitalized in a vegetative state or pseudocoma . He can still perceive the world and detects his parents' reunion at his bedside. He imagines his fingers on his typewriter keyboard and continues working on"
+    },
+    {
+      "rank": 86,
+      "movie_id": 88751,
+      "title": "Journey to the Center of the Earth",
+      "year": 2008,
+      "first_stage_rank": 67,
+      "score": -8.449806213378906,
+      "best_passage": "On a quest to find out what happened to his missing brother, a scientist, his nephew and their mountain guide discover a fantastic and dangerous lost world in the center of the earth."
+    },
+    {
+      "rank": 87,
+      "movie_id": 13475,
+      "title": "Star Trek",
+      "year": 2009,
+      "first_stage_rank": 84,
+      "score": -8.47725772857666,
+      "best_passage": "black hole and sent back in time. They were sent back 25 years apart, during which time Nero attacked the Kelvin , changing history and creating a parallel universe. After Spock's arrival, Nero stranded him on Delta Vega to watch Vulcan's destruction. Reaching a Starfleet outpost, Kirk and the elder Spock meet Montgomery \"Scotty\" Scott , who devises a trans-warp transporter system, allowing him and Kirk to beam onto Enterprise . Following the elder Spock's advice, Kirk provokes younger Spock into attacking him, forcing Spock to recognize himself as emotionally compromised and relinquish command to Kirk. After talking with Sarek, Spock decides to help Kirk. While Enterprise hides within the gas clouds of Titan , Kirk and Spock beam aboard Narada . Kirk fights Nero and rescues Pike, while Spock uses the elder Spock's ship to destroy the drill. Spock leads Narada away from Earth and sets his ship to"
+    },
+    {
+      "rank": 88,
+      "movie_id": 9804,
+      "title": "Waterworld",
+      "year": 1995,
+      "first_stage_rank": 50,
+      "score": -8.507410049438477,
+      "best_passage": "In a futuristic world where the polar ice caps have melted and made Earth a liquid planet, a beautiful barmaid rescues a mutant seafarer from a floating island prison. They escape, along with her young charge, Enola, and sail off aboard his ship. But the trio soon becomes the target of a menacing pirate who covets the map to 'Dryland'—which is tattooed on Enola's back."
+    },
+    {
+      "rank": 89,
+      "movie_id": 329865,
+      "title": "Arrival",
+      "year": 2016,
+      "first_stage_rank": 55,
+      "score": -8.508349418640137,
+      "best_passage": "Linguist Louise Banks's daughter Hannah dies at the age of twelve from an incurable illness. Twelve extraterrestrial spacecraft hover over various locations around the Earth . In the ensuing widespread panic, affected nations send military and scientific experts to monitor and study them. In the United States , US Army Colonel Weber recruits Banks and physicist Ian Donnelly to study the craft above Montana . On board, Banks and Donnelly make contact with two cephalopod -like, seven-limbed aliens, whom they call \"heptapods\"; Donnelly nicknames them Abbott and Costello . Banks and Donnelly research the complex written language of the heptapods , consisting of phrases written with logograms , and share the results with other nations. As Banks studies the language, she starts to have flashback-like visions of her daughter. When Banks is able to establish sufficient shared vocabulary to ask why the heptapods have come, they answer with a statement"
+    },
+    {
+      "rank": 90,
+      "movie_id": 443791,
+      "title": "Underwater",
+      "year": 2020,
+      "first_stage_rank": 32,
+      "score": -8.552152633666992,
+      "best_passage": "pressurized suits to walk one mile across the ocean floor to Roebuck 641 hoping to resurface from there. As they descend in a freight elevator, Rodrigo's defective helmet implodes under the water pressure, killing him. The surviving crew sees a distress beacon from one of the escape pods below, and Liam and Paul go to investigate. As they arrive at the location, they find a body in the rubble. A creature emerges from the corpse's back and attacks them. Liam kills the creature and takes it inside. Emily examines the creature and realizes that it belongs to a previously undiscovered species. The five make their way to the sea floor, but as they are walking, the Kepler explodes above and nearly buries them in debris. Liam is hit, but Norah and Lucien save him. They manage to get through an access tunnel to an intermediate station, where they can charge"
+    },
+    {
+      "rank": 91,
+      "movie_id": 1234821,
+      "title": "Jurassic World Rebirth",
+      "year": 2025,
+      "first_stage_rank": 47,
+      "score": -8.648940086364746,
+      "best_passage": "Five years after the events of Jurassic World Dominion, covert operations expert Zora Bennett is contracted to lead a skilled team on a top-secret mission to secure genetic material from the world's three most massive dinosaurs. When Zora's operation intersects with a civilian family whose boating expedition was capsized, they all find themselves stranded on an island where they come face-to-face with a sinister, shocking discovery that's been hidden from the world for decades."
+    },
+    {
+      "rank": 92,
+      "movie_id": 47620,
+      "title": "Poison",
+      "year": 1991,
+      "first_stage_rank": 94,
+      "score": -8.789575576782227,
+      "best_passage": "Three stories intertwine throughout the film, named in the closing credits: [ 4 ] This film is a work of experimental , transgressive fiction, which lacks a clear plot, but brings up themes of isolation, violence, and social rejection, and, in the case of “Homo”, homosexuality. There is also an implicit critique of the role of media in editing and denaturing reality, through the juxtapositions of three narrative styles: newscasts, horror movies, and melodrama. In “Hero”, Richie Beacon is bullied by those his age, beaten by his father, and then pathologized by his community during talking heads interview segments. In “Horror”, Dr. Graves is chased out of town by an angry mob. In “Homo”, John Broom falls into an intense, consuming relationship with a fellow inmate named Jack Bolton. [ 4 ] The movie closes with a quote from Jean Genet's Funeral Rights: “A man must dream a long time"
+    },
+    {
+      "rank": 93,
+      "movie_id": 523936,
+      "title": "Meander",
+      "year": 2021,
+      "first_stage_rank": 79,
+      "score": -8.794095993041992,
+      "best_passage": "After getting a car ride from an unknown man, Lisa wakes up in a tube. On her arm is strapped a bracelet with a countdown. She quickly understands that every 8 minutes, fire burns an occupied section. She has no choice but to crawl into safe sections to survive. To know why she’s there and how to get out, Lisa will have to face the memories of her dead daughter…"
+    },
+    {
+      "rank": 94,
+      "movie_id": 54138,
+      "title": "Star Trek Into Darkness",
+      "year": 2013,
+      "first_stage_rank": 64,
+      "score": -8.825669288635254,
+      "best_passage": "When the crew of the Enterprise is called back home, they find an unstoppable force of terror from within their own organization has detonated the fleet and everything it stands for, leaving our world in a state of crisis. With a personal score to settle, Captain Kirk leads a manhunt to a war-zone world to capture a one man weapon of mass destruction. As our heroes are propelled into an epic chess game of life and death, love will be challenged, friendships will be torn apart, and sacrifices must be made for the only family Kirk has left: his crew."
+    },
+    {
+      "rank": 95,
+      "movie_id": 10803,
+      "title": "Logan's Run",
+      "year": 1976,
+      "first_stage_rank": 87,
+      "score": -9.287446975708008,
+      "best_passage": ", Logan and Jessica meet the underground group, who direct them towards the city gate. Near the surface, they encounter and defeat Box, a robot who was originally designed to capture and freeze marine life for city food, but has since frozen any Runners who have made it that far. Logan and Jessica escape the city, discovering that, absent the computer's influence, their crystals are now clear-colored. They enter the abandoned overgrown city that was once Washington, D.C. In the ruins of the United States Senate chamber , they encounter an elderly man living with many cats. The man shares what he knows about his life, including that he had biological parents. Logan realizes that Sanctuary does not physically exist; only the idea and concept to give people hope exists. Francis has followed them; he and Logan fight until Francis is mortally wounded. Logan, Jessica, and the old man head"
+    },
+    {
+      "rank": 96,
+      "movie_id": 823464,
+      "title": "Godzilla x Kong: The New Empire",
+      "year": 2024,
+      "first_stage_rank": 88,
+      "score": -9.31779670715332,
+      "best_passage": "in France to absorb radiation. He then heads to the lair of the Titan Tiamat in the Arctic . Monarch believes Godzilla is strengthening himself for an oncoming threat. When a sinkhole opens near his home, Kong discovers an uncharted realm where a tribe of his species has survived, including a juvenile ape named Suko. After a brief initial confrontation, Kong convinces Suko to lead him to the tribe's lair and the two slowly bond on their journey. Andrews, Jia, Titan veterinarian Trapper, and conspiracy podcaster Bernie Hayes travel to Hollow Earth to locate the source of the signal and find the Monarch outpost destroyed. As they follow the signal, they discover a temple that leads them to a subterranean section, housing a surviving Iwi tribe, who communicate telepathically with each other and live beneath portals to the surface. Inspecting the temple, they realize that the signal was a telepathic"
+    },
+    {
+      "rank": 97,
+      "movie_id": 696506,
+      "title": "Mickey 17",
+      "year": 2025,
+      "first_stage_rank": 89,
+      "score": -9.665807723999023,
+      "best_passage": "In 2050, to escape the global reach of a murderous loan shark , Mickey Barnes and his friend Timo join a spaceship crew to colonize the ice planet Niflheim . Timo becomes a shuttle pilot, while Mickey joins as an \"Expendable\", a controversial job involving extremely dangerous tasks, with death resulting in a new clone of him with restored memories being created through a process called \"reprinting\". During the voyage, a romance develops between Mickey and security agent Nasha. Four years later, the spaceship arrives at Niflheim. After experimenting on and sacrificing multiple iterations of Mickey, the ship's scientists develop a vaccine for the planet's viral pathogens . The seventeenth Mickey is sent to capture one of the native lifeforms dubbed \"Creepers\", [ a ] but falls into a fissure. Timo retrieves Mickey's valuable flamethrower but, out of convenience, leaves Mickey to die. The Creepers swarm Mickey, but instead of"
+    },
+    {
+      "rank": 98,
+      "movie_id": 24428,
+      "title": "The Avengers",
+      "year": 2012,
+      "first_stage_rank": 86,
+      "score": -9.80253791809082,
+      "best_passage": "Romanoff travels to Kolkata to recruit Dr. Bruce Banner so he can trace the Tesseract through its gamma radiation emissions. Fury approaches Steve Rogers to discuss his knowledge of the Tesseract, and Agent Phil Coulson visits Tony Stark so he can check Selvig's research. Loki is in Stuttgart , where Barton steals iridium needed to stabilize the Tesseract. This leads to a confrontation with Rogers, Stark, and Romanoff that ends with Loki's surrender. While Loki is being escorted to S.H.I.E.L.D., his adoptive brother Thor arrives and frees him, hoping to convince him to abandon his plan and return to Asgard. Stark and Rogers intervene, and Loki is imprisoned in S.H.I.E.L.D.'s flying base, the Helicarrier . The Avengers disagree on how to approach Loki and become argumentative once they realize S.H.I.E.L.D. plans to use the Tesseract to create weapons of mass destruction to use against extraterrestrial threats. During the argument, Loki's"
+    },
+    {
+      "rank": 99,
+      "movie_id": 137113,
+      "title": "Edge of Tomorrow",
+      "year": 2014,
+      "first_stage_rank": 31,
+      "score": -10.170411109924316,
+      "best_passage": "in their new exoskeletons and lure them into overcommitting their forces in retaking Europe, allowing the Mimics to exterminate most of the resistance. Cage spends many loops training with Rita so they can reach the Omega, but he begins to care for her and struggles after seeing her repeatedly die. He experiences a vision of the Omega hidden in a German dam, and he and Rita seek it out. During the journey, the pair bond, but Rita remains distant, having seen someone she cared about die hundreds of times at Verdun. She eventually determines that this is not the first loop in which they approached the Omega. Cage reveals that she always dies before reaching the dam, regardless of his actions, and he is unwilling to kill the Omega and end the loops if she remains dead. Upset, Rita attempts to leave but is killed by a Mimic. Despondent, during"
+    },
+    {
+      "rank": 100,
+      "movie_id": 2614,
+      "title": "Innerspace",
+      "year": 1987,
+      "first_stage_rank": 98,
+      "score": -10.809354782104492,
+      "best_passage": "Test pilot Tuck Pendleton volunteers to test a special vessel for a miniaturization experiment. Accidentally injected into a neurotic hypochondriac, Jack Putter, Tuck must convince Jack to find his ex-girlfriend, Lydia Maxwell, to help him extract Tuck and his ship and re-enlarge them before his oxygen runs out."
+    }
+  ]
+}
