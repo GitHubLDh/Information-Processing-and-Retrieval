@@ -994,9 +994,10 @@ one. On~B, $k=100$ recovers films the lexical query missed (Recall@20 0.457,
 MAP 0.371); on the hybrid, whose semantic half already found them, it promotes
 on-topic but irrelevant films, such as three space-crew films graded 0 for Q3,
 and nDCG@10 drops to 0.678. Gains are consistent only on Q1 and Q4, losses on
-Q2, and the larger model is no better at twice the cost. At 3.5--26\,s per
-query against tens of milliseconds for the first stage, reranking is not worth
-it for the best system.
+Q2, and the larger model is no better at twice the cost. Timed per query, the
+hybrid answers in 0.29\,s and Setup~B in 0.02\,s; reranking the hybrid takes
+3.8\,s at $k=20$ and 13.6--26\,s at $k=100$, 13 to 90 times slower for a lower
+nDCG@10, so it is not worth it for the best system.
 
 \input{../eval/output/rerank_table.tex}
 

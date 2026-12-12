@@ -146,6 +146,16 @@ python3 scripts/cross_encoder_rerank.py --model cross-encoder/ms-marco-MiniLM-L-
 Add `--from-runs` to rebuild a report from the saved runs after new judgments
 (run it where trec_eval is on PATH so the report uses trec_eval).
 
+The rerank runs record their own time per query, but `CE_W*` read the hybrid
+from a saved run. `scripts/time_first_stage.py` times the first stages per
+query (B's lexical query, and the hybrid's lexical query, passage search and
+fusion; median of 5 after a warm-up) and checks the fused list against
+`runs/w_minmax.run`. It needs Solr with both cores (`solr/startup.sh`,
+`solr/vector_startup.sh`, then `scripts/chunk_text.py`, `scripts/embed_chunks.py`
+and `scripts/index_vectors.py`). It writes `eval/output/first_stage_latency.csv`
+and `.md`, which `compare_systems.py` adds to the rerank times so the tables
+show total time per query.
+
 `scripts/quick_metrics.py` reimplements the same measures in Python (without
 MRR@10) for machines without trec_eval. Report the trec_eval numbers.
 `eval/metrics.py` below is the original Setup A vs B report with
