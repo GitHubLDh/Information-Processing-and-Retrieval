@@ -22,6 +22,8 @@ does not modify `search/semantic.py`.
 - A hypothetical plot and review are generated per need with Ollama
   (`llama3.1:8b` by default, overridable via `PRI_HYDE_MODEL` / `PRI_OLLAMA_URL`
   / `PRI_HYDE_TIMEOUT`).
+  `bash solr/ollama_startup.sh` runs Ollama in Docker (container `ollama_pri`,
+  port 11434) and pulls the model once, so no Ollama install is needed.
 - The generated text is embedded with `all-MiniLM-L6-v2` and searched against the
   same `movies_vec` passage core, using best-passage (max) pooling, exactly as
   plain semantic search does.

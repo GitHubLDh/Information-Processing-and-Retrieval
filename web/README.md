@@ -49,6 +49,9 @@ python3 web/app.py
   `sentence-transformers`; the page loads the embedding model at start-up so
   the first search does not wait for it. A hybrid result's matched field says
   which search found it: `lexical`, `semantic` or `lexical+semantic`.
+- `HyDE` uses the saved hypothetical documents for the five example needs. A new
+  query asks Ollama to write one first, which needs `bash solr/ollama_startup.sh`
+  (Ollama in Docker) and takes one to a few minutes on a CPU.
 - `source=story` searches `plot`; `source=reviews` uses the parent/child review
   join. Review needs such as Q1/Q2 should use the latter.
 - `M3-lexical` uses the current frozen M3 baseline: Setup B's Solr parameters,
