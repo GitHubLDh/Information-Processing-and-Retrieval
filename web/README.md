@@ -38,9 +38,17 @@ python3 web/app.py
 - `/search?q=...&system=...&source=...` calls
   `registry.search_response()` with the selected system.
 - Systems: `M2-A`, `M2-B`, `M3-lexical`, `M3-rewrite` (automatic WordNet
-  expansion), `semantic`, `HyDE` and `hybrid`. The semantic/hybrid entries are
-  registered stubs, so the page shows a "pending P2/P3" message instead of
-  raising a 500.
+  expansion), `semantic`, `HyDE` and `hybrid`.
+- `semantic` searches the passage vectors in the `movies_vec` core and scores a
+  film by its best passage (the evaluated `runs/semantic.run`). `hybrid` merges
+  M2-B's ranking (top 100) with the semantic one by min-max weighted fusion,
+  the best system in the Milestone 3 evaluation (`runs/w_minmax.run`); for the
+  five evaluation needs both reproduce the saved runs exactly. Both need the
+  vector core built (`solr/vector_startup.sh`, then `scripts/chunk_text.py`,
+  `scripts/embed_chunks.py`, `scripts/index_vectors.py`) and
+  `sentence-transformers`; the page loads the embedding model at start-up so
+  the first search does not wait for it. A hybrid result's matched field says
+  which search found it: `lexical`, `semantic` or `lexical+semantic`.
 - `source=story` searches `plot`; `source=reviews` uses the parent/child review
   join. Review needs such as Q1/Q2 should use the latter.
 - `M3-lexical` uses the current frozen M3 baseline: Setup B's Solr parameters,
