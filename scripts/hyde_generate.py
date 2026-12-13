@@ -14,8 +14,9 @@ import requests
 
 ROOT = Path(__file__).resolve().parent.parent
 WORD_RE = re.compile(r"\b[\w]+(?:['’][\w]+)?\b")
-PLOT_WORD_RANGE = (130, 170)
+PLOT_WORD_RANGE = (130, 180)
 REVIEW_WORD_RANGE = (60, 80)
+DEFAULT_SEED = 42
 
 
 def word_count(text: str) -> int:
@@ -77,7 +78,8 @@ def _ollama_json(
     model: str,
     ollama_url: str,
     timeout: float,
-    temperature: float = 0.6,
+    temperature: float = 0.0,
+    seed: int = DEFAULT_SEED,
 ) -> Any:
     response = requests.post(
         f"{ollama_url.rstrip('/')}/api/generate",
@@ -86,7 +88,7 @@ def _ollama_json(
             "prompt": prompt,
             "format": "json",
             "stream": False,
-            "options": {"temperature": temperature},
+            "options": {"temperature": temperature, "seed": seed},
         },
         timeout=timeout,
     )
@@ -102,6 +104,7 @@ def _generate_field(
     model: str,
     ollama_url: str,
     timeout: float,
+    seed: int = DEFAULT_SEED,
     context: str = "",
 ) -> str:
     if field == "plot":
@@ -145,7 +148,8 @@ Query id: {qid}
                 model=model,
                 ollama_url=ollama_url,
                 timeout=timeout,
-                temperature=0.6 if attempt == 0 else 0.3,
+                temperature=0.0,
+                seed=seed,
             )
             text = _extract_field(payload, field)
             if text is None:
@@ -171,9 +175,10 @@ def generate(
     model: str,
     ollama_url: str,
     timeout: float,
+    seed: int = DEFAULT_SEED,
 ) -> dict[str, str]:
     plot = _generate_field(
-        "plot", need, qid=qid, model=model, ollama_url=ollama_url, timeout=timeout
+        "plot", need, qid=qid, model=model, ollama_url=ollama_url, timeout=timeout, seed=seed
     )
     review = _generate_field(
         "review",
@@ -182,6 +187,7 @@ def generate(
         model=model,
         ollama_url=ollama_url,
         timeout=timeout,
+        seed=seed,
         context=plot,
     )
     return validate_texts({"plot": plot, "review": review})
@@ -199,6 +205,7 @@ def main() -> int:
     parser.add_argument("--model", default="llama3.1:8b")
     parser.add_argument("--ollama-url", default="http://localhost:11434")
     parser.add_argument("--timeout", type=float, default=600)
+    parser.add_argument("--seed", type=int, default=DEFAULT_SEED)
     args = parser.parse_args()
 
     query_files = sorted(args.queries.glob("Q*.json"))
@@ -217,12 +224,14 @@ def main() -> int:
             model=args.model,
             ollama_url=args.ollama_url,
             timeout=args.timeout,
+            seed=args.seed,
         )
         record = {
             "qid": qid,
             "need": need,
             "synthetic": True,
             "model": args.model,
+            "seed": args.seed,
             "plot": texts["plot"],
             "review": texts["review"],
             "plot_word_count": word_count(texts["plot"]),
