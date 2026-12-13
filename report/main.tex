@@ -962,11 +962,63 @@ System & MAP & nDCG@10 & Recall@20 \\
 \hline
 Setup B, lexical        & 0.394 & 0.733 & 0.469 \\
 Semantic, passages      & 0.321 & 0.506 & 0.398 \\
+HyDE, hypothetical      & 0.204 & 0.332 & 0.256 \\
 Hybrid, rank fusion     & 0.536 & 0.627 & 0.482 \\
 \textbf{Hybrid, weighted} & \textbf{0.597} & \textbf{0.752} & \textbf{0.505} \\
 \hline
 \end{tabular}
 \end{table}
+
+\section{Hypothetical document embeddings}
+\label{sec:hyde}
+
+The motivating case is Q1: \textit{witty} and \textit{funny} are review words,
+while the plot rarely uses them, so a raw-query embedding must bridge that
+vocabulary gap. HyDE instead asks a language model to write the answer and
+embeds the answer~\cite{hyde}. We generate a roughly 150-word hypothetical plot
+and a short review per need with a local \texttt{llama3.1:8b} model at
+temperature 0, place the review first for review-sourced needs, and encode the
+concatenation with the same \texttt{all-MiniLM-L6-v2} encoder, passage index
+and pooling as semantic retrieval. The generated texts are cached in
+\texttt{queries/hyde/}, so every run reuses the same documents and scoring does
+not call the model.
+
+The result is negative: HyDE trails plain semantic retrieval and both lexical
+setups on every aggregate measure in Table~\ref{tab:semantic}, and the
+vocabulary gap it was meant to close does not narrow. On Q1 it retrieves 0.129
+of the relevant films at 20 against 0.194 for Setup~B and 0.161 for semantic;
+on Q3, where semantic is strongest, Recall@20 falls from 0.475 to 0.300; on Q4
+nDCG@10 is only 0.188. Its one local edge is Q4 recall, 0.163 against 0.116 for
+semantic, but it gives up nDCG@10 there (0.188 against 0.328) and loses to
+semantic on Q5 as well (nDCG@10 0.132 against 0.250, Recall@20 0.500 against
+0.750) (Table~\ref{tab:hyde}).
+
+\begin{table}[t]
+\centering
+\caption{HyDE results per information need.}
+\label{tab:hyde}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrr}
+\hline
+Need & P@5 & P@10 & AP & nDCG@10 & Recall@20 & MRR@10 \\
+\hline
+Q1 & 0.200 & 0.500 & 0.052 & 0.348 & 0.129 & 0.333 \\
+Q2 & 0.200 & 0.500 & 0.097 & 0.315 & 0.191 & 1.000 \\
+Q3 & 0.600 & 0.600 & 0.213 & 0.675 & 0.300 & 1.000 \\
+Q4 & 0.400 & 0.400 & 0.071 & 0.188 & 0.163 & 0.500 \\
+Q5 & 0.200 & 0.100 & 0.117 & 0.132 & 0.500 & 0.333 \\
+\hline
+Mean & 0.320 & 0.420 & 0.110 & 0.332 & 0.256 & 0.633 \\
+\hline
+\end{tabular}
+\end{table}
+
+The synthetic document is a generic film rather than a description
+of the films in the collection, so its vector drifts away from the real
+passages instead of toward them. The only LLM cost is offline: two calls per need to generate the plot and review,
+plus retries when a generation fails the word-count check. We therefore keep
+HyDE as an experiment rather than a headline system.
 
 \section{Conclusions and Future Work}
 This paper described a reproducible pipeline for building a movie collection for vague,
@@ -990,7 +1042,7 @@ in the plot-based needs Q3 and Q5. Pooled Recall@20 is 0.588 in both setups:
 reranking improves the order of the retrieved set but cannot extend it, so the
 41\% of judged-relevant films that neither setup retrieves remains out of
 reach. Semantic retrieval addresses exactly this: passage-level embeddings
-with weighted fusion raise Recall@20 from 0.469 to 0.505 on the Milestone~3
+with weighted fusion raise Recall@20 from 0.395 to 0.426 on the Milestone~3
 pool, while remaining weaker than lexical retrieval on its own.
 
 Three limits remain. Review-based needs stay bounded by coverage, since no
