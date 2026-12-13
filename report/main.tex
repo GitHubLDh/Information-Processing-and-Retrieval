@@ -80,10 +80,10 @@ reranking the top 20 plot matches by their overview score improves MAP from
 0.465 to 0.497, P@10 from 0.740 to 0.780, and nDCG@10 from 0.688 to 0.737 over
 an eDisMax baseline. Pooled Recall@20 is 0.588 for both setups, since reranking
 reorders the retrieved set without extending it. This is the limitation that
-motivates our move to semantic retrieval. On a larger pool of 461 judged pairs,
+motivates our move to semantic retrieval. On a larger pool of 491 judged pairs,
 a weighted fusion of lexical and passage-level semantic retrieval is the best
-of the systems compared (nDCG@10 0.732 and Recall@20 0.431, against 0.715 and
-0.404 for the reranked lexical setup), while query rewriting,
+of the systems compared (nDCG@10 0.732 and Recall@20 0.418, against 0.715 and
+0.390 for the reranked lexical setup), while query rewriting,
 hypothetical-document embeddings and cross-encoder reranking do not improve
 on it.
 \end{abstract}
@@ -147,7 +147,7 @@ We highlight the following main contributions:
     reviews, together contributing nearly 99{,}000 unique word forms;
   \item a Solr parent/child index and two query configurations that provide a reusable
     basis for pooling, relevance judgments, and later semantic retrieval;
-  \item a pooled judgment set of 461 pairs and one evaluation script under
+  \item a pooled judgment set of 491 pairs and one evaluation script under
     which lexical, semantic, hybrid, rewritten and reranked systems are compared.
 \end{itemize}
 
@@ -1018,7 +1018,7 @@ ahead of z-score scaling (0.674) and rank fusion (0.609).
 \textbf{Method.} Judging follows Section~\ref{sec:evaluation}: one 0/1/2
 grade per need--film pair. The pool is the union of every headline system's
 top 20 (Table~\ref{tab:systems}) and the ablations' top 10, shuffled and shown
-without system or rank; it holds 461 judged pairs, 192 of them relevant.
+without system or rank; it holds 491 judged pairs, 202 of them relevant.
 The five information needs of Section~\ref{sec:needs} are unchanged from
 Milestone~2, wording, filters and relevance criteria included, so every new
 system answers the same requests as Setups~A and~B and the comparison
@@ -1033,9 +1033,9 @@ hold. With five needs, all differences are descriptive.
 \input{../eval/output/systems_table.tex}
 
 \textbf{Results.} The weighted hybrid is the best system: it has the highest
-MAP (0.376) and nDCG@10 (0.732) and beats Setup~B on every measure except
-MRR@10, where both are perfect, with its largest gain in recall (0.431 against
-0.404). The mean hides a split by need (Figure~\ref{fig:systems-heatmap}):
+MAP (0.365) and nDCG@10 (0.732) and beats Setup~B on every measure except
+MRR@10, where both are perfect, with its largest gain in recall (0.418 against
+0.390). The mean hides a split by need (Figure~\ref{fig:systems-heatmap}):
 semantic retrieval wins the paraphrased Q3 (nDCG@10 0.928) but is the worst
 on the term-specific Q4 and Q5, while lexical retrieval wins the review need
 Q2. No system wins every need; the hybrid is best on Q5 and second on Q3,
@@ -1072,11 +1072,11 @@ have a few unjudged films in their top 10). None was a clear gain, so Setup~B
 remains the lexical system of Milestone~3, and further lexical changes act on
 the query rather than on the configuration.
 
-\textbf{Query rewriting and HyDE.} Rubric query rewriting raises MAP (0.351)
-and recall (0.412) on the review needs but not ranking quality (nDCG@10
+\textbf{Query rewriting and HyDE.} Rubric query rewriting raises MAP (0.338)
+and recall (0.398) on the review needs but not ranking quality (nDCG@10
 0.713). HyDE~\cite{hyde} is the weakest
-system (0.281): the story Llama~3.1 writes for each need adds invented
-details, such as a small-town setting for Q4 (0.037), that the search matches
+system (0.332): the story Llama~3.1 writes for each need adds invented
+details, such as a small-town setting for Q4 (0.188), that the search matches
 instead of the premise.
 
 \begin{figure}[t]
@@ -1112,8 +1112,8 @@ twelve-layer model (Table~\ref{tab:rerank}). At $k=20$, which only reorders,
 nDCG@10 falls on both first stages (0.715 to 0.685 on~B, 0.732 to 0.716 on the
 hybrid): the model judges whether a passage is on topic, not how well the film
 fits the need. Deeper reranking helps a weak first stage and hurts a strong
-one. On~B, $k=100$ recovers films the lexical query missed (Recall@20 0.457,
-MAP 0.371); on the hybrid, whose semantic half already found them, it promotes
+one. On~B, $k=100$ recovers films the lexical query missed (Recall@20 0.443,
+MAP 0.358); on the hybrid, whose semantic half already found them, it promotes
 on-topic but irrelevant films, such as three space-crew films graded 0 for Q3,
 and nDCG@10 drops to 0.678. Gains are consistent only on Q1 and Q4, losses on
 Q2, and the larger model is no better at twice the cost. Timed per query, the
@@ -1133,8 +1133,8 @@ only the review needs is no alternative, since it helps Q1 but hurts Q2. That
 leaves WordNet rewriting, so we built and evaluated the combination: the
 hybrid with the WordNet-expanded Setup~B as its lexical half
 (\path{scripts/combined_system.py}). It does not improve on the hybrid
-(Table~\ref{tab:systems}: nDCG@10 0.719 against 0.732, Recall@20 0.426 against
-0.431). Its top 20 gains one relevant film on Q4 and loses one on Q2 and on
+(Table~\ref{tab:systems}: nDCG@10 0.719 against 0.732, Recall@20 0.413 against
+0.418). Its top 20 gains one relevant film on Q4 and loses one on Q2 and on
 Q3, and the expansions explain why: next to useful synonyms
 (\textit{spaceman}, \textit{maroon}, \textit{slaying}), WordNet adds wrong
 senses (\textit{fable} for \textit{fiction}, \textit{serial publication} for
@@ -1176,10 +1176,10 @@ and pooling as semantic retrieval. The generated texts are cached in
 not call the model.
 
 The result is negative: HyDE trails plain semantic retrieval and both lexical
-setups on every aggregate measure in Table~\ref{tab:semantic}, and the
-vocabulary gap it was meant to close does not narrow. On Q1 it retrieves 0.129
-of the relevant films at 20 against 0.194 for Setup~B and 0.161 for semantic;
-on Q3, where semantic is strongest, Recall@20 falls from 0.475 to 0.300; on Q4
+setups on every aggregate measure in Table~\ref{tab:systems}, and the
+vocabulary gap it was meant to close does not narrow. On Q1 it retrieves 0.119
+of the relevant films at 20 against 0.179 for Setup~B and 0.149 for semantic;
+on Q3, where semantic is strongest, Recall@20 falls from 0.452 to 0.286; on Q4
 nDCG@10 is only 0.188. Its one local edge is Q4 recall, 0.163 against 0.116 for
 semantic, but it gives up nDCG@10 there (0.188 against 0.328) and loses to
 semantic on Q5 as well (nDCG@10 0.132 against 0.250, Recall@20 0.500 against
@@ -1195,13 +1195,13 @@ semantic on Q5 as well (nDCG@10 0.132 against 0.250, Recall@20 0.500 against
 \hline
 Need & P@5 & P@10 & AP & nDCG@10 & Recall@20 & MRR@10 \\
 \hline
-Q1 & 0.200 & 0.500 & 0.052 & 0.348 & 0.129 & 0.333 \\
+Q1 & 0.200 & 0.500 & 0.048 & 0.348 & 0.119 & 0.333 \\
 Q2 & 0.200 & 0.500 & 0.097 & 0.315 & 0.191 & 1.000 \\
-Q3 & 0.600 & 0.600 & 0.213 & 0.675 & 0.300 & 1.000 \\
+Q3 & 0.600 & 0.600 & 0.203 & 0.675 & 0.286 & 1.000 \\
 Q4 & 0.400 & 0.400 & 0.071 & 0.188 & 0.163 & 0.500 \\
 Q5 & 0.200 & 0.100 & 0.117 & 0.132 & 0.500 & 0.333 \\
 \hline
-Mean & 0.320 & 0.420 & 0.110 & 0.332 & 0.256 & 0.633 \\
+Mean & 0.320 & 0.420 & 0.107 & 0.332 & 0.252 & 0.633 \\
 \hline
 \end{tabular}
 \end{table}
@@ -1235,7 +1235,7 @@ reranking improves the order of the retrieved set but cannot extend it, so the
 41\% of judged-relevant films that neither setup retrieves remains out of
 reach. Semantic retrieval addresses exactly this: on the Milestone~3 pool,
 weighted fusion of lexical and semantic rankings is the best system (nDCG@10
-0.732, Recall@20 0.431, against Setup~B's 0.715 and 0.404), because the two
+0.732, Recall@20 0.418, against Setup~B's 0.715 and 0.390), because the two
 fail on different needs. Query rewriting, HyDE and cross-encoder reranking do
 not improve on it, alone or combined with it.
 
