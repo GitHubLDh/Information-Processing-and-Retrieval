@@ -1123,48 +1123,7 @@ nDCG@10, so it is not worth it for the best system.
 
 \input{../eval/output/rerank_table.tex}
 
-\textbf{Combining the best strategies.} Each exploration was evaluated on its
-own, and the results select what a combined system should keep. Passage-level
-semantic retrieval with weighted fusion is the best configuration and forms
-the backbone. HyDE is the weakest system, and the hybrid + cross-encoder
-combination, evaluated above, lowers the hybrid's nDCG@10 to 0.716 at 13 to 90
-times the cost, so both are left out; reranking
-only the review needs is no alternative, since it helps Q1 but hurts Q2. That
-leaves WordNet rewriting, so we built and evaluated the combination: the
-hybrid with the WordNet-expanded Setup~B as its lexical half
-(\path{scripts/combined_system.py}). It does not improve on the hybrid
-(Table~\ref{tab:systems}: nDCG@10 0.719 against 0.732, Recall@20 0.413 against
-0.418). Its top 20 gains one relevant film on Q4 and loses one on Q2 and on
-Q3, and the expansions explain why: next to useful synonyms
-(\textit{spaceman}, \textit{maroon}, \textit{slaying}), WordNet adds wrong
-senses (\textit{fable} for \textit{fiction}, \textit{serial publication} for
-\textit{serial}), while the useful synonyms find little that the semantic half
-does not already reach, because both approaches address the same vocabulary
-gap. The final system is therefore the weighted hybrid on its own: the
-explorations overlap rather than add up.
-
-\section{Search Interface}
-\label{sec:interface}
-
-A Flask search page (\path{web/app.py}) runs the main systems through the
-same retrieval code as the evaluation runs: Setups~A and~B, WordNet query
-expansion, semantic search, HyDE, the weighted hybrid and the hybrid reranked
-by the cross-encoder. The user writes a need as a sentence, or picks one of the
-five as an example, chooses a system (the hybrid by default) and, for the
-keyword systems, whether to search plots or reviews. Each result shows its
-poster, title, year and score, the field that matched it (for the hybrid:
-lexical, semantic or both), a plot snippet around the first matching query
-term, and a link to its Wikipedia article. HyDE also shows the
-plot and review it generated, and every search reports its number of matches
-and its latency, which makes the cost differences of
-Section~\ref{sec:m3-eval} visible. Free-text searches omit the genre and cast
-filters of the evaluation needs, so the page demonstrates the systems rather
-than evaluating them.
-
-\section{Hypothetical document embeddings}
-\label{sec:hyde}
-
-The motivating case is Q1: \textit{witty} and \textit{funny} are review words,
+\textbf{Hypothetical document embeddings.} The motivating case is Q1: \textit{witty} and \textit{funny} are review words,
 while the plot rarely uses them, so a raw-query embedding must bridge that
 vocabulary gap. HyDE instead asks a language model to write the answer and
 embeds the answer~\cite{hyde}. We generate a roughly 150-word hypothetical plot
@@ -1211,6 +1170,44 @@ of the films in the collection, so its vector drifts away from the real
 passages instead of toward them. The only LLM cost is offline: two calls per need to generate the plot and review,
 plus retries when a generation fails the word-count check. We therefore keep
 HyDE as an experiment rather than a headline system.
+
+\textbf{Combining the best strategies.} Each exploration was evaluated on its
+own, and the results select what a combined system should keep. Passage-level
+semantic retrieval with weighted fusion is the best configuration and forms
+the backbone. HyDE is the weakest system, and the hybrid + cross-encoder
+combination, evaluated above, lowers the hybrid's nDCG@10 to 0.716 at 13 to 90
+times the cost, so both are left out; reranking
+only the review needs is no alternative, since it helps Q1 but hurts Q2. That
+leaves WordNet rewriting, so we built and evaluated the combination: the
+hybrid with the WordNet-expanded Setup~B as its lexical half
+(\path{scripts/combined_system.py}). It does not improve on the hybrid
+(Table~\ref{tab:systems}: nDCG@10 0.719 against 0.732, Recall@20 0.413 against
+0.418). Its top 20 gains one relevant film on Q4 and loses one on Q2 and on
+Q3, and the expansions explain why: next to useful synonyms
+(\textit{spaceman}, \textit{maroon}, \textit{slaying}), WordNet adds wrong
+senses (\textit{fable} for \textit{fiction}, \textit{serial publication} for
+\textit{serial}), while the useful synonyms find little that the semantic half
+does not already reach, because both approaches address the same vocabulary
+gap. The final system is therefore the weighted hybrid on its own: the
+explorations overlap rather than add up.
+
+\section{Search Interface}
+\label{sec:interface}
+
+A Flask search page (\path{web/app.py}) runs the main systems through the
+same retrieval code as the evaluation runs: Setups~A and~B, WordNet query
+expansion, semantic search, HyDE, the weighted hybrid and the hybrid reranked
+by the cross-encoder. The user writes a need as a sentence, or picks one of the
+five as an example, chooses a system (the hybrid by default) and, for the
+keyword systems, whether to search plots or reviews. Each result shows its
+poster, title, year and score, the field that matched it (for the hybrid:
+lexical, semantic or both), a plot snippet around the first matching query
+term, and a link to its Wikipedia article. HyDE also shows the
+plot and review it generated, and every search reports its number of matches
+and its latency, which makes the cost differences of
+Section~\ref{sec:m3-eval} visible. Free-text searches omit the genre and cast
+filters of the evaluation needs, so the page demonstrates the systems rather
+than evaluating them.
 
 \section{Conclusions and Future Work}
 This paper described a reproducible pipeline for building a movie collection for vague,
