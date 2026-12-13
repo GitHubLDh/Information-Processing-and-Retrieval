@@ -940,16 +940,18 @@ story needs, \texttt{childq=\{!edismax v=\$text bq=\$rw\}} for review needs).
 The frozen Setup~B lexical configuration and reranker are unchanged, and no
 relevance judgments are used to generate expansions.
 
-Table~\ref{tab:rewrite-wordnet} reports this comparison on an expanded judged
-pool where all top-20 results from both runs were judged. Because this pool
-contains additional relevance judgments, its absolute values are not directly
-comparable to the frozen-pool values reported earlier.
+Table~\ref{tab:rewrite-wordnet} reports this comparison on the Milestone~3
+pool of 491 judged pairs (Section~\ref{sec:m3-eval}), the pool every other
+system is scored on. Because that pool holds more relevance judgments, its
+absolute values are not directly comparable to the frozen-pool values reported
+earlier. Two films in the rewrite's top 20 are unjudged (Q1 rank 19, Q4 rank
+16) and count as not relevant.
 
 \begin{table}[!htbp]
 \centering
 \caption{Automatic WordNet rewriting compared with the frozen M3 lexical
-baseline on an expanded judged pool (all top-20 results from both runs judged;
-trec\_eval v10.0, depth 20).}
+baseline on the Milestone~3 pool of 491 judged pairs (trec\_eval v10.0,
+depth 20).}
 \label{tab:rewrite-wordnet}
 \footnotesize
 \setlength{\tabcolsep}{3pt}
@@ -957,17 +959,18 @@ trec\_eval v10.0, depth 20).}
 \hline
 System & P@5 & P@10 & AP & nDCG@10 & Recall@20 & MRR@10 \\
 \hline
-M3 baseline & 0.880 & 0.780 & 0.424 & 0.715 & 0.502 & 1.000 \\
-WordNet rewrite & 0.880 & 0.780 & 0.437 & 0.719 & 0.524 & 1.000 \\
+M3 baseline & 0.880 & 0.780 & 0.327 & 0.715 & 0.390 & 1.000 \\
+WordNet rewrite & 0.880 & 0.780 & 0.326 & 0.719 & 0.395 & 1.000 \\
 \hline
 \end{tabular}
 \end{table}
 
-The result is mixed: P@5, P@10, and MRR@10 are unchanged overall, while AP,
-nDCG@10, and pooled Recall@20 improve slightly (+0.013, +0.004, and +0.022). Per
-need, Q2--Q4 improve (largest on Q3: AP +0.035, nDCG@10 +0.030, Recall@20
-+0.050), while Q1 and Q5 drop slightly (AP -0.003/-0.015, nDCG@10
--0.003/-0.006); P@10 is unchanged for every need. With only five needs these
+The result is a marginal gain: P@5, P@10, and MRR@10 are unchanged overall,
+nDCG@10 and pooled Recall@20 improve slightly (+0.004 and +0.005), and AP is
+flat ($-$0.001). The gain comes from Q3 alone (AP +0.017, nDCG@10 +0.030,
+Recall@20 +0.024); Q1 and Q5 drop slightly (AP $-$0.002/$-$0.015, nDCG@10
+$-$0.003/$-$0.006), Q2 and Q4 are almost unchanged, and P@10 is unchanged for
+every need. With only five needs these
 differences are descriptive rather than statistically significant. The automatic
 WordNet rewrite makes query expansion available for arbitrary queries, but it is
 not adopted as a replacement for the frozen lexical baseline.
