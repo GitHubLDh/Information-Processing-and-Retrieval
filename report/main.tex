@@ -927,54 +927,6 @@ confirms the structural ceiling rather than a mix of per-need gains and losses.
 
 \input{../eval/output/results_per_query_table.tex}
 
-\subsection{Automatic WordNet query rewriting}
-\label{sec:query-rewriting}
-
-We also evaluated an automatic WordNet-based query rewriting mode as an
-individual lexical exploration. For any input query, the system extracts content
-keywords, looks up WordNet synonyms and related lemmas, filters generic or noisy
-expansions, and adds a small capped set of low-weight boost clauses. The original
-query remains the primary \texttt{v=\$text} eDisMax query; expansions are passed
-as local \texttt{bq=\$rw} clauses (\texttt{q=\{!edismax v=\$text bq=\$rw\}} for
-story needs, \texttt{childq=\{!edismax v=\$text bq=\$rw\}} for review needs).
-The frozen Setup~B lexical configuration and reranker are unchanged, and no
-relevance judgments are used to generate expansions.
-
-Table~\ref{tab:rewrite-wordnet} reports this comparison on the Milestone~3
-pool of 491 judged pairs (Section~\ref{sec:m3-eval}), the pool every other
-system is scored on. Because that pool holds more relevance judgments, its
-absolute values are not directly comparable to the frozen-pool values reported
-earlier. Two films in the rewrite's top 20 are unjudged (Q1 rank 19, Q4 rank
-16) and count as not relevant.
-
-\begin{table}[!htbp]
-\centering
-\caption{Automatic WordNet rewriting compared with the frozen M3 lexical
-baseline on the Milestone~3 pool of 491 judged pairs (trec\_eval v10.0,
-depth 20).}
-\label{tab:rewrite-wordnet}
-\footnotesize
-\setlength{\tabcolsep}{3pt}
-\begin{tabular}{lrrrrrr}
-\hline
-System & P@5 & P@10 & AP & nDCG@10 & Recall@20 & MRR@10 \\
-\hline
-M3 baseline & 0.880 & 0.780 & 0.327 & 0.715 & 0.390 & 1.000 \\
-WordNet rewrite & 0.880 & 0.780 & 0.326 & 0.719 & 0.395 & 1.000 \\
-\hline
-\end{tabular}
-\end{table}
-
-The result is a marginal gain: P@5, P@10, and MRR@10 are unchanged overall,
-nDCG@10 and pooled Recall@20 improve slightly (+0.004 and +0.005), and AP is
-flat ($-$0.001). The gain comes from Q3 alone (AP +0.017, nDCG@10 +0.030,
-Recall@20 +0.024); Q1 and Q5 drop slightly (AP $-$0.002/$-$0.015, nDCG@10
-$-$0.003/$-$0.006), Q2 and Q4 are almost unchanged, and P@10 is unchanged for
-every need. With only five needs these
-differences are descriptive rather than statistically significant. The automatic
-WordNet rewrite makes query expansion available for arbitrary queries, but it is
-not adopted as a replacement for the frozen lexical baseline.
-
 \subsection{Limitations}
 
 Three limitations affect these results. The hand-written filters can exclude
@@ -1018,7 +970,9 @@ ahead of z-score scaling (0.674) and rank fusion (0.609).
 \section{Final Evaluation}
 \label{sec:m3-eval}
 
-\textbf{Method.} Judging follows Section~\ref{sec:evaluation}: one 0/1/2
+\subsection{Method}
+
+Judging follows Section~\ref{sec:evaluation}: one 0/1/2
 grade per need--film pair. The pool is the union of every headline system's
 top 20 (Table~\ref{tab:systems}) and the ablations' top 10, shuffled and shown
 without system or rank; it holds 491 judged pairs, 202 of them relevant.
@@ -1028,14 +982,16 @@ system answers the same requests as Setups~A and~B and the comparison
 isolates the retrieval method. All
 runs are scored by \path{scripts/trec_eval_run.py} (trec\_eval 10.0,
 rel~$\geq$~1, graded nDCG, pooled Recall@20), each cut to its own rank 20.
-Every run is fully judged in its top 20. The larger pool lowers Setup~B's MAP
+Every headline run is fully judged in its top 20. The larger pool lowers Setup~B's MAP
 and recall relative to Section~\ref{sec:evaluation} without changing its
 ranking~\cite{incomplete-judgments}, so only comparisons within this section
 hold. With five needs, all differences are descriptive.
 
 \input{../eval/output/systems_table.tex}
 
-\textbf{Results.} The weighted hybrid is the best system: it has the highest
+\subsection{Overall and per-need results}
+
+The weighted hybrid is the best system: it has the highest
 MAP (0.365) and nDCG@10 (0.732) and beats Setup~B on every measure except
 MRR@10, where both are perfect, with its largest gain in recall (0.418 against
 0.390). The mean hides a split by need (Figure~\ref{fig:systems-heatmap}):
@@ -1059,29 +1015,6 @@ stays above it through the middle of the curve, 0.89 against 0.71 at recall
 from the first rank.
 
 \input{../eval/output/relevance_strings_table.tex}
-
-
-\textbf{Iterating on the lexical system.} Before adding semantic retrieval, we
-revisited Setup~B's weak spots, one isolated change at a time, scored on this
-pool (Setup~B: nDCG@10 0.715). Requiring two matching terms (\texttt{mm=2})
-instead of one raises nDCG@10 to 0.727 but lowers P@5 (0.880 to 0.840) and
-MAP; requiring 70\% of the terms leaves almost nothing to retrieve (0.138). A
-phrase-proximity boost (\texttt{pf}, \texttt{ps=2}) returns identical
-rankings. Weighting overview and title twice as much as the plot in the first
-stage halves Q3's nDCG@10 (0.658 to 0.367), the displacement already seen in
-Section~\ref{sec:evaluation}. Summing a film's matching reviews instead of
-keeping its best (\texttt{score=total}) favours films with many reviews
-(0.619), and averaging them favours films with only one (0.512; both still
-have a few unjudged films in their top 10). None was a clear gain, so Setup~B
-remains the lexical system of Milestone~3, and further lexical changes act on
-the query rather than on the configuration.
-
-\textbf{Query rewriting and HyDE.} Rubric query rewriting raises MAP (0.338)
-and recall (0.398) on the review needs but not ranking quality (nDCG@10
-0.713). HyDE~\cite{hyde} is the weakest
-system (0.332): the story Llama~3.1 writes for each need adds invented
-details, such as a small-town setting for Q4 (0.188), that the search matches
-instead of the premise.
 
 \begin{figure}[t]
   \centering
@@ -1109,23 +1042,66 @@ instead of the premise.
   \label{fig:systems-pr}
 \end{figure}
 
-\textbf{Cross-encoder reranking.} We rerank the top $k$ of Setup~B and of the
-hybrid with \texttt{ms-marco-MiniLM-L-6-v2}~\cite{monobert,minilm,msmarco},
-scoring each film by its best 150-word passage, and repeat with the
-twelve-layer model (Table~\ref{tab:rerank}). At $k=20$, which only reorders,
-nDCG@10 falls on both first stages (0.715 to 0.685 on~B, 0.732 to 0.716 on the
-hybrid): the model judges whether a passage is on topic, not how well the film
-fits the need. Deeper reranking helps a weak first stage and hurts a strong
-one. On~B, $k=100$ recovers films the lexical query missed (Recall@20 0.443,
-MAP 0.358); on the hybrid, whose semantic half already found them, it promotes
-on-topic but irrelevant films, such as three space-crew films graded 0 for Q3,
-and nDCG@10 drops to 0.678. Gains are consistent only on Q1 and Q4, losses on
-Q2, and the larger model is no better at twice the cost. Timed per query, the
-hybrid answers in 0.29\,s and Setup~B in 0.02\,s; reranking the hybrid takes
-3.8\,s at $k=20$ and 13.6--26\,s at $k=100$, 13 to 90 times slower for a lower
-nDCG@10, so it is not worth it for the best system.
+\subsection{Iterating on the lexical system}
 
-\input{../eval/output/rerank_table.tex}
+Before adding semantic retrieval, we
+revisited Setup~B's weak spots, one isolated change at a time, scored on this
+pool (Setup~B: nDCG@10 0.715). Requiring two matching terms (\texttt{mm=2})
+instead of one raises nDCG@10 to 0.727 but lowers P@5 (0.880 to 0.840) and
+MAP; requiring 70\% of the terms leaves almost nothing to retrieve (0.138). A
+phrase-proximity boost (\texttt{pf}, \texttt{ps=2}) returns identical
+rankings. Weighting overview and title twice as much as the plot in the first
+stage halves Q3's nDCG@10 (0.658 to 0.367), the displacement already seen in
+Section~\ref{sec:evaluation}. Summing a film's matching reviews instead of
+keeping its best (\texttt{score=total}) favours films with many reviews
+(0.619), and averaging them favours films with only one (0.512; both still
+have a few unjudged films in their top 10). None was a clear gain, so Setup~B
+remains the lexical system of Milestone~3, and further lexical changes act on
+the query rather than on the configuration.
+
+\subsection{Changing the query}
+\label{sec:query-rewriting}
+
+\textbf{Query rewriting.} A first, static rubric rewrite added hand-picked
+terms from each need's relevance criteria to Setup~B's query (no judgments
+were used). It raises MAP (0.338) and Recall@20 (0.398) but not ranking
+quality (nDCG@10 0.713). Because a per-need rewrite is not a search feature,
+we replaced it with an automatic WordNet rewrite that works for any query: it
+extracts content keywords, looks up WordNet synonyms and related lemmas,
+filters generic or noisy expansions, and adds a small capped set of
+low-weight boost clauses. The original query remains the primary
+\texttt{v=\$text} eDisMax query; expansions are passed as local
+\texttt{bq=\$rw} clauses (\texttt{q=\{!edismax v=\$text bq=\$rw\}} for story
+needs, \texttt{childq=\{!edismax v=\$text bq=\$rw\}} for review needs).
+Setup~B's configuration and reranker are unchanged, and no relevance
+judgments are used to generate expansions. Two films in the rewrite's top 20
+are unjudged (Q1 rank 19, Q4 rank 16) and count as not relevant.
+
+\begin{table}[!htbp]
+\centering
+\caption{Automatic WordNet rewriting compared with Setup~B on the
+Milestone~3 pool (trec\_eval v10.0, depth 20).}
+\label{tab:rewrite-wordnet}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrrrr}
+\hline
+System & P@5 & P@10 & AP & nDCG@10 & Recall@20 & MRR@10 \\
+\hline
+Setup B & 0.880 & 0.780 & 0.327 & 0.715 & 0.390 & 1.000 \\
+WordNet rewrite & 0.880 & 0.780 & 0.326 & 0.719 & 0.395 & 1.000 \\
+\hline
+\end{tabular}
+\end{table}
+
+The result is a marginal gain (Table~\ref{tab:rewrite-wordnet}): P@5, P@10,
+and MRR@10 are unchanged overall, nDCG@10 and pooled Recall@20 improve
+slightly (+0.004 and +0.005), and AP is flat ($-$0.001). The gain comes from
+Q3 alone (AP +0.017, nDCG@10 +0.030, Recall@20 +0.024); Q1 and Q5 drop
+slightly (AP $-$0.002/$-$0.015, nDCG@10 $-$0.003/$-$0.006), Q2 and Q4 are
+almost unchanged, and P@10 is unchanged for every need. The automatic WordNet
+rewrite makes query expansion available for arbitrary queries, but it does
+not replace Setup~B.
 
 \textbf{Hypothetical document embeddings.} The motivating case is Q1: \textit{witty} and \textit{funny} are review words,
 while the plot rarely uses them, so a raw-query embedding must bridge that
@@ -1138,12 +1114,13 @@ and pooling as semantic retrieval. The generated texts are cached in
 \texttt{queries/hyde/}, so every run reuses the same documents and scoring does
 not call the model.
 
-The result is negative: HyDE trails plain semantic retrieval and both lexical
-setups on every aggregate measure in Table~\ref{tab:systems}, and the
+The result is negative: HyDE is the weakest system (nDCG@10 0.332), trailing
+plain semantic retrieval and both lexical setups on every aggregate measure in
+Table~\ref{tab:systems}, and the
 vocabulary gap it was meant to close does not narrow. On Q1 it retrieves 0.119
 of the relevant films at 20 against 0.179 for Setup~B and 0.149 for semantic;
-on Q3, where semantic is strongest, Recall@20 falls from 0.452 to 0.286; on Q4
-nDCG@10 is only 0.188. Its one local edge is Q4 recall, 0.163 against 0.116 for
+on Q3, where semantic is strongest, Recall@20 falls from 0.452 to 0.286. Its
+one local edge is Q4 recall, 0.163 against 0.116 for
 semantic, but it gives up nDCG@10 there (0.188 against 0.328) and loses to
 semantic on Q5 as well (nDCG@10 0.132 against 0.250, Recall@20 0.500 against
 0.750) (Table~\ref{tab:hyde}).
@@ -1169,13 +1146,36 @@ Mean & 0.320 & 0.420 & 0.107 & 0.332 & 0.252 & 0.633 \\
 \end{tabular}
 \end{table}
 
-The synthetic document is a generic film rather than a description
-of the films in the collection, so its vector drifts away from the real
-passages instead of toward them. The only LLM cost is offline: two calls per need to generate the plot and review,
+The generated story is a generic film with invented details, such as a
+small-town setting for Q4, and the search matches those details instead of
+the premise, so its vector drifts away from the real passages rather than
+toward them. The only LLM cost is offline: two calls per need to generate the plot and review,
 plus retries when a generation fails the word-count check. We therefore keep
 HyDE as an experiment rather than a headline system.
 
-\textbf{Combining the best strategies.} Each exploration was evaluated on its
+\subsection{Cross-encoder reranking}
+
+We rerank the top $k$ of Setup~B and of the
+hybrid with \texttt{ms-marco-MiniLM-L-6-v2}~\cite{monobert,minilm,msmarco},
+scoring each film by its best 150-word passage, and repeat with the
+twelve-layer model (Table~\ref{tab:rerank}). At $k=20$, which only reorders,
+nDCG@10 falls on both first stages (0.715 to 0.685 on~B, 0.732 to 0.716 on the
+hybrid): the model judges whether a passage is on topic, not how well the film
+fits the need. Deeper reranking helps a weak first stage and hurts a strong
+one. On~B, $k=100$ recovers films the lexical query missed (Recall@20 0.443,
+MAP 0.358); on the hybrid, whose semantic half already found them, it promotes
+on-topic but irrelevant films, such as three space-crew films graded 0 for Q3,
+and nDCG@10 drops to 0.678. Gains are consistent only on Q1 and Q4, losses on
+Q2, and the larger model is no better at twice the cost. Timed per query, the
+hybrid answers in 0.29\,s and Setup~B in 0.02\,s; reranking the hybrid takes
+3.8\,s at $k=20$ and 13.6--26\,s at $k=100$, 13 to 90 times slower for a lower
+nDCG@10, so it is not worth it for the best system.
+
+\input{../eval/output/rerank_table.tex}
+
+\subsection{Combining the best strategies}
+
+Each exploration was evaluated on its
 own, and the results select what a combined system should keep. Passage-level
 semantic retrieval with weighted fusion is the best configuration and forms
 the backbone. HyDE is the weakest system, and the hybrid + cross-encoder
