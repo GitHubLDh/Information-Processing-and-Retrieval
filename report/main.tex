@@ -845,8 +845,8 @@ relevant for every need under Setup B.
 Recall@20 is identical at 0.588. This is not a measurement artefact but a
 property of the design: the reranker reorders Setup A's top 20 and never
 reaches past it, so the retrieved set is unchanged by construction and only its
-order improves. Every gain above is therefore a gain in ordering. The 41\% of
-pooled relevant films that neither setup retrieves is beyond the reach of any
+order improves. Every gain above is therefore a gain in ordering. The half of
+the pooled relevant films (56 of 113) that neither setup retrieves is beyond the reach of any
 reranking of this candidate list, and is the specific limitation that motivates
 the semantic retrieval of Milestone 3.
 
@@ -991,7 +991,7 @@ retrievable, which no amount of reranking can repair.
 Reranking improves order but never extends the retrieved set
 (Section~\ref{sec:evaluation}), and lexical matching fails when a film and a
 need share no vocabulary: \textit{Interstellar}'s plot never uses
-\textit{stranded}, \textit{astronaut} or \textit{survive}. Our hypothesis for
+\textit{stranded} or \textit{astronaut}. Our hypothesis for
 Milestone~3 is that combining lexical and semantic retrieval raises recall
 without losing Setup~B's early precision: semantic search should reach films
 described in other words, while the lexical ranking keeps the exact-term
@@ -1000,7 +1000,7 @@ matches at the top.
 We embed the collection with \texttt{all-MiniLM-L6-v2}, a sentence-transformer
 model mapping text to vectors comparable by cosine similarity~\cite{sbert}, and
 search it by nearest neighbour in a second Solr core. The model reads about 200 words while our
-plots average 596, so each plot and review is split into 150-word passages with
+median plot runs to 596, so each plot and review is split into 150-word passages with
 30 words of overlap, indexed as separate vectors carrying their film's
 identifier; a film scores as its best-matching passage. Semantic and lexical
 rankings are merged by reciprocal rank fusion~\cite{rrf} or by a weighted sum
@@ -1036,9 +1036,10 @@ hold. With five needs, all differences are descriptive.
 MAP (0.365) and nDCG@10 (0.732) and beats Setup~B on every measure except
 MRR@10, where both are perfect, with its largest gain in recall (0.418 against
 0.390). The mean hides a split by need (Figure~\ref{fig:systems-heatmap}):
-semantic retrieval wins the paraphrased Q3 (nDCG@10 0.928) but is the worst
-on the term-specific Q4 and Q5, while lexical retrieval wins the review need
-Q2. No system wins every need; the hybrid is best on Q5 and second on Q3,
+semantic retrieval wins the paraphrased Q3 (nDCG@10 0.928) but falls far
+behind lexical retrieval on the term-specific Q4 and Q5 (0.328 and 0.250
+against Setup~B's 0.583 and 0.746), while lexical retrieval wins the review
+need Q2. No system wins every need; the hybrid is best on Q5 and second on Q3,
 which is why it leads on average. The hypothesis holds: the hybrid raises
 Recall@20 over Setup~B while also raising P@5 (0.880 to 0.920) and P@10 (0.780
 to 0.800).
@@ -1100,7 +1101,7 @@ instead of the premise.
   start at precision 1.0; at recall 0.2 the hybrid is at 0.89 and Setup B at
   0.71, at recall 0.4 the hybrid is at 0.37 and Setup B at 0.17. Semantic
   retrieval starts at 0.88 and stays below both. Setup B with cross-encoder
-  reranking of its top 100 is above Setup B up to recall 0.3 and level with
+  reranking of its top 100 is above Setup B up to recall 0.2 and close to
   it afterwards.}
   \label{fig:systems-pr}
 \end{figure}
@@ -1229,8 +1230,8 @@ reranking (Setup B) improves P@10 (0.740 to 0.780), MAP (0.465 to 0.497), and
 nDCG@10 (0.688 to 0.737) over the eDisMax baseline, with the gain concentrated
 in the plot-based needs Q3 and Q5. Pooled Recall@20 is 0.588 in both setups:
 reranking improves the order of the retrieved set but cannot extend it, so the
-41\% of judged-relevant films that neither setup retrieves remains out of
-reach. Semantic retrieval addresses exactly this: on the Milestone~3 pool,
+half of the judged-relevant films (56 of 113) that neither setup retrieves
+remains out of reach. Semantic retrieval addresses exactly this: on the Milestone~3 pool,
 weighted fusion of lexical and semantic rankings is the best system (nDCG@10
 0.732, Recall@20 0.418, against Setup~B's 0.715 and 0.390), because the two
 fail on different needs. Query rewriting, HyDE and cross-encoder reranking do
